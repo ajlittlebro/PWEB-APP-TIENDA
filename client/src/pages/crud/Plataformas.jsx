@@ -52,7 +52,14 @@ function Plataformas() {
     deletePlataforma(id);
   };
 
-  if (plataformas.length === 0) return <h1>No hay plataformas</h1>;
+  if (plataformas.length === 0) {
+    return (
+      <div>
+        <h1>No hay plataformas</h1>
+        <Link to={"/crud/plataformas/crear"}>Crear</Link>
+      </div>
+    );
+  }
 
   return (
     <div>
