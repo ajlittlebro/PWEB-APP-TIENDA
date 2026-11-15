@@ -1,3 +1,4 @@
+import "dotenv/config"; // load .env before any other module reads process.env
 import express from "express";
 import fileUpload from "express-fileupload";
 import { PORT } from "./config.js";

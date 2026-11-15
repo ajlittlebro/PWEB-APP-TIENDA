@@ -1,10 +1,10 @@
 import Jwt from "jsonwebtoken";
-import { DB_TOKEN } from "../config.js";
+import { JWT_SECRET } from "../config.js";
 function createAccessToken(payload) {
   return new Promise((resolve, reject) => {
     Jwt.sign(
       payload,
-      DB_TOKEN,
+      JWT_SECRET,
       {
         expiresIn: "1d",
       },

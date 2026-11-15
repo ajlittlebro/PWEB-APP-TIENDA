@@ -2,7 +2,7 @@ import { pool } from "../db.js";
 import bcrypt from "bcryptjs";
 import createAccessToken from "../libs/jwt.js";
 import jwt from "jsonwebtoken";
-import { DB_TOKEN } from "../config.js";
+import { JWT_SECRET } from "../config.js";
 
 export const login = async (req, res) => {
   try {
@@ -122,7 +122,7 @@ export const verifyToken = async (req, res) => {
   if (!token) return res.status(401).json({ message: "Unauthorized" });
 
   try {
-    const user = jwt.verify(token, DB_TOKEN);
+    const user = jwt.verify(token, JWT_SECRET);
 
     const [result] = await pool.query(
       "SELECT * FROM usuarios WHERE id_usuario = ?",

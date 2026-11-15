@@ -1,0 +1,90 @@
+# Videogame Store – Full-Stack Web Application & Admin Dashboard
+
+University project (Programación Web, FIME – UANL, 2024–2025): a multi-tier web application for an online videogame store with a public storefront, a protected admin CRUD dashboard and a RESTful API backed by a relational MySQL database.
+
+> Source code for learning and portfolio purposes. It is not deployed as a production shop.
+
+## Architecture
+
+```
+┌──────────────────────────────┐   HTTP/JSON (axios)   ┌─────────────────────────────┐   SQL    ┌───────────┐
+│  client/  React 18 + Vite    │ ⇄ cookies (JWT)  ⇄    │  server/  Node.js + Express │ ⇄      │  MySQL    │
+│  • Storefront                │                       │  • REST routes per resource │        │  schema:  │
+│  • Admin CRUD dashboard      │                       │  • JWT auth middleware      │        │  BDD.sql  │
+│  • Context API state         │                       │  • Zod request validation   │        └───────────┘
+└──────────────────────────────┘                       │  • Cloudinary image upload  │
+                                                       └─────────────────────────────┘
+```
+
+### Frontend (`client/`)
+- **React 18** with **Vite** and **React Router 6**
+- **Context API** for shared state – one provider per domain (e.g. `AuthContext`, `CarritoContext`, `WishlistContext`, `ProductosContext`)
+- **Tailwind CSS** for the responsive UI
+- **TanStack Table** for sortable/filterable admin tables
+- **React Hook Form** for forms, **axios** for API calls, **js-cookie** for the session cookie
+- Storefront: catalog with dynamic filtering, product pages, cart and wishlist, user account pages
+- Admin dashboard (`/crud`): create/read/update/delete for products, genres, platforms, publishers, developers, images, news and users; only reachable after authentication (`RutaProtegida`)
+
+### Backend (`server/`)
+- **Node.js** + **Express 4** (ES modules)
+- **JWT** (`jsonwebtoken`) issued at login and sent as an HTTP cookie; the `authRequired` middleware protects private routes, and the user's role (`id_rol`) travels in the token payload
+- **bcryptjs** for password hashing
+- **Zod** schemas for request validation
+- **Cloudinary** (via `express-fileupload`) for image uploads
+- **mysql2/promise** connection pool
+
+### Database (`server/sql/BDD.sql`)
+Relational MySQL schema with the tables `usuarios`, `roles`, `productos`, `generos`, `productos_generos` (n:m), `plataformas`, `editoras`, `desarrolladores`, `imagenes`, `noticias`, `carrito`, `wishlist`, `ventas`, `detalle_venta` and `metododepago`.
+
+## Getting started
+
+Requirements: Node.js 18+, a local MySQL server and a Cloudinary account (for image uploads).
+
+```bash
+# 1. Database
+mysql -u root -p < server/sql/BDD.sql
+
+# 2. Environment variables
+cp .env.example .env        # then fill in your own values
+
+# 3. Backend (http://localhost:4000)
+npm install
+npm run dev
+
+# 4. Frontend (http://localhost:5173)
+cd client
+npm install
+npm run dev
+```
+
+### Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | API port (default `4000`) |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL connection |
+| `JWT_SECRET` | Secret used to sign and verify JWTs (required) |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary credentials |
+
+`.env` is listed in `.gitignore` and must never be committed.
+
+## Project structure
+
+```
+client/            React frontend (Vite)
+  src/api/         axios request functions per resource
+  src/context/     Context API providers
+  src/pages/tienda Storefront pages
+  src/pages/crud   Admin dashboard pages
+server/            Express API
+  routes/          REST routes per resource
+  controllers/     Request handlers
+  middlewares/     JWT auth + Zod validation
+  libs/            JWT and Cloudinary helpers
+  schemas/         Zod schemas
+  sql/BDD.sql      Database schema
+```
+
+## Author
+
+Alain Josué Tolentino Ibarra – [Portfolio](https://alain-tolentino-portfolio.vercel.app/en/) · [GitHub](https://github.com/ajlittlebro)
