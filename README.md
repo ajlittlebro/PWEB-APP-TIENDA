@@ -1,5 +1,7 @@
 # Videogame Store – Full-Stack Web Application & Admin Dashboard
 
+> **🔒 Security update (November 2026):** this repository was reviewed for security and data protection. Hard-coded credentials (Cloudinary API key/secret and the JWT signing secret) were moved to environment variables (see `.env.example`) and removed from the Git history.
+
 University project (Programación Web, FIME – UANL, 2024–2025): a multi-tier web application for an online videogame store with a public storefront, a protected admin CRUD dashboard and a RESTful API backed by a relational MySQL database.
 
 > Source code for learning and portfolio purposes. It is not deployed as a production shop.
