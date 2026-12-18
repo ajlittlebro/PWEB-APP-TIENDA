@@ -7,13 +7,14 @@ import {
   createImagen,
 } from "../controllers/imagenes.controllers.js";
 import { authRequired } from "../middlewares/validateToken.js";
+import { adminRequired } from "../middlewares/requireRole.js";
 
 const router = Router();
 
 router.get("/crud/imagenes", authRequired, getImagenes);
 router.get("/crud/imagenes/:id", authRequired, getImagen);
-router.post("/crud/imagenes", authRequired, createImagen);
-router.put("/crud/imagenes/:id", authRequired, updateImagen);
-router.delete("/crud/imagenes/:id", authRequired, deleteImage);
+router.post("/crud/imagenes", authRequired, adminRequired, createImagen);
+router.put("/crud/imagenes/:id", authRequired, adminRequired, updateImagen);
+router.delete("/crud/imagenes/:id", authRequired, adminRequired, deleteImage);
 
 export default router;

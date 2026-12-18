@@ -7,13 +7,14 @@ import {
   createGenero,
 } from "../controllers/generos.controllers.js";
 import { authRequired } from "../middlewares/validateToken.js";
+import { adminRequired } from "../middlewares/requireRole.js";
 
 const router = Router();
 
 router.get("/crud/generos", authRequired, getGeneros);
 router.get("/crud/generos/:id", authRequired, getGenero);
-router.post("/crud/generos", authRequired, createGenero);
-router.put("/crud/generos/:id", authRequired, updateGenero);
-router.delete("/crud/generos/:id", authRequired, deleteGenero);
+router.post("/crud/generos", authRequired, adminRequired, createGenero);
+router.put("/crud/generos/:id", authRequired, adminRequired, updateGenero);
+router.delete("/crud/generos/:id", authRequired, adminRequired, deleteGenero);
 
 export default router;

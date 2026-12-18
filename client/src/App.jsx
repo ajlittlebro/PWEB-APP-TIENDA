@@ -44,6 +44,7 @@ import ProductoDetalle from "./pages/tienda/Producto";
 import Soporte from "./pages/tienda/Soporte";
 import WishlistPage from "./pages/tienda/Wishlist";
 import RutaProtegida from "./RutaProtegida";
+import RutaAdmin from "./RutaAdmin";
 
 function App() {
   return (
@@ -66,6 +67,7 @@ function App() {
           <Route path="/" element={<CrudLogin />}></Route>
           <Route path="/crud/login" element={<CrudLogin />}></Route>
           <Route element={<RutaProtegida />}>
+            <Route element={<RutaAdmin />}>
             <Route path="/crud/tablas" element={<Tablas />}></Route>
             <Route path="/crud/dashboard" element={<Dashboard />}></Route>
             <Route path="/crud/generos" element={<Generos />}></Route>
@@ -97,6 +99,7 @@ function App() {
             <Route path="/crud/editoras/crear" element={<CUEditoras />}></Route>
             <Route path="/crud/plataformas/crear" element={<CUPlataformas />}></Route>
             <Route path="/crud/generos/crear" element={<CUGeneros />}></Route>
+            </Route>
             {/*PAGINAS DE FRONT*/}
             <Route path="/tienda/noticias" element={<NoticiasTienda />}></Route>
             <Route path="/tienda/catalogo" element={<Catalogo />}></Route>

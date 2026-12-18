@@ -3,8 +3,8 @@ import {
   crearUsuarioRequest,
   loginRequest,
   verifyTokenRequest,
+  logoutRequest,
 } from "../api/auth.api.js";
-import Cookies from "js-cookie";
 
 export const AuthContext = createContext();
 
@@ -46,8 +46,13 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const logout = () => {
-    Cookies.remove("token");
+  const logout = async () => {
+    // La cookie es httpOnly: solo el servidor puede borrarla.
+    try {
+      await logoutRequest();
+    } catch (error) {
+      console.log(error);
+    }
     setisAuthenticated(false);
     setUser(null);
   };
@@ -62,15 +67,9 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     async function checkLogin() {
-      const cookies = Cookies.get();
-      if (!cookies.token) {
-        setisAuthenticated(false);
-        setLoading(false);
-        return setUser(null);
-      }
-
+      // El navegador envía la cookie httpOnly; el servidor decide si la sesión es válida.
       try {
-        const res = await verifyTokenRequest(cookies.token);
+        const res = await verifyTokenRequest();
         if (!res.data) {
           setisAuthenticated(false);
           setLoading(false);

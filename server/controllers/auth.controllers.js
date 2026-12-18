@@ -4,6 +4,16 @@ import createAccessToken from "../libs/jwt.js";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../config.js";
 
+// La cookie no es accesible desde JavaScript (httpOnly), lo que limita el
+// robo del token por XSS. SameSite=lax reduce el riesgo de CSRF y Secure se
+// activa cuando la app corre con HTTPS en producción.
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: "lax",
+  secure: process.env.NODE_ENV === "production",
+  maxAge: 24 * 60 * 60 * 1000,
+};
+
 export const login = async (req, res) => {
   try {
     const { correo, contrasena } = req.body;
@@ -26,7 +36,7 @@ export const login = async (req, res) => {
       [correo]
     );
 
-    res.cookie("token", token);
+    res.cookie("token", token, cookieOptions);
     res.json({
       id: usuario.id_usuario,
       nombre: usuario.nombre,
@@ -71,7 +81,7 @@ export const register = async (req, res) => {
     );
 
     const token = await createAccessToken({ id: result.insertId });
-    res.cookie("token", token);
+    res.cookie("token", token, cookieOptions);
     res.json({
       id: result.insertId,
       nombre,
@@ -86,9 +96,8 @@ export const register = async (req, res) => {
 };
 
 export const logout = (req, res) => {
-  res.cookie("token", "", {
-    expires: new Date(0),
-  });
+  const { maxAge, ...clearOptions } = cookieOptions;
+  res.clearCookie("token", clearOptions);
   return res.sendStatus(200);
 };
 

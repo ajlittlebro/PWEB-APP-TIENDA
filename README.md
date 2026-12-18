@@ -23,13 +23,14 @@ University project (Programación Web, FIME – UANL, 2024–2025): a multi-tier
 - **Context API** for shared state – one provider per domain (e.g. `AuthContext`, `CarritoContext`, `WishlistContext`, `ProductosContext`)
 - **Tailwind CSS** for the responsive UI
 - **TanStack Table** for sortable/filterable admin tables
-- **React Hook Form** for forms, **axios** for API calls, **js-cookie** for the session cookie
+- **React Hook Form** for forms, **axios** for API calls (with credentials, so the browser sends the session cookie)
 - Storefront: catalog with dynamic filtering, product pages, cart and wishlist, user account pages
-- Admin dashboard (`/crud`): create/read/update/delete for products, genres, platforms, publishers, developers, images, news and users; only reachable after authentication (`RutaProtegida`)
+- Admin dashboard (`/crud`): create/read/update/delete for products, genres, platforms, publishers, developers, images, news and users; only reachable after authentication (`RutaProtegida`) and for administrators (`RutaAdmin`)
 
 ### Backend (`server/`)
 - **Node.js** + **Express 4** (ES modules)
-- **JWT** (`jsonwebtoken`) issued at login and sent as an HTTP cookie; the `authRequired` middleware protects private routes, and the user's role (`id_rol`) travels in the token payload
+- **JWT** (`jsonwebtoken`) issued at login and stored in an `httpOnly`, `SameSite=Lax` cookie (`Secure` in production), so client-side JavaScript cannot read it
+- **Role-based access control on the server:** `authRequired` checks the session and `requireRole` checks the user's role in the database on every request. Logged-in customers can read catalog data; only administrators can create, update or delete records and manage users and roles (otherwise `403`)
 - **bcryptjs** for password hashing
 - **Zod** schemas for request validation
 - **Cloudinary** (via `express-fileupload`) for image uploads
@@ -86,7 +87,7 @@ client/            React frontend (Vite)
 server/            Express API
   routes/          REST routes per resource
   controllers/     Request handlers
-  middlewares/     JWT auth + Zod validation
+  middlewares/     JWT auth, role check + Zod validation
   libs/            JWT and Cloudinary helpers
   schemas/         Zod schemas
   sql/BDD.sql      Database schema
