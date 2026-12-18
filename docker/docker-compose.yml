@@ -1,0 +1,42 @@
+# Entorno local: MySQL 8 + API Express (Node 22 LTS).
+# El frontend (Vite) se arranca aparte: cd client && npm run dev
+name: tienda
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: tienda-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - tienda-data:/var/lib/mysql
+      - ../server/sql/BDD.sql:/docker-entrypoint-initdb.d/01-esquema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 3s
+      retries: 40
+
+  api:
+    image: node:22-slim
+    container_name: tienda-api
+    restart: unless-stopped
+    working_dir: /app
+    env_file: ../.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+    volumes:
+      - ..:/app
+      - tienda-api-modules:/app/node_modules
+    command: sh -c "[ -d node_modules/express ] || npm ci --omit=dev --ignore-scripts --no-audit --no-fund; node server/index.js"
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  tienda-data:
+  tienda-api-modules:
