@@ -14,10 +14,6 @@ export const getWishlist = async (req, res) => {
 
     const [wishlistResult] = await pool.query(wishlistQuery, [userId]);
 
-    if (wishlistResult.length === 0) {
-      return res.status(404).json({ message: "Wishlist vacía" });
-    }
-
     res.json(wishlistResult);
   } catch (error) {
     return res.status(500).json({ message: error.message });

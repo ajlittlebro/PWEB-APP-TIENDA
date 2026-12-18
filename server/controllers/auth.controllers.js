@@ -16,18 +16,17 @@ export const login = async (req, res) => {
     }
     const usuario = result[0];
     const isMatch = await bcrypt.compare(contrasena, usuario.contrasena);
+    if (!isMatch)
+      return res.status(400).json({ message: "Incorrect password" });
     const token = await createAccessToken({
       id: usuario.id_usuario,
     });
-    if (!isMatch)
-      return res.status(400).json({ message: "Incorrect password" });
     const [registro] = await pool.query(
       "SELECT creadaEn, actualizadoEn FROM usuarios WHERE correo = ?",
       [correo]
     );
 
     res.cookie("token", token);
-    console.log(result);
     res.json({
       id: usuario.id_usuario,
       nombre: usuario.nombre,
@@ -43,7 +42,16 @@ export const login = async (req, res) => {
 
 export const register = async (req, res) => {
   try {
-    const { nombre, id_rol, correo, contrasena } = req.body;
+    const { nombre, correo, contrasena } = req.body;
+
+    // El rol no lo elige el usuario: toda cuenta nueva es de cliente.
+    const [rolCliente] = await pool.query(
+      "SELECT id_rol FROM roles WHERE rol = 'Cliente'"
+    );
+    if (rolCliente.length === 0) {
+      return res.status(500).json({ message: "Rol Cliente no configurado" });
+    }
+    const id_rol = rolCliente[0].id_rol;
 
     const [email] = await pool.query("SELECT * FROM usuarios WHERE correo= ?", [
       correo,
@@ -64,7 +72,6 @@ export const register = async (req, res) => {
 
     const token = await createAccessToken({ id: result.insertId });
     res.cookie("token", token);
-    console.log(result);
     res.json({
       id: result.insertId,
       nombre,

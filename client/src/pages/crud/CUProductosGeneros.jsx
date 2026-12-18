@@ -16,7 +16,7 @@ function CUProductosGeneros() {
     setValue,
     formState: { errors },
   } = useForm();
-  const { createProductoGenero, getProductoGenero } = useProductosGeneros();
+  const { createProductoGenero, getProductoGenero, setDataLoaded } = useProductosGeneros();
   const { productos, getProductos } = useProductos();
   const { generos, getGeneros } = useGeneros();
   const navigate = useNavigate();
@@ -76,7 +76,7 @@ function CUProductosGeneros() {
       const response = { status: 200 };
 
       if (response.status === 200) {
-        //setDataLoaded(false);
+        setDataLoaded(false);
         navigate("/crud/productosgeneros");
       } else {
         console.error("Unexpected response status:", response.status);

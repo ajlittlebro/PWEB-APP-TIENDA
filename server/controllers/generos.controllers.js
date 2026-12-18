@@ -50,7 +50,7 @@ export const deleteGenero = async (req, res) => {
       [req.params.id]
     );
     if (result.affectedRows === 0)
-      return res.status(404).json({ message: error.message });
+      return res.status(404).json({ message: "Género no encontrado" });
 
     return res.sendStatus(204);
   } catch (error) {

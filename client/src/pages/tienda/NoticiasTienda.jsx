@@ -17,27 +17,27 @@ function NoticiasTienda() {
 
   return (
     <div>
-      <div class="bg-gray-800 p-4">
-    <nav class="container mx-auto px-6 py-4">
-    <ul class="flex space-x-8">
+      <div className="bg-gray-800 p-4">
+    <nav className="container mx-auto px-6 py-4">
+    <ul className="flex space-x-8">
             <li>
-                <a href="/tienda/catalogo" class="text-white hover:text-gray-300">Catálogo</a>
+                <a href="/tienda/catalogo" className="text-white hover:text-gray-300">Catálogo</a>
             </li>
             <li>
-                <a href="/tienda/sobrenosotros" class="text-white hover:text-gray-300">Sobre Nosotros</a>
+                <a href="/tienda/sobrenosotros" className="text-white hover:text-gray-300">Sobre Nosotros</a>
             </li>
             <li>
-                <a href="/tienda/noticias" class="text-white hover:text-gray-300">Noticias</a>
+                <a href="/tienda/noticias" className="text-white hover:text-gray-300">Noticias</a>
             </li>
             
             <li>
-                <a href="/tienda/wishlist" class="text-white hover:text-gray-300">Wishlist</a>
+                <a href="/tienda/wishlist" className="text-white hover:text-gray-300">Wishlist</a>
             </li>
             <li>
-                <a href="/tienda/carrito" class="text-white hover:text-gray-300">Carrito</a>
+                <a href="/tienda/carrito" className="text-white hover:text-gray-300">Carrito</a>
             </li>
             <li>
-                <a href="/tienda/soporte" class="text-white hover:text-gray-300">Soporte</a>
+                <a href="/tienda/soporte" className="text-white hover:text-gray-300">Soporte</a>
             </li>
         </ul>
     </nav>
@@ -53,7 +53,7 @@ function NoticiasTienda() {
           <h2 className="text-white font-bold mb-2">{noticia.titulo}</h2>
           <p className="text-white mb-2">{noticia.descripcion}</p>
           <p className="text-white mb-2">Por: {noticia.nombre_usuario}</p>
-          <span className="text-white block mb-2">{dayjs(noticia.creadaEn).format("MMM D, YYYY")}</span>
+          <span className="text-white block mb-2">{dayjs(noticia.fecha).format("MMM D, YYYY")}</span>
         </div>
       ))}
     </div>

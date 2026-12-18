@@ -1,9 +1,11 @@
 import React, { useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useWishlist } from "../../context/WishlistContext";
+import { useCarrito } from "../../context/CarritoContext";
 
 const WishlistPage = () => {
   const { wishlist, getWishlistData, deleteWishlistItem, clearWishlist, addProductoToCarrito } = useWishlist();
+  const { setDataLoaded: recargarCarrito } = useCarrito();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -18,42 +20,45 @@ const WishlistPage = () => {
     clearWishlist();
   };
 
-  const handleAddToCarrito = (productoId) => {
-    addProductoToCarrito(productoId);
-    handleDeleteFromWishlist(productoId);
+  const handleAddToCarrito = async (productoId) => {
+    await addProductoToCarrito(productoId);
+    await deleteWishlistItem(productoId);
+    recargarCarrito(false);
   };
 
-  const handleAddAllToCarrito = () => {
-    wishlist.forEach((producto) => {
-      addProductoToCarrito(producto.id_producto);
-    });
+  const handleAddAllToCarrito = async () => {
+    for (const producto of wishlist) {
+      await addProductoToCarrito(producto.id_producto);
+    }
 
-    clearWishlist();
+    await clearWishlist();
+    recargarCarrito(false);
+    navigate("/tienda/carrito");
   };
 
   return (
     <div>
-      <div class="bg-gray-800 p-4">
-    <nav class="container mx-auto px-6 py-4">
-    <ul class="flex space-x-8">
+      <div className="bg-gray-800 p-4">
+    <nav className="container mx-auto px-6 py-4">
+    <ul className="flex space-x-8">
             <li>
-                <a href="/tienda/catalogo" class="text-white hover:text-gray-300">Catálogo</a>
+                <a href="/tienda/catalogo" className="text-white hover:text-gray-300">Catálogo</a>
             </li>
             <li>
-                <a href="/tienda/sobrenosotros" class="text-white hover:text-gray-300">Sobre Nosotros</a>
+                <a href="/tienda/sobrenosotros" className="text-white hover:text-gray-300">Sobre Nosotros</a>
             </li>
             <li>
-                <a href="/tienda/noticias" class="text-white hover:text-gray-300">Noticias</a>
+                <a href="/tienda/noticias" className="text-white hover:text-gray-300">Noticias</a>
             </li>
             
             <li>
-                <a href="/tienda/wishlist" class="text-white hover:text-gray-300">Wishlist</a>
+                <a href="/tienda/wishlist" className="text-white hover:text-gray-300">Wishlist</a>
             </li>
             <li>
-                <a href="/tienda/carrito" class="text-white hover:text-gray-300">Carrito</a>
+                <a href="/tienda/carrito" className="text-white hover:text-gray-300">Carrito</a>
             </li>
             <li>
-                <a href="/tienda/soporte" class="text-white hover:text-gray-300">Soporte</a>
+                <a href="/tienda/soporte" className="text-white hover:text-gray-300">Soporte</a>
             </li>
         </ul>
     </nav>
@@ -84,11 +89,9 @@ const WishlistPage = () => {
         
       )}
       <div className="p-10">
-      <Link to={"/tienda/carrito"}>
           <button onClick={handleAddAllToCarrito} className="px-4 py-2 bg-orange-500 text-white rounded text-lg">
             Agregar Todos al Carrito
           </button>
-          </Link>
       <Link to={"/tienda/catalogo"}>
             <button onClick={handleClearWishlist} className="px-4 py-2 bg-white text-orange-500 rounded text-lg">
               Borrar Todo de la Wishlist

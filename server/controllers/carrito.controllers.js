@@ -5,7 +5,7 @@ export const getCarrito = async (req, res) => {
     const userId = req.usuario.id;
 
     const carritoQuery = `
-      SELECT c.cantidad, p.id_producto, p.nombre AS nombre, p.precio, p.imagen AS imagen, pl.nombre AS nombre 
+      SELECT c.cantidad, p.id_producto, p.nombre AS nombre, p.precio, p.imagen AS imagen, pl.nombre AS nombre_plataforma
       FROM carrito c
       INNER JOIN productos p ON c.id_producto = p.id_producto
       INNER JOIN plataformas pl ON p.id_plataforma = pl.id_plataforma
@@ -13,10 +13,6 @@ export const getCarrito = async (req, res) => {
     `;
 
     const [carritoResult] = await pool.query(carritoQuery, [userId]);
-
-    if (carritoResult.length === 0) {
-      return res.status(404).json({ message: "Carrito vacío" });
-    }
 
     res.json(carritoResult);
   } catch (error) {

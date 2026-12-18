@@ -213,27 +213,27 @@ function Catalogo() {
 
   return (
     <div>
-      <div class="bg-gray-800 p-4">
-    <nav class="container mx-auto px-6 py-4">
-    <ul class="flex space-x-8">
+      <div className="bg-gray-800 p-4">
+    <nav className="container mx-auto px-6 py-4">
+    <ul className="flex space-x-8">
             <li>
-                <a href="/tienda/catalogo" class="text-white hover:text-gray-300">Catálogo</a>
+                <a href="/tienda/catalogo" className="text-white hover:text-gray-300">Catálogo</a>
             </li>
             <li>
-                <a href="/tienda/sobrenosotros" class="text-white hover:text-gray-300">Sobre Nosotros</a>
+                <a href="/tienda/sobrenosotros" className="text-white hover:text-gray-300">Sobre Nosotros</a>
             </li>
             <li>
-                <a href="/tienda/noticias" class="text-white hover:text-gray-300">Noticias</a>
+                <a href="/tienda/noticias" className="text-white hover:text-gray-300">Noticias</a>
             </li>
             
             <li>
-                <a href="/tienda/wishlist" class="text-white hover:text-gray-300">Wishlist</a>
+                <a href="/tienda/wishlist" className="text-white hover:text-gray-300">Wishlist</a>
             </li>
             <li>
-                <a href="/tienda/carrito" class="text-white hover:text-gray-300">Carrito</a>
+                <a href="/tienda/carrito" className="text-white hover:text-gray-300">Carrito</a>
             </li>
             <li>
-                <a href="/tienda/soporte" class="text-white hover:text-gray-300">Soporte</a>
+                <a href="/tienda/soporte" className="text-white hover:text-gray-300">Soporte</a>
             </li>
         </ul>
     </nav>
@@ -289,7 +289,7 @@ function Catalogo() {
                 >
                   <input
                     type="checkbox"
-                    id={plataforma.id_plataforma}
+                    id={`plataforma-${plataforma.id_plataforma}`}
                     checked={filtroPlataformas.includes(
                       plataforma.id_plataforma
                     )}
@@ -299,7 +299,7 @@ function Catalogo() {
                     className="mr-2"
                   />
                   <label
-                    htmlFor={plataforma.id_plataforma}
+                    htmlFor={`plataforma-${plataforma.id_plataforma}`}
                     className="text-white"
                   >
                     {plataforma.nombre}
@@ -323,11 +323,11 @@ function Catalogo() {
                   <input
                     type="checkbox"
                     className="mr-2"
-                    id={genero.id_genero}
+                    id={`genero-${genero.id_genero}`}
                     checked={filtroGeneros.includes(genero.id_genero)}
                     onChange={() => handleGeneroChange(genero.id_genero)}
                   />
-                  <label htmlFor={genero.id_genero} className="text-white">
+                  <label htmlFor={`genero-${genero.id_genero}`} className="text-white">
                     {genero.nombre}
                   </label>
                 </div>

@@ -59,6 +59,10 @@ npm install
 npm run dev
 ```
 
+### Alternative: MySQL and the API in Docker
+
+On Windows with Docker Desktop, `docker/iniciar.ps1` starts MySQL 8 and the API (Node 22 LTS) in containers, loads the schema and sample data on the first run, and starts the Vite frontend. `docker/detener.ps1` stops the containers and `docker/cargar-datos.ps1` reloads the sample data (`docker/seed.mjs`).
+
 ### Environment variables
 
 | Variable | Purpose |
@@ -67,6 +71,7 @@ npm run dev
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL connection |
 | `JWT_SECRET` | Secret used to sign and verify JWTs (required) |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary credentials |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Admin user created by `docker/seed.mjs` (local sample data only) |
 
 `.env` is listed in `.gitignore` and must never be committed.
 
@@ -85,6 +90,7 @@ server/            Express API
   libs/            JWT and Cloudinary helpers
   schemas/         Zod schemas
   sql/BDD.sql      Database schema
+docker/            Local MySQL + API containers and sample data
 ```
 
 ## Author

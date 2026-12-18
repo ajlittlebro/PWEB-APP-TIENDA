@@ -56,7 +56,7 @@ export const createProducto = async (req, res) => {
     } = req.body;
     let imagen = null;
 
-    if (req.files.image) {
+    if (req.files?.image) {
       const resultado = await uploadImagen(req.files.image.tempFilePath);
       await fs.remove(req.files.image.tempFilePath);
       imagen = {
@@ -137,8 +137,10 @@ export const deleteProducto = async (req, res) => {
 
     const imageUrl = result[0].imagen;
     if (imageUrl) {
-      const publicId = imageUrl.match(/ImagenesPWEB\/[\w-]+/)[0];
-      await deleteImagen(publicId);
+      const publicIdMatch = imageUrl.match(/ImagenesPWEB\/[\w-]+/);
+      if (publicIdMatch) {
+        await deleteImagen(publicIdMatch[0]);
+      }
     }
 
     const [deleteResult] = await pool.query(

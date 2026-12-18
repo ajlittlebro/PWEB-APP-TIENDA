@@ -32,7 +32,6 @@ function CUUsuarios() {
           setValue("id_usuario", usuario.id_usuario);
           setValue("nombre", usuario.nombre);
           setValue("correo", usuario.correo);
-          setValue("contrasena", usuario.contrasena);
           setIdUsuario(usuario.id_usuario);
           setSelectedRol({
             value: usuario.id_rol,
@@ -60,11 +59,11 @@ function CUUsuarios() {
 
     try {
       if (params.id) {
-        setDataLoaded(false);
         await updateUsuario(params.id, dataValid);
       } else {
         await createUsuario(dataValid);
       }
+      setDataLoaded(false);
 
       const response = { status: 200 };
 
@@ -124,9 +123,9 @@ function CUUsuarios() {
           Contraseña
         </h3>
         <input
-          type="text"
-          placeholder="Contrasena"
-          {...register("contrasena", { required: true })}
+          type="password"
+          placeholder={params.id ? "Dejar vacío para no cambiarla" : "Contraseña"}
+          {...register("contrasena", { required: !params.id })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />

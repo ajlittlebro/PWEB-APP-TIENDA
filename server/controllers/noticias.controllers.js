@@ -49,7 +49,7 @@ export const createNoticia = async (req, res) => {
 
     let imagen = null;
 
-    if (req.files.image) {
+    if (req.files?.image) {
       const resultado = await uploadImagen(req.files.image.tempFilePath);
       await fs.remove(req.files.image.tempFilePath);
       imagen = {
@@ -104,8 +104,10 @@ export const deleteNoticia = async (req, res) => {
 
     const imageUrl = result[0].imagen;
     if (imageUrl) {
-      const publicId = imageUrl.match(/ImagenesPWEB\/[\w-]+/)[0];
-      await deleteImagen(publicId);
+      const publicIdMatch = imageUrl.match(/ImagenesPWEB\/[\w-]+/);
+      if (publicIdMatch) {
+        await deleteImagen(publicIdMatch[0]);
+      }
     }
 
     const [deleteResult] = await pool.query(
@@ -138,10 +140,12 @@ export const updateNoticia = async (req, res) => {
       };
     }
 
-    const updateData = {
-      ...req.body,
-      imagen: imagen !== null ? imagen.url : null,
-    };
+    // Solo se actualizan estos campos; la imagen solo si se sube una nueva.
+    const { titulo, descripcion, fecha } = req.body;
+    const updateData = { titulo, descripcion, fecha };
+    if (imagen !== null) {
+      updateData.imagen = imagen.url;
+    }
 
     const [result] = await pool.query(
       "UPDATE noticias SET ? WHERE id_noticia = ?",
