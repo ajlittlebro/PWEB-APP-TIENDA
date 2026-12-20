@@ -42,7 +42,7 @@ test("Storefront and dashboard in Chrome", async (t) => {
     let json = [],
       status = 200;
     if (url === "/verify")
-      json = signedIn ? { nombre: "Cliente Ejemplo", id: 2, id_rol: admin ? 1 : 2, correo: "demo@example.org" } : false;
+      json = signedIn ? { nombre: "Cliente Ejemplo", id: 2, id_rol: admin ? 1 : 2, correo: "cliente@example.org" } : false;
     if (url === "/tienda/productos")
       json = [
         product,
@@ -76,7 +76,7 @@ test("Storefront and dashboard in Chrome", async (t) => {
       await page.goto(base + "/tienda/catalogo");
       await page.locator(".juegos article").first().waitFor();
       await checkWidth("catalog " + width);
-      if (process.env.CAPTURE_DEMO) await page.screenshot({ path: "docs/catalog-" + width + ".png" });
+      if (process.env.CAPTURE_DOCS) await page.screenshot({ path: "docs/catalog-" + width + ".png" });
       await page.getByLabel("Buscar videojuego").fill("sin coincidencias");
       await page.getByLabel("Buscar videojuego").press("Enter");
       await page.getByText(/Sin resultados/).waitFor();
@@ -98,7 +98,7 @@ test("Storefront and dashboard in Chrome", async (t) => {
     await page.getByLabel("Tarjeta").check();
     await checkWidth("checkout");
     for (const [name, value] of Object.entries({
-      calle: "Demo",
+      calle: "Juárez",
       numcasa: "15",
       colonia: "Centro",
       ciudad: "Monterrey",

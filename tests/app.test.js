@@ -10,7 +10,7 @@ process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = randomBytes(32).toString("hex");
 process.env.CLOUDINARY_API_KEY = "";
 process.env.CLOUDINARY_API_SECRET = "";
-process.env.CLOUDINARY_CLOUD_NAME = "demo-local";
+process.env.CLOUDINARY_CLOUD_NAME = "nube-local";
 process.env.RESEND_API_KEY = "";
 const { default: app } = await import("../server/app.js");
 const { pool } = await import("../server/db.js");
@@ -58,7 +58,7 @@ const item = { id_producto: 5, cantidad: 2, precio: "999.00" };
 const order = {
   envio: "Estándar",
   id_metodo: 1,
-  calle: "Demo",
+  calle: "Juárez",
   numcasa: "15",
   colonia: "Centro",
   ciudad: "Monterrey",
@@ -127,7 +127,7 @@ for (const scenario of ["reject", "shared", "success"])
     const events = [];
     const actions = transaction(t, async (sql) => {
       if (sql.startsWith("SELECT"))
-        return [[{ imagen: "https://res.cloudinary.com/demo-local/image/upload/v1/ImagenesPWEB/demo.png" }]];
+        return [[{ imagen: "https://res.cloudinary.com/nube-local/image/upload/v1/ImagenesPWEB/portada.png" }]];
       if (scenario === "reject") throw Object.assign(Error(), { errno: 1451 });
       return [{ affectedRows: 1 }];
     });
@@ -138,7 +138,7 @@ for (const scenario of ["reject", "shared", "success"])
     assert.equal(res.code, scenario === "reject" ? 409 : 204);
     assert.deepEqual(
       events,
-      scenario === "success" ? [["ImagenesPWEB/demo", "begin", "commit", "release"]] : [],
+      scenario === "success" ? [["ImagenesPWEB/portada", "begin", "commit", "release"]] : [],
     );
   });
 test("local file lifecycle", async (t) => {
@@ -159,7 +159,7 @@ test("recovery sends one link and invalidates it on password change", async (t) 
   });
   t.mock.method(pool, "query", async (sql, args) => {
     if (sql.startsWith("SELECT id_usuario,"))
-      return [[{ id_usuario: 3, correo: "demo@example.org", session_version: 0 }]];
+      return [[{ id_usuario: 3, correo: "cliente@example.org", session_version: 0 }]];
     if (sql.startsWith("INSERT")) stored = args[3];
     if (sql.startsWith("SELECT id_usuario FROM")) return [args[0] === stored ? [{ id_usuario: 3 }] : []];
     if (sql.startsWith("UPDATE")) {
@@ -169,10 +169,10 @@ test("recovery sends one link and invalidates it on password change", async (t) 
     if (sql.startsWith("DELETE")) stored = null;
     return [{}];
   });
-  await sendRecovery("demo@example.org");
+  await sendRecovery("cliente@example.org");
   assert.match(link, /^[0-9a-f]{64}$/);
   assert.notEqual(link, stored);
-  const req = { ip: "local", body: { token: link, contrasena: "demo-password" } },
+  const req = { ip: "local", body: { token: link, contrasena: "clave-de-prueba" } },
     res = response();
   await resetPassword(req, res);
   assert.equal(res.code, 204);
@@ -201,13 +201,13 @@ test("HTTP routes, role checks and session revocation", async (t) => {
       await fetch(base + "/recuperar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ correo: "demo@example.org" }),
+        body: JSON.stringify({ correo: "cliente@example.org" }),
       })
     ).status,
     503,
   );
 });
-test("demo seeding does not erase existing data", async () => {
+test("seeding does not erase existing data", async () => {
   const source = await readFile("docker/seed.mjs", "utf8");
   assert.doesNotMatch(source, /\b(TRUNCATE|DROP|DELETE FROM)\b/i);
 });

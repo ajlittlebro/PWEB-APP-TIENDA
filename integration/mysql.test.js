@@ -30,7 +30,7 @@ test(
       return text ? JSON.parse(text) : null;
     }
     await request("/register", {
-      nombre: "Demo CI",
+      nombre: "Cliente CI",
       correo: randomUUID() + "@example.org",
       contrasena: "fixture-password",
     });
@@ -42,7 +42,7 @@ test(
     assert.equal(line.cantidad, 2);
     const [method] = await request("/tienda/metodos");
     const order = {
-      calle: "Demo",
+      calle: "Juárez",
       numcasa: "1",
       colonia: "Centro",
       ciudad: "Monterrey",
