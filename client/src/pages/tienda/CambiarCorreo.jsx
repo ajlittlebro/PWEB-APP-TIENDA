@@ -1,7 +1,7 @@
-import React from "react";
+import CambioCuenta from "../../components/CambioCuenta";
 
 function CambiarCorreo() {
-  return <h1>Cambiar Correo</h1>;
+  return <CambioCuenta campo="correo" titulo="Cambiar correo" />;
 }
 
 export default CambiarCorreo;

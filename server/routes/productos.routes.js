@@ -17,4 +17,8 @@ router.post("/crud/productos", authRequired, adminRequired, createProducto);
 router.put("/crud/productos/:id", authRequired, adminRequired, updateProducto);
 router.delete("/crud/productos/:id", authRequired, adminRequired, deleteProducto);
 
+router.get("/tienda/productos", getProductos);
+
+router.get("/tienda/productos/:id", getProducto);
+
 export default router;

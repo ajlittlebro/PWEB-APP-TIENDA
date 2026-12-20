@@ -1,99 +1,92 @@
-import React from 'react';
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+const preguntas = [
+  [
+    "pedido",
+    "¿Cómo puedo ver los detalles de mi pedido?",
+    "Inicia sesión y abre Pedidos. Busca el título o número de pedido y selecciona Ver detalles para consultar el envío, el domicilio y el total.",
+  ],
+  [
+    "devolucion",
+    "¿Cómo realizo una devolución?",
+    "Las compras son simuladas. No se realizan cargos ni envíos reales, por lo que tampoco se procesan devoluciones.",
+  ],
+  [
+    "clave",
+    "¿Cómo cambio mi contraseña?",
+    "En Mi cuenta elige Cambiar junto a Contraseña. Introduce tu contraseña actual y la nueva. Si perdiste el acceso, abre Iniciar sesión y elige ¿Has olvidado tu contraseña?",
+  ],
+  [
+    "contacto",
+    "¿Cómo contacto al servicio al cliente?",
+    "Para solicitar asistencia al administrador, indica el número de pedido y describe el problema. No compartas contraseñas ni datos bancarios.",
+  ],
+  [
+    "privacidad",
+    "Política de privacidad",
+    "Usa datos ficticios. La tienda guarda tus datos de cuenta, productos y pedidos en la base local. Los registros de venta y envío se conservan al cerrar la cuenta.",
+  ],
+  [
+    "terminos",
+    "Términos de servicio",
+    "Este proyecto académico permite simular compras en pesos mexicanos. Las fechas y existencias son ilustrativas. Ningún pedido genera una obligación de pago.",
+  ],
+];
 
 function Soporte() {
-  const toggleDropdown = (id) => {
-    var dropdown = document.getElementById(id);
-    dropdown.classList.toggle('hidden');
-  };
+  const { hash } = useLocation();
+  useEffect(() => {
+    const destino = document.getElementById(hash.slice(1));
+    if (destino?.tagName === "DETAILS") {
+      destino.open = true;
+      destino.scrollIntoView();
+    }
+  }, [hash]);
 
   return (
-    <div className=" text-white p-4">
-    <div className="bg-gray-800 p-4">
-    <nav className="container mx-auto px-6 py-4">
-    <ul className="flex space-x-8">
-            <li>
-                <a href="/tienda/catalogo" className="text-white hover:text-gray-300">Catálogo</a>
-            </li>
-            <li>
-                <a href="/tienda/sobrenosotros" className="text-white hover:text-gray-300">Sobre Nosotros</a>
-            </li>
-            <li>
-                <a href="/tienda/noticias" className="text-white hover:text-gray-300">Noticias</a>
-            </li>
-            
-            <li>
-                <a href="/tienda/wishlist" className="text-white hover:text-gray-300">Wishlist</a>
-            </li>
-            <li>
-                <a href="/tienda/carrito" className="text-white hover:text-gray-300">Carrito</a>
-            </li>
-            <li>
-                <a href="/tienda/soporte" className="text-white hover:text-gray-300">Soporte</a>
-            </li>
-        </ul>
-    </nav>
-</div>
-      <h1 className="text-4xl font-bold mb-6 text-purple-500">Soporte</h1>
-        <p className="text-lg text-white mb-4 text-right">Contáctanos o lee las preguntas frecuentes de la comunidad abajo</p>
-
-        <header className="text-xl font-bold mb-4 bg-gradient-to-r from-purple-700 via-purple-500 to-pink-500 text-white p-4 rounded-lg shadow-md">
-            <div className="flex items-center justify-between">
-                <div>
-                    
-                    <div className="flex items-center">
-                        <p className="text-5xl text-orange-500 font-bold mr-2">¿Necesitas ayuda técnica?</p>
-                        <div className="border-l-4 border-orange-500 h-12"></div>
-                    </div>
-                </div>
-                <div className="text-right ml-4">
-                    <p className="text-lg text-white mb-1">Correo: soporte@tienda.com</p>
-                    <p className="text-md text-white mb-0">Calle, No. Casa, Colonia, Ciudad, Provincia, CP, México</p>
-                </div>
-            </div>
-        </header>
-
-        <section className="mb-8">
-            <h2 className="text-2xl text-white font-bold mb-4">Preguntas Frecuentes</h2>
-            <ul className="list-disc pl-4">
-                <li className="mb-4">
-                    <button className="focus:outline-none border-b-2 border-purple-500 py-2 text-white rounded-md shadow-md" onClick={() => toggleDropdown('dropdown1')}>
-                        <span className="text-orange-500">¿Cómo realizo una devolución?</span>
-                    </button>
-                    <div id="dropdown1" className="hidden mt-2 text-white">
-                        <p className="border-l-2 border-orange-500 pl-4 py-2">Pregunta 1: Para realizar una devolución, por favor sigue los siguientes pasos...</p>
-                    </div>
-                </li>
-                <li className="mb-4">
-                    <button className="focus:outline-none border-b-2 border-purple-500 py-2 text-white rounded-md shadow-md" onClick={() => toggleDropdown('dropdown2')}>
-                        <span className="text-orange-500">¿Cómo cambio mi contraseña?</span>
-                    </button>
-                    <div id="dropdown2" className="hidden mt-2 text-white">
-                        <p className="border-l-2 border-orange-500 pl-4 py-2">Pregunta 2: Para cambiar tu contraseña, sigue estos pasos...</p>
-                    </div>
-                </li>
-                <li className="mb-4">
-                    <button className="focus:outline-none border-b-2 border-purple-500 py-2 text-white rounded-md shadow-md" onClick={() => toggleDropdown('dropdown3')}>
-                        <span className="text-orange-500">¿Cómo contacto al servicio al cliente?</span>
-                    </button>
-                    <div id="dropdown3" className="hidden mt-2 text-white">
-                        <p className="border-l-2 border-orange-500 pl-4 py-2">Pregunta 3: Puedes contactar a nuestro servicio al cliente llamando al número...</p>
-                    </div>
-                </li>
-                <li className="mb-4">
-                    <button className="focus:outline-none border-b-2 border-purple-500 py-2 text-white rounded-md shadow-md" onClick={() => toggleDropdown('dropdown4')}>
-                        <span className="text-orange-500">¿Cómo rastreo mi pedido?</span>
-                    </button>
-                    <div id="dropdown4" className="hidden mt-2 text-white">
-                        <p className="border-l-2 border-orange-500 pl-4 py-2">Pregunta 4: Para rastrear tu pedido, inicia sesión en tu cuenta y ve a la sección de...</p>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        
-
-    </div>
+    <>
+      <h1>Soporte</h1>
+      <div className="ayuda">
+        <h2>
+          ¿NECESITAS
+          <br />
+          AYUDA
+          <br />
+          TÉCNICA?
+        </h2>
+        <div>
+          <strong>
+            LEE LAS PREGUNTAS
+            <br />
+            FRECUENTES DE LA COMUNIDAD ABAJO
+          </strong>
+          {import.meta.env.VITE_SUPPORT_EMAIL ? (
+            <p>
+              Correo{" "}
+              <a href={"mailto:" + import.meta.env.VITE_SUPPORT_EMAIL}>
+                {import.meta.env.VITE_SUPPORT_EMAIL}
+              </a>
+            </p>
+          ) : (
+            <p>Proyecto académico · Consulta las preguntas frecuentes</p>
+          )}
+          <p>
+            Dirección <span>San Nicolás de los Garza, Nuevo León, México</span>
+          </p>
+        </div>
+      </div>
+      <h3 className="font-bold mb-3">PREGUNTAS FRECUENTES</h3>
+      <div className="preguntas">
+        {preguntas.map(([id, pregunta, respuesta], i) => (
+          <details id={id} key={id} open={!hash && i === 0}>
+            <summary>{pregunta}</summary>
+            <p>{respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </>
   );
 }
 
-export default Soporte;
+export default Soporte;

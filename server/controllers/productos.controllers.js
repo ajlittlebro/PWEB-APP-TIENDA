@@ -1,6 +1,5 @@
 import { pool } from "../db.js";
-import { deleteImagen, uploadImagen } from "../libs/cloudinary.js";
-import fs from "fs-extra";
+import { mediaActions } from "../libs/media.js";
 
 export const getProductos = async (req, res) => {
   try {
@@ -10,11 +9,11 @@ export const getProductos = async (req, res) => {
       LEFT JOIN editoras e ON p.id_editora = e.id_editora
       LEFT JOIN desarrolladores d ON p.id_desarrollador = d.id_desarrollador
       LEFT JOIN plataformas pl ON p.id_plataforma = pl.id_plataforma
+      WHERE ? OR p.estado = 1
       ORDER BY p.creadaEn ASC
     `;
 
-    const [result] = await pool.query(productosQuery);
-    console.log(result);
+    const [result] = await pool.query(productosQuery, [req.path.startsWith("/crud/")]);
     res.json(result);
   } catch (error) {
     return res.status(500).json({ message: error.message });
@@ -29,10 +28,10 @@ export const getProducto = async (req, res) => {
       LEFT JOIN editoras e ON p.id_editora = e.id_editora
       LEFT JOIN desarrolladores d ON p.id_desarrollador = d.id_desarrollador
       LEFT JOIN plataformas pl ON p.id_plataforma = pl.id_plataforma
-      WHERE p.id_producto = ?
+      WHERE p.id_producto = ? AND (? OR p.estado = 1)
     `;
 
-    const [result] = await pool.query(productoQuery, [req.params.id]);
+    const [result] = await pool.query(productoQuery, [req.params.id, req.path.startsWith("/crud/")]);
     if (result.length === 0) {
       return res.status(404).json({ message: "Producto no encontrado" });
     }
@@ -42,181 +41,32 @@ export const getProducto = async (req, res) => {
   }
 };
 
-export const createProducto = async (req, res) => {
-  try {
-    const {
-      nombre,
-      precio,
-      descripcion,
-      fecha_lanzamiento,
-      id_editora,
-      id_desarrollador,
-      id_plataforma,
-      existencia,
-    } = req.body;
-    let imagen = null;
-
-    if (req.files?.image) {
-      const resultado = await uploadImagen(req.files.image.tempFilePath);
-      await fs.remove(req.files.image.tempFilePath);
-      imagen = {
-        url: resultado.secure_url,
-        public_id: resultado.public_id,
-      };
-    }
-
-    const createProductQuery = `
-      INSERT INTO productos(nombre, precio, descripcion, fecha_lanzamiento, id_editora, id_desarrollador, id_plataforma, existencia, imagen)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `;
-
-    const [result] = await pool.query(createProductQuery, [
-      nombre,
-      precio,
-      descripcion,
-      fecha_lanzamiento,
-      id_editora,
-      id_desarrollador,
-      id_plataforma,
-      existencia,
-      imagen !== null ? imagen.url : null,
-    ]);
-
-    const [registro] = await pool.query(
-      "SELECT creadaEn, actualizadoEn FROM productos WHERE id_producto = ?",
-      [result.insertId]
-    );
-
-    const [editoraInfo] = await pool.query(
-      "SELECT nombre FROM editoras WHERE id_editora = ?",
-      [id_editora]
-    );
-
-    const [desarrolladorInfo] = await pool.query(
-      "SELECT nombre FROM desarrolladores WHERE id_desarrollador = ?",
-      [id_desarrollador]
-    );
-
-    const [plataformaInfo] = await pool.query(
-      "SELECT nombre FROM plataformas WHERE id_plataforma = ?",
-      [id_plataforma]
-    );
-
-    console.log(result);
-    res.json({
-      id: result.insertId,
-      nombre,
-      descripcion,
-      fecha_lanzamiento,
-      imagen: imagen,
-      existencia,
-      id_desarrollador,
-      id_editora,
-      id_plataforma,
-      nombre_editora: editoraInfo[0].nombre,
-      nombre_desarrollador: desarrolladorInfo[0].nombre,
-      nombre_plataforma: plataformaInfo[0].nombre,
-      creadaEn: registro[0].creadaEn,
-      actualizadoEn: registro[0].actualizadoEn,
-    });
-  } catch (error) {
-    return res.status(500).json({ message: error.message });
-  }
-};
-
-export const deleteProducto = async (req, res) => {
-  try {
-    const [result] = await pool.query(
-      "SELECT imagen FROM productos WHERE id_producto = ?",
-      [req.params.id]
-    );
-
-    if (result.length === 0) {
-      return res.status(404).json({ message: "Producto no encontrado" });
-    }
-
-    const imageUrl = result[0].imagen;
-    if (imageUrl) {
-      const publicIdMatch = imageUrl.match(/ImagenesPWEB\/[\w-]+/);
-      if (publicIdMatch) {
-        await deleteImagen(publicIdMatch[0]);
-      }
-    }
-
-    const [deleteResult] = await pool.query(
-      "DELETE FROM productos WHERE id_producto = ?",
-      [req.params.id]
-    );
-
-    if (deleteResult.affectedRows === 0) {
-      return res.status(404).json({ message: "Producto no encontrado" });
-    }
-
-    return res.sendStatus(204);
-  } catch (error) {
-    return res.status(500).json({ message: error.message });
-  }
-};
-
-export const updateProducto = async (req, res) => {
-  try {
-    const nuevaImagen = req.files?.image;
-
-    const [productoExistente] = await pool.query(
-      "SELECT imagen FROM productos WHERE id_producto = ?",
-      [req.params.id]
-    );
-
-    if (productoExistente.length === 0) {
-      return res.status(404).json({ message: "Producto no encontrado" });
-    }
-
-    if (nuevaImagen && productoExistente[0].imagen) {
-      const imageUrl = productoExistente[0].imagen;
-      const publicIdMatch = imageUrl.match(/ImagenesPWEB\/[\w-]+/);
-      if (publicIdMatch) {
-        const publicId = publicIdMatch[0];
-        await deleteImagen(publicId);
-      }
-    }
-
-    let imagen = null;
-    if (req.files && req.files.image) {
-      const resultado = await uploadImagen(req.files.image.tempFilePath);
-      await fs.remove(req.files.image.tempFilePath);
-      imagen = {
-        url: resultado.secure_url,
-        public_id: resultado.public_id,
-      };
-    }
-
-    const updateData = {
-      ...req.body,
-      imagen: imagen !== null ? imagen.url : null,
-    };
-
-    const [result] = await pool.query(
-      "UPDATE productos SET nombre = ?, precio = ?, descripcion = ?, fecha_lanzamiento = ?, id_editora = ?, id_desarrollador = ?, id_plataforma = ?, existencia = ?, imagen = ? WHERE id_producto = ?",
-      [
-        req.body.nombre,
-        req.body.precio,
-        req.body.descripcion,
-        req.body.fecha_lanzamiento,
-        req.body.id_editora,
-        req.body.id_desarrollador,
-        req.body.id_plataforma,
-        req.body.existencia,
-        imagen ? imagen.url : productoExistente[0].imagen,
-        req.params.id,
-        updateData ]
-    );
-
-    if (result.affectedRows === 0) {
-      return res.status(404).json({ message: "Producto no encontrado" });
-    }
-
-    res.json(result);
-  } catch (error) {
-    return res.status(500).json({ message: error.message });
-  }
-};
+export const {
+  create: createProducto,
+  update: updateProducto,
+  remove: deleteProducto,
+} = mediaActions(
+  "productos",
+  "id_producto",
+  ({
+    nombre,
+    precio,
+    descripcion,
+    fecha_lanzamiento,
+    id_editora,
+    id_desarrollador,
+    id_plataforma,
+    existencia,
+    clasificacion,
+  }) => ({
+    nombre,
+    precio,
+    descripcion,
+    fecha_lanzamiento,
+    id_editora,
+    id_desarrollador,
+    id_plataforma,
+    existencia,
+    clasificacion: clasificacion || "Sin clasificar",
+  }),
+);

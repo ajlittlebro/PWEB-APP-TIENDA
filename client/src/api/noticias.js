@@ -1,6 +1,6 @@
 import axios from "./axios.js";
 
-export const getNoticiasRequest = () => axios.get("/crud/noticias");
+export const getNoticiasRequest = () => axios.get("/tienda/noticias");
 
 export const getNoticiaRequest = (id) => axios.get("/crud/noticias/" + id);
 

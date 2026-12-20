@@ -1,6 +1,6 @@
 import axios from "./axios.js";
 
-export const getImagenesRequest = () => axios.get("/crud/imagenes");
+export const getImagenesRequest = () => axios.get("/tienda/imagenes");
 
 export const getImagenRequest = (id) => axios.get("/crud/imagenes/" + id);
 
@@ -34,5 +34,4 @@ export const updateImagenRequest = (id, imagen) => {
   });
 };
 
-export const deleteImagenRequest = (id) =>
-  axios.delete("/crud/imagenes/" + id);
+export const deleteImagenRequest = (id) => axios.delete("/crud/imagenes/" + id);

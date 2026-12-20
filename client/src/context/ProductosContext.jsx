@@ -1,72 +1,53 @@
-import { createContext, useContext, useState } from "react";
+import PropTypes from "prop-types";
+import { useCallback, useState } from "react";
 import {
   createProductoRequest,
-  getProductosRequest,
+  getInventoryRequest,
   deleteProductoRequest,
-  getProductoRequest,
+  getInventoryItemRequest,
   updateProductoRequest,
 } from "../api/productos.js";
 
-const productosContext = createContext();
-
-export const useProductos = () => {
-  const context = useContext(productosContext);
-
-  if (!context) {
-    throw new Error("useProductos must be used within a ProductoProvider");
-  }
-
-  return context;
-};
+import { productosContext } from "./ProductosContext.js";
 
 export function ProductoProvider({ children }) {
   const [productos, setProductos] = useState([]);
   const [dataLoaded, setDataLoaded] = useState(false);
 
-  const getProductos = async () => {
+  const getProductos = useCallback(async () => {
     try {
       if (!dataLoaded) {
-        const res = await getProductosRequest();
+        const res = await getInventoryRequest();
         setProductos(res.data);
         setDataLoaded(true);
       }
     } catch (error) {
       console.error(error);
     }
-  };
+  }, [dataLoaded]);
   const createProducto = async (producto) => {
-    const res = await createProductoRequest(producto);
-    console.log(res);
+    return createProductoRequest(producto);
   };
 
   const deleteProducto = async (id) => {
     try {
       const res = await deleteProductoRequest(id);
-      if (res.status === 204)
-        setProductos(
-          productos.filter((producto) => producto.id_producto !== id)
-        );
+      if (res.status === 204) setProductos(productos.filter((producto) => producto.id_producto !== id));
     } catch (error) {
       console.error(error);
     }
   };
 
-  const getProducto = async (id) => {
+  const getProducto = useCallback(async (id) => {
     try {
-      const res = await getProductoRequest(id);
+      const res = await getInventoryItemRequest(id);
       return res.data;
     } catch (error) {
       console.error(error);
     }
-  };
+  }, []);
 
-  const updateProducto = async (id, producto) => {
-    try {
-      await updateProductoRequest(id, producto);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const updateProducto = (id, producto) => updateProductoRequest(id, producto);
 
   return (
     <productosContext.Provider
@@ -85,3 +66,5 @@ export function ProductoProvider({ children }) {
     </productosContext.Provider>
   );
 }
+
+ProductoProvider.propTypes = { children: PropTypes.node.isRequired };

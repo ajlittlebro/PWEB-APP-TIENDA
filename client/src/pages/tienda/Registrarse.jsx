@@ -1,7 +1,7 @@
-import React from "react";
+import TiendaLogin from "./TiendaLogin";
 
 function Registrarse() {
-  return <h1>Registrarse</h1>;
+  return <TiendaLogin registro />;
 }
 
 export default Registrarse;

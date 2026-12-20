@@ -1,0 +1,61 @@
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import api from "../../api/axios";
+
+export default function Recuperar() {
+  const token = useLocation().hash.slice(1);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+  async function submit(event) {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    setBusy(true);
+    setError("");
+    try {
+      if (token) await api.post("/restablecer", { token, contrasena: data.contrasena });
+      else await api.post("/recuperar", { correo: data.correo });
+      setDone(true);
+    } catch (e) {
+      const detail = e.response?.data;
+      setError(
+        detail?.message ||
+          (Array.isArray(detail) && detail[0]) ||
+          "No se pudo completar la solicitud. Inténtalo más tarde.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <form className="cuenta ingreso" onSubmit={submit}>
+      <h1>{token ? "Nueva contraseña" : "Recuperar contraseña"}</h1>
+      {done ? (
+        <p role="status">
+          {token
+            ? "Contraseña actualizada. Vuelve a iniciar sesión."
+            : "Si existe una cuenta con ese correo, recibirás un enlace válido durante 15 minutos."}
+        </p>
+      ) : (
+        <>
+          {token ? (
+            <label>
+              Nueva contraseña
+              <input type="password" autoComplete="new-password" minLength={6} required name="contrasena" />
+            </label>
+          ) : (
+            <label>
+              Correo electrónico
+              <input name="correo" type="email" autoComplete="email" required />
+            </label>
+          )}
+          {error && <p role="alert">{error}</p>}
+          <button className="accion" disabled={busy}>
+            {busy ? "Procesando…" : token ? "Guardar contraseña" : "Enviar enlace"}
+          </button>
+        </>
+      )}
+      <Link to="/tienda/login">Volver a iniciar sesión</Link>
+    </form>
+  );
+}

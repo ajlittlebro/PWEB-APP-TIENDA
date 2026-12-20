@@ -1,5 +1,7 @@
-﻿# Vuelve a cargar los datos de ejemplo (vacía carrito, wishlist y cambios hechos a mano).
-# MySQL debe estar en marcha (docker\iniciar.ps1).
-$root = Split-Path -Parent $PSScriptRoot
-Set-Location $root
-node docker/seed.mjs
+# Solo admite una tienda sin datos.
+$ErrorActionPreference = "Stop"
+Push-Location (Split-Path -Parent $PSScriptRoot)
+try {
+    node docker/seed.mjs --docker
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo inicializar la tienda." }
+} finally { Pop-Location }

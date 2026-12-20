@@ -19,7 +19,3 @@ export const deleteProductoCarrito = (id_producto) => {
 export const clearCarrito = () => {
   return axios.delete("/tienda/carrito/eliminarCarrito");
 };
-
-export const addProductoToCarrito = (id_producto) => {
-  return axios.post("/tienda/carrito/addtocarrito", { id_producto });
-};

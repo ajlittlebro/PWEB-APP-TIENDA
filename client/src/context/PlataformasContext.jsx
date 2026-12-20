@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from "react";
+import PropTypes from "prop-types";
+import { useCallback, useState } from "react";
 import {
   createPlataformaRequest,
   getPlataformasRequest,
@@ -7,36 +8,25 @@ import {
   updatePlataformaRequest,
 } from "../api/plataformas.js";
 
-const plataformasContext = createContext();
-
-export const usePlataformas = () => {
-  const context = useContext(plataformasContext);
-
-  if (!context) {
-    throw new Error("usePlataformas must be used within a PlataformaProvider");
-  }
-
-  return context;
-};
+import { plataformasContext } from "./PlataformasContext.js";
 
 export function PlataformaProvider({ children }) {
   const [plataformas, setPlataformas] = useState([]);
   const [dataLoaded, setDataLoaded] = useState(false);
 
-  const getPlataformas = async () => {
+  const getPlataformas = useCallback(async () => {
     try {
-      if (!dataLoaded) { 
+      if (!dataLoaded) {
         const res = await getPlataformasRequest();
         setPlataformas(res.data);
-        setDataLoaded(true); 
+        setDataLoaded(true);
       }
     } catch (error) {
       console.error(error);
     }
-  };
+  }, [dataLoaded]);
   const createPlataforma = async (plataforma) => {
-    const res = await createPlataformaRequest(plataforma);
-    console.log(res);
+    return createPlataformaRequest(plataforma);
   };
 
   const deletePlataforma = async (id) => {
@@ -49,22 +39,16 @@ export function PlataformaProvider({ children }) {
     }
   };
 
-  const getPlataforma = async (id) => {
+  const getPlataforma = useCallback(async (id) => {
     try {
       const res = await getPlataformaRequest(id);
       return res.data;
     } catch (error) {
       console.error(error);
     }
-  };
+  }, []);
 
-  const updatePlataforma = async (id, plataforma) => {
-    try {
-      await updatePlataformaRequest(id, plataforma);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const updatePlataforma = (id, plataforma) => updatePlataformaRequest(id, plataforma);
 
   return (
     <plataformasContext.Provider
@@ -75,10 +59,12 @@ export function PlataformaProvider({ children }) {
         deletePlataforma,
         getPlataforma,
         updatePlataforma,
-        setDataLoaded
+        setDataLoaded,
       }}
     >
       {children}
     </plataformasContext.Provider>
   );
 }
+
+PlataformaProvider.propTypes = { children: PropTypes.node.isRequired };

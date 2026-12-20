@@ -5,7 +5,7 @@ export const getCarrito = async (req, res) => {
     const userId = req.usuario.id;
 
     const carritoQuery = `
-      SELECT c.cantidad, p.id_producto, p.nombre AS nombre, p.precio, p.imagen AS imagen, pl.nombre AS nombre_plataforma
+      SELECT c.cantidad, IF(p.estado = 1, p.existencia, 0) AS existencia, p.id_producto, p.nombre AS nombre, p.precio, p.imagen AS imagen, pl.nombre AS nombre_plataforma
       FROM carrito c
       INNER JOIN productos p ON c.id_producto = p.id_producto
       INNER JOIN plataformas pl ON p.id_plataforma = pl.id_plataforma
@@ -20,55 +20,59 @@ export const getCarrito = async (req, res) => {
   }
 };
 
-export const postCarrito = async (req, res) => {
-  try {
-    const { id_producto } = req.body;
-    const userId = req.usuario.id;
-
-    const [productoExistente] = await pool.query(
-      "SELECT * FROM carrito WHERE id_usuario = ? AND id_producto = ?",
-      [userId, id_producto]
-    );
-
-    if (productoExistente.length === 0) {
-      await pool.query(
-        "INSERT INTO carrito (id_usuario, id_producto, cantidad) VALUES (?, ?, 1)",
-        [userId, id_producto]
-      );
-    }
-
-    return res.sendStatus(200);
-  } catch (error) {
-    return res.status(500).json({ message: error.message });
-  }
-};
-
-export const updateCarrito = async (req, res) => {
-  try {
+// The product lock serializes changes with checkout and other cart updates.
+function changeQuantity(add) {
+  return async (req, res) => {
     const { id_producto, cantidad } = req.body;
-    const userId = req.usuario.id;
-
-    const [productoEnCarrito] = await pool.query(
-      "SELECT * FROM carrito WHERE id_usuario = ? AND id_producto = ?",
-      [userId, id_producto]
-    );
-
-    if (productoEnCarrito.length === 0) {
-      return res
-        .status(404)
-        .json({ message: "Producto no encontrado en el carrito" });
+    if (!Number.isSafeInteger(id_producto) || (!add && (!Number.isSafeInteger(cantidad) || cantidad < 1))) {
+      return res.sendStatus(400);
     }
+    const key = [req.usuario.id, id_producto];
+    let db;
+    try {
+      db = await pool.getConnection();
+      await db.beginTransaction();
+      const [[product]] = await db.query(
+        "SELECT existencia FROM productos WHERE id_producto = ? AND estado = 1 FOR UPDATE",
+        [id_producto],
+      );
+      const [[line]] = await db.query(
+        "SELECT cantidad FROM carrito WHERE id_usuario = ? AND id_producto = ? FOR UPDATE",
+        key,
+      );
+      if (!add && !line) {
+        await db.rollback();
+        return res.sendStatus(404);
+      }
+      const target = add ? (line?.cantidad ?? 0) + 1 : cantidad;
+      if (!product || target > product.existencia) {
+        await db.rollback();
+        return res.status(409).json({ message: "No hay suficientes unidades. Revisa el carrito." });
+      }
+      if (line) {
+        await db.query("UPDATE carrito SET cantidad = ? WHERE id_usuario = ? AND id_producto = ?", [
+          target,
+          ...key,
+        ]);
+      } else {
+        await db.query("INSERT INTO carrito (id_usuario, id_producto, cantidad) VALUES (?, ?, ?)", [
+          ...key,
+          target,
+        ]);
+      }
+      await db.commit();
+      return res.json({ cantidad: target });
+    } catch {
+      if (db) await db.rollback();
+      return res.status(500).json({ message: "No se pudo actualizar el carrito" });
+    } finally {
+      db?.release();
+    }
+  };
+}
 
-    await pool.query(
-      "UPDATE carrito SET cantidad = ? WHERE id_usuario = ? AND id_producto = ?",
-      [cantidad, userId, id_producto]
-    );
-
-    return res.sendStatus(200);
-  } catch (error) {
-    return res.status(500).json({ message: error.message });
-  }
-};
+export const postCarrito = changeQuantity(true);
+export const updateCarrito = changeQuantity(false);
 
 export const deleteProductoCarrito = async (req, res) => {
   try {
@@ -77,19 +81,14 @@ export const deleteProductoCarrito = async (req, res) => {
 
     const [productoEnCarrito] = await pool.query(
       "SELECT * FROM carrito WHERE id_usuario = ? AND id_producto = ?",
-      [userId, id_producto]
+      [userId, id_producto],
     );
 
     if (productoEnCarrito.length === 0) {
-      return res
-        .status(404)
-        .json({ message: "Producto no encontrado en el carrito" });
+      return res.status(404).json({ message: "Producto no encontrado en el carrito" });
     }
 
-    await pool.query(
-      "DELETE FROM carrito WHERE id_usuario = ? AND id_producto = ?",
-      [userId, id_producto]
-    );
+    await pool.query("DELETE FROM carrito WHERE id_usuario = ? AND id_producto = ?", [userId, id_producto]);
 
     return res.sendStatus(200);
   } catch (error) {

@@ -1,99 +1,65 @@
-# Videogame Store – Full-Stack Web Application & Admin Dashboard
+# Videogame Store
 
-> **🔒 Security update (November 2026):** this repository was reviewed for security and data protection. Hard-coded credentials (Cloudinary API key/secret and the JWT signing secret) were moved to environment variables (see `.env.example`) and removed from the Git history.
+React and Express storefront with a MySQL inventory and an administration panel. Built for Programación Web at FIME, UANL. The interface is in Spanish and prices are in Mexican pesos. Checkout simulates an order and shipping. No money changes hands.
 
-University project (Programación Web, FIME – UANL, 2024–2025): a multi-tier web application for an online videogame store with a public storefront, a protected admin CRUD dashboard and a RESTful API backed by a relational MySQL database.
+![Storefront with sample products](docs/catalog-1440.png)
 
-> Source code for learning and portfolio purposes. It is not deployed as a production shop.
+[Mobile view](docs/catalog-360.png) · [Tablet view](docs/catalog-768.png)
 
-## Architecture
+## How it works
 
-```
-┌──────────────────────────────┐   HTTP/JSON (axios)   ┌─────────────────────────────┐   SQL    ┌───────────┐
-│  client/  React 18 + Vite    │ ⇄ cookies (JWT)  ⇄    │  server/  Node.js + Express │ ⇄      │  MySQL    │
-│  • Storefront                │                       │  • REST routes per resource │        │  schema:  │
-│  • Admin CRUD dashboard      │                       │  • JWT auth middleware      │        │  BDD.sql  │
-│  • Context API state         │                       │  • Zod request validation   │        └───────────┘
-└──────────────────────────────┘                       │  • Cloudinary image upload  │
-                                                       └─────────────────────────────┘
-```
+The storefront uses React Router, React Hook Form and Axios. Express checks the session cookie and looks up the current role in MySQL. The admin panel loads on demand. A customer can filter the catalog, save games, adjust quantities and see previous orders. Administrators manage the catalog, genres, media, news, accounts, payment methods and shipping status.
 
-### Frontend (`client/`)
-- **React 18** with **Vite** and **React Router 6**
-- **Context API** for shared state – one provider per domain (e.g. `AuthContext`, `CarritoContext`, `WishlistContext`, `ProductosContext`)
-- **Tailwind CSS** for the responsive UI
-- **TanStack Table** for sortable/filterable admin tables
-- **React Hook Form** for forms, **axios** for API calls (with credentials, so the browser sends the session cookie)
-- Storefront: catalog with dynamic filtering, product pages, cart and wishlist, user account pages
-- Admin dashboard (`/crud`): create/read/update/delete for products, genres, platforms, publishers, developers, images, news and users; only reachable after authentication (`RutaProtegida`) and for administrators (`RutaAdmin`)
+Checkout locks the cart and stock rows, checks current prices and quantities and writes the order, line items and shipping record in one transaction. If a price changes, the cart stays intact. The media handlers remove old files after a successful database commit and skip files that another record still uses. Cleanup is best effort. A storage outage may leave an unused file.
 
-### Backend (`server/`)
-- **Node.js** + **Express 4** (ES modules)
-- **JWT** (`jsonwebtoken`) issued at login and stored in an `httpOnly`, `SameSite=Lax` cookie (`Secure` in production), so client-side JavaScript cannot read it
-- **Role-based access control on the server:** `authRequired` checks the session and `requireRole` checks the user's role in the database on every request. Logged-in customers can read catalog data; only administrators can create, update or delete records and manage users and roles (otherwise `403`)
-- **bcryptjs** for password hashing
-- **Zod** schemas for request validation
-- **Cloudinary** (via `express-fileupload`) for image uploads
-- **mysql2/promise** connection pool
+## Local setup
 
-### Database (`server/sql/BDD.sql`)
-Relational MySQL schema with the tables `usuarios`, `roles`, `productos`, `generos`, `productos_generos` (n:m), `plataformas`, `editoras`, `desarrolladores`, `imagenes`, `noticias`, `carrito`, `wishlist`, `ventas`, `detalle_venta` and `metododepago`.
+Use Node.js 22.12 or later and npm. Start in the repository root. Run the following in PowerShell.
 
-## Getting started
-
-Requirements: Node.js 18+, a local MySQL server and a Cloudinary account (for image uploads).
-
-```bash
-# 1. Database
-mysql -u root -p < server/sql/BDD.sql
-
-# 2. Environment variables
-cp .env.example .env        # then fill in your own values
-
-# 3. Backend (http://localhost:4000)
-npm install
-npm run dev
-
-# 4. Frontend (http://localhost:5173)
-cd client
-npm install
-npm run dev
+```powershell
+npm ci
+npm ci --prefix client
+Copy-Item .env.example .env -NoClobber
 ```
 
-### Alternative: MySQL and the API in Docker
+Set DB_PASSWORD, JWT_SECRET and SEED_ADMIN_PASSWORD in the local .env file. Use a random secret and a unique password for the sample administrator. Retain the database name tienda-db. Leave Cloudinary variables blank for local JPG, PNG and WebP storage. Keep credentials outside Git. Existing installations can keep their .env file.
 
-On Windows with Docker Desktop, `docker/iniciar.ps1` starts MySQL 8 and the API (Node 22 LTS) in containers, loads the schema and sample data on the first run, and starts the Vite frontend. `docker/detener.ps1` stops the containers and `docker/cargar-datos.ps1` reloads the sample data (`docker/seed.mjs`).
+### Windows with Docker Desktop
 
-### Environment variables
+With Docker Desktop running, execute the following command.
 
-| Variable | Purpose |
-| --- | --- |
-| `PORT` | API port (default `4000`) |
-| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL connection |
-| `JWT_SECRET` | Secret used to sign and verify JWTs (required) |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary credentials |
-| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Admin user created by `docker/seed.mjs` (local sample data only) |
-
-`.env` is listed in `.gitignore` and must never be committed.
-
-## Project structure
-
+```powershell
+.\docker\iniciar.ps1
 ```
-client/            React frontend (Vite)
-  src/api/         axios request functions per resource
-  src/context/     Context API providers
-  src/pages/tienda Storefront pages
-  src/pages/crud   Admin dashboard pages
-server/            Express API
-  routes/          REST routes per resource
-  controllers/     Request handlers
-  middlewares/     JWT auth, role check + Zod validation
-  libs/            JWT and Cloudinary helpers
-  schemas/         Zod schemas
-  sql/BDD.sql      Database schema
-docker/            Local MySQL + API containers and sample data
+
+MySQL listens on 127.0.0.1 port 3307, the API on port 4000 and Vite on port 5173. The script starts the storefront and loads fixtures for a new database. Use docker/detener.ps1 to stop the services. The seed script refuses to clear an existing store. Back up existing data before changing versions. Different copies of this repo use the same Docker project and volume by default.
+
+### Existing MySQL 8 installation
+
+For a fresh database, open the MySQL console from the project root and run `source server/sql/BDD.sql` once. Set DB_PORT to the actual database port. Use `npm run db:init` once for sample data on an empty database. Start the API with `npm start` and Vite with `npm run dev --prefix client` in a second terminal. The API initializes missing columns, role IDs 1 and 2, recovery and shipping tables. It needs permission to perform those schema changes.
+
+## Checks
+
+```powershell
+npm test
+npm run lint --prefix client
+npm run build --prefix client
+npm run test:e2e
 ```
+
+The Node tests cover HTTP routes, sessions, checkout conflicts, rollback, media cleanup and recovery with simulated external services. Browser tests use an installed Google Chrome and mock API responses. The GitHub Actions workflow additionally prepares a temporary MySQL 8 instance to test registration, a purchase, stock and order history. It runs after a push or pull request.
+
+For a manual check, open [API health](http://localhost:4000/api/ping) and the [catalog](http://localhost:5173/tienda/catalogo). Register a fictional customer, search for a game, add it twice, adjust the quantity and place a simulated order. Show the order history. Log out and open [employee login](http://localhost:5173/crud/login) with the seeded administrator to show inventory and shipping. The seed script only runs on an empty store.
+
+## Optional services and hosting
+
+- FRONTEND_URL sets the allowed browser origin and recovery link origin. PUBLIC_API_URL sets the public origin for local uploads. Use HTTPS in production.
+- Set RESEND_API_KEY and MAIL_FROM for password recovery. A one-use link expires in 15 minutes. Without a configured sender the storefront reports that recovery is disabled. Delivery is not guaranteed by the local tests.
+- Set all three CLOUDINARY variables for cloud storage. Otherwise persist upload/imagenes on disk.
+- The frontend reads client/.env.example at setup time only if copied to client/.env. Configure VITE_SUPPORT_EMAIL and the optional social links with real contact details. Empty entries are hidden.
+- Serve client/dist with history fallback to index.html. Proxy /api and /imagenes to Express on the same origin or set VITE_API_URL at build time. Keep NODE_ENV=production behind HTTPS. Do not expose the database or include administrative credentials in a public deployment.
+- This is a portfolio project. Before opening public access, review account abuse controls, backups, media rights and external service quotas.
 
 ## Author
 
-Alain Josué Tolentino Ibarra – [Portfolio](https://alain-tolentino-portfolio.vercel.app/en/) · [GitHub](https://github.com/ajlittlebro)
+Alain Josué Tolentino Ibarra · [Portfolio](https://alain-tolentino-portfolio.vercel.app/en/) · [GitHub](https://github.com/ajlittlebro)

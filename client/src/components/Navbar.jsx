@@ -1,7 +1,59 @@
-import React from "react";
+import { NavLink, Outlet, Link, useNavigate, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { FaGamepad, FaSearch } from "react-icons/fa";
+import { UseAuth } from "../context/AuthContext";
+import Footer from "./Footer";
+
+export function Logo() {
+  return <Link className="logo" to="/tienda/catalogo" aria-label="Inicio"><FaGamepad /></Link>;
+}
 
 function Navbar() {
-  return <h1>Navbar</h1>;
+  const { user, logout } = UseAuth();
+  const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const [buscar, setBuscar] = useState("");
+
+  useEffect(() => {
+    setBuscar(new URLSearchParams(search).get("q") || "");
+    window.scrollTo(0, 0);
+  }, [pathname, search]);
+
+  const enviar = (e) => {
+    e.preventDefault();
+    navigate("/tienda/catalogo?q=" + encodeURIComponent(buscar.trim()) + "#catalogo");
+  };
+
+  return (
+    <div className="tienda">
+      <header className="cabecera">
+        <div>
+          <Logo />
+          <Link className="marca" to="/tienda/catalogo">TIENDA</Link>
+          <form onSubmit={enviar} role="search">
+            <button aria-label="Buscar en la tienda"><FaSearch /></button>
+            <input type="search" aria-label="Buscar videojuego" placeholder="Buscar" value={buscar} onChange={(e) => setBuscar(e.target.value)} />
+          </form>
+          <nav>
+            <Link to="/tienda/pedidos">Pedidos</Link>
+            <Link to="/tienda/wishlist">Lista de deseos</Link>
+            <Link to="/tienda/carrito">Carrito</Link>
+            {user?.id_rol === 1 && <Link to="/crud/dashboard">Administración</Link>}
+            {user ? <button onClick={logout}>Cerrar sesión</button> : <Link to="/tienda/login">Iniciar sesión / Registrarse</Link>}
+          </nav>
+        </div>
+      </header>
+      <nav className="menu">
+        <NavLink to="/tienda/catalogo">Tienda</NavLink>
+        <NavLink to="/tienda/sobrenosotros">Sobre nosotros</NavLink>
+        <NavLink to="/tienda/noticias">Noticias</NavLink>
+        <NavLink to="/tienda/cuenta">Mi cuenta</NavLink>
+        <NavLink to="/tienda/soporte">Soporte</NavLink>
+      </nav>
+      <main><Outlet /></main>
+      <Footer logo={<Logo />} />
+    </div>
+  );
 }
 
 export default Navbar;

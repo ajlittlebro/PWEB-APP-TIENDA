@@ -17,4 +17,6 @@ router.post("/crud/plataformas", authRequired, adminRequired, createPlataforma);
 router.put("/crud/plataformas/:id", authRequired, adminRequired, updatePlataforma);
 router.delete("/crud/plataformas/:id", authRequired, adminRequired, deletePlataforma);
 
+router.get("/tienda/plataformas", getPlataformas);
+
 export default router;

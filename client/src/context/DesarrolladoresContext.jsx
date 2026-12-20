@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from "react";
+import PropTypes from "prop-types";
+import { useCallback, useState } from "react";
 import {
   createDesarrolladorRequest,
   getDesarrolladorRequest,
@@ -7,72 +8,47 @@ import {
   updateDesarrolladorRequest,
 } from "../api/desarrolladores.js";
 
-const desarrolladoresContext = createContext();
-
-export const useDesarrolladores = () => {
-  const context = useContext(desarrolladoresContext);
-
-  if (!context) {
-    throw new Error(
-      "useDesarrolladores must be used within a DesarrolladorProvider"
-    );
-  }
-
-  return context;
-};
+import { desarrolladoresContext } from "./DesarrolladoresContext.js";
 
 export function DesarrolladorProvider({ children }) {
   const [desarrolladores, setDesarrolladores] = useState([]);
-  const [dataLoaded, setDataLoaded] = useState(false); 
+  const [dataLoaded, setDataLoaded] = useState(false);
 
-
-
-  const getDesarrolladores = async () => {
+  const getDesarrolladores = useCallback(async () => {
     try {
-      if (!dataLoaded) { 
+      if (!dataLoaded) {
         const res = await getDesarrolladoresRequest();
         setDesarrolladores(res.data);
-        setDataLoaded(true); 
+        setDataLoaded(true);
       }
     } catch (error) {
       console.error(error);
     }
-  };
+  }, [dataLoaded]);
   const createDesarrollador = async (desarrollador) => {
-    const res = await createDesarrolladorRequest(desarrollador);
-    console.log(res);
+    return createDesarrolladorRequest(desarrollador);
   };
 
   const deleteDesarrollador = async (id) => {
     try {
       const res = await deleteDesarrolladorRequest(id);
       if (res.status === 204)
-        setDesarrolladores(
-          desarrolladores.filter(
-            (desarrollador) => desarrollador.id_desarrollador !== id
-          )
-        );
+        setDesarrolladores(desarrolladores.filter((desarrollador) => desarrollador.id_desarrollador !== id));
     } catch (error) {
       console.error(error);
     }
   };
 
-  const getDesarrollador = async (id) => {
+  const getDesarrollador = useCallback(async (id) => {
     try {
       const res = await getDesarrolladorRequest(id);
       return res.data;
     } catch (error) {
       console.error(error);
     }
-  };
+  }, []);
 
-  const updateDesarrollador = async (id, desarrollador) => {
-    try {
-      await updateDesarrolladorRequest(id, desarrollador);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const updateDesarrollador = (id, desarrollador) => updateDesarrolladorRequest(id, desarrollador);
 
   return (
     <desarrolladoresContext.Provider
@@ -90,3 +66,5 @@ export function DesarrolladorProvider({ children }) {
     </desarrolladoresContext.Provider>
   );
 }
+
+DesarrolladorProvider.propTypes = { children: PropTypes.node.isRequired };

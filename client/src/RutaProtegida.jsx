@@ -1,13 +1,19 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { UseAuth } from "./context/AuthContext";
 
 function RutaProtegida() {
   const { loading, isAuthenticated } = UseAuth();
-  console.log(loading, isAuthenticated);
+  const { pathname } = useLocation();
 
-  if (loading) return <h1>Loading...</h1>; 
-  if (!loading && !isAuthenticated) return <Navigate to="/crud/login" replace />;
-
+  if (loading) return <p>Cargando...</p>;
+  if (!isAuthenticated)
+    return (
+      <Navigate
+        to={pathname.startsWith("/crud") ? "/crud/login" : "/tienda/login"}
+        state={{ desde: pathname }}
+        replace
+      />
+    );
   return <Outlet />;
 }
 

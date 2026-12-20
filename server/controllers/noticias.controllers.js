@@ -1,6 +1,5 @@
 import { pool } from "../db.js";
-import { deleteImagen, uploadImagen } from "../libs/cloudinary.js";
-import fs from "fs-extra";
+import { mediaActions } from "../libs/media.js";
 export const getNoticias = async (req, res) => {
   try {
     const noticiasQuery = `
@@ -11,7 +10,6 @@ export const getNoticias = async (req, res) => {
     `;
 
     const [result] = await pool.query(noticiasQuery);
-    console.log(result);
     res.json(result);
   } catch (error) {
     return res.status(500).json({ message: error.message });
@@ -37,127 +35,13 @@ export const getNoticia = async (req, res) => {
   }
 };
 
-export const createNoticia = async (req, res) => {
-  try {
-    const { titulo, descripcion, fecha } = req.body;
-    const id_usuario = req.usuario.id;
-
-    const [userInfo] = await pool.query(
-      "SELECT nombre FROM usuarios WHERE id_usuario = ?",
-      [id_usuario]
-    );
-
-    let imagen = null;
-
-    if (req.files?.image) {
-      const resultado = await uploadImagen(req.files.image.tempFilePath);
-      await fs.remove(req.files.image.tempFilePath);
-      imagen = {
-        url: resultado.secure_url,
-        public_id: resultado.public_id,
-      };
-    }
-
-    const [result] = await pool.query(
-      "INSERT INTO noticias(titulo, id_usuario, descripcion, fecha, imagen) VALUES (?, ?, ?, ?, ?)",
-      [
-        titulo,
-        id_usuario,
-        descripcion,
-        fecha,
-        imagen !== null ? imagen.url : null,
-      ]
-    );
-
-    const [registro] = await pool.query(
-      "SELECT creadaEn, actualizadoEn FROM noticias WHERE id_noticia = ?",
-      [result.insertId]
-    );
-
-    console.log(result);
-    res.json({
-      id: result.insertId,
-      titulo,
-      descripcion,
-      fecha,
-      imagen: imagen,
-      id_usuario,
-      nombre_usuario: userInfo[0].nombre,
-      creadaEn: registro[0].creadaEn,
-      actualizadoEn: registro[0].actualizadoEn,
-    });
-  } catch (error) {
-    return res.status(500).json({ message: error.message });
-  }
-};
-
-export const deleteNoticia = async (req, res) => {
-  try {
-    const [result] = await pool.query(
-      "SELECT imagen FROM noticias WHERE id_noticia = ?",
-      [req.params.id]
-    );
-
-    if (result.length === 0) {
-      return res.status(404).json({ message: "Noticia no encontrada" });
-    }
-
-    const imageUrl = result[0].imagen;
-    if (imageUrl) {
-      const publicIdMatch = imageUrl.match(/ImagenesPWEB\/[\w-]+/);
-      if (publicIdMatch) {
-        await deleteImagen(publicIdMatch[0]);
-      }
-    }
-
-    const [deleteResult] = await pool.query(
-      "DELETE FROM noticias WHERE id_noticia = ?",
-      [req.params.id]
-    );
-
-    if (deleteResult.affectedRows === 0) {
-      return res.status(404).json({ message: "Noticia no encontrada" });
-    }
-
-    return res.sendStatus(204);
-  } catch (error) {
-    return res.status(500).json({ message: error.message });
-  }
-};
-
-
-
-export const updateNoticia = async (req, res) => {
-  try {
-    let imagen = null;
-
-    if (req.files && req.files.image) {
-      const resultado = await uploadImagen(req.files.image.tempFilePath);
-      await fs.remove(req.files.image.tempFilePath);
-      imagen = {
-        url: resultado.secure_url,
-        public_id: resultado.public_id,
-      };
-    }
-
-    // Solo se actualizan estos campos; la imagen solo si se sube una nueva.
-    const { titulo, descripcion, fecha } = req.body;
-    const updateData = { titulo, descripcion, fecha };
-    if (imagen !== null) {
-      updateData.imagen = imagen.url;
-    }
-
-    const [result] = await pool.query(
-      "UPDATE noticias SET ? WHERE id_noticia = ?",
-      [updateData, req.params.id]
-    );
-
-    if (result.affectedRows === 0)
-      return res.status(404).json({ message: "Noticia no encontrada" });
-
-    res.json(result);
-  } catch (error) {
-    return res.status(500).json({ message: error.message });
-  }
-};
-
+export const {
+  create: createNoticia,
+  update: updateNoticia,
+  remove: deleteNoticia,
+} = mediaActions("noticias", "id_noticia", ({ titulo, descripcion, fecha }, user, action) => ({
+  titulo,
+  descripcion,
+  fecha,
+  ...(action === "create" ? { id_usuario: user.id } : {}),
+}));

@@ -1,11 +1,25 @@
-import React, { useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { useWishlist } from "../../context/WishlistContext";
-import { useCarrito } from "../../context/CarritoContext";
+import { Link } from "react-router-dom";
+import { FaHeart, FaShoppingCart } from "react-icons/fa";
+import Portada from "../../components/Portada";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useWishlist } from "../../context/WishlistContext.js";
+import { useCarrito } from "../../context/CarritoContext.js";
 
 const WishlistPage = () => {
-  const { wishlist, getWishlistData, deleteWishlistItem, clearWishlist, addProductoToCarrito } = useWishlist();
+  const {
+    dataLoaded,
+    loadError,
+    wishlist,
+    getWishlistData,
+    deleteWishlistItem,
+    clearWishlist,
+    addToCarritoFromWishlist,
+    addProductoToCarrito,
+  } = useWishlist();
   const { setDataLoaded: recargarCarrito } = useCarrito();
+  const [buscar, setBuscar] = useState("");
+  const juegos = wishlist.filter((p) => p.nombre.toLowerCase().includes(buscar.toLowerCase()));
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -17,88 +31,89 @@ const WishlistPage = () => {
   };
 
   const handleClearWishlist = () => {
-    clearWishlist();
+    if (window.confirm("¿Vaciar tu lista de deseos?")) clearWishlist();
   };
 
   const handleAddToCarrito = async (productoId) => {
-    await addProductoToCarrito(productoId);
-    await deleteWishlistItem(productoId);
+    if (!(await addProductoToCarrito(productoId))) return;
     recargarCarrito(false);
   };
 
   const handleAddAllToCarrito = async () => {
-    for (const producto of wishlist) {
-      await addProductoToCarrito(producto.id_producto);
-    }
-
-    await clearWishlist();
+    if (!(await addToCarritoFromWishlist())) return;
     recargarCarrito(false);
     navigate("/tienda/carrito");
   };
 
+  if (loadError)
+    return (
+      <p role="alert">
+        No se pudo cargar la información. <button onClick={getWishlistData}>Reintentar</button>
+      </p>
+    );
+  if (!dataLoaded) return <p role="status">Cargando…</p>;
   return (
-    <div>
-      <div className="bg-gray-800 p-4">
-    <nav className="container mx-auto px-6 py-4">
-    <ul className="flex space-x-8">
-            <li>
-                <a href="/tienda/catalogo" className="text-white hover:text-gray-300">Catálogo</a>
-            </li>
-            <li>
-                <a href="/tienda/sobrenosotros" className="text-white hover:text-gray-300">Sobre Nosotros</a>
-            </li>
-            <li>
-                <a href="/tienda/noticias" className="text-white hover:text-gray-300">Noticias</a>
-            </li>
-            
-            <li>
-                <a href="/tienda/wishlist" className="text-white hover:text-gray-300">Wishlist</a>
-            </li>
-            <li>
-                <a href="/tienda/carrito" className="text-white hover:text-gray-300">Carrito</a>
-            </li>
-            <li>
-                <a href="/tienda/soporte" className="text-white hover:text-gray-300">Soporte</a>
-            </li>
-        </ul>
-    </nav>
-</div>
-      <h1 className="text-4xl font-bold mb-6 text-purple-500">Wishlist</h1>
-      {wishlist.length === 0 ? (
-        <p>Tu wishlist está vacía.</p>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          
-          {wishlist.map((producto) => (
-            <div key={producto.id_producto}
-            className="bg-[#382c2c] rounded-lg shadow-md text-white">
-              {producto.imagen && <img src={producto.imagen} alt="Imagen" className="w-full h-48 object-cover rounded-t-lg"/>}
-              <h2 className="text-xl font-semibold mb-2">${producto.precio}</h2>
-              <p className="text-gray-500">{producto.nombre}</p>
-              <p className="text-gray-500">{producto.plataforma}</p>
-              <button onClick={() => handleDeleteFromWishlist(producto.id_producto)} className="px-2 py-1 bg-white text-orange-500 rounded text-sm">
-                Borrar de la Wishlist
+    <>
+      <h1>Mi lista de deseos</h1>
+      <div className="lista-deseos">
+        <aside className="filtros">
+          <section>
+            <h3>Nombre del producto</h3>
+            <input
+              type="search"
+              aria-label="Buscar en mi lista"
+              placeholder="Buscar"
+              value={buscar}
+              onChange={(e) => setBuscar(e.target.value)}
+            />
+          </section>
+        </aside>
+        <section>
+          <strong>Resultados encontrados: {juegos.length}</strong>
+          <div className="guardados">
+            {juegos.map((p) => (
+              <article key={p.id_producto}>
+                <Link to={"/tienda/catalogo/producto/" + p.id_producto}>
+                  <Portada src={p.imagen} alt={p.nombre} />
+                  {p.nombre}
+                </Link>
+                <div>
+                  <button
+                    className="corazon"
+                    aria-label={"Quitar " + p.nombre}
+                    onClick={() => handleDeleteFromWishlist(p.id_producto)}
+                  >
+                    <FaHeart />
+                  </button>
+                  <strong>${p.precio} MXN</strong>
+                  <button
+                    title="Añadir al carrito"
+                    aria-label={"Añadir al carrito " + p.nombre}
+                    onClick={() => handleAddToCarrito(p.id_producto)}
+                  >
+                    <FaShoppingCart />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+          {wishlist.length > 0 ? (
+            <div className="flex flex-wrap gap-4 mt-6">
+              <button className="borde" onClick={handleAddAllToCarrito}>
+                Agregar todos al carrito
               </button>
-              <button onClick={() => handleAddToCarrito(producto.id_producto)} className="px-2 py-1 bg-orange-500 text-white rounded text-sm">
-                Agregar al Carrito
+              <button className="muted" onClick={handleClearWishlist}>
+                Vaciar lista
               </button>
             </div>
-          ))}
-          
-        </div>
-        
-      )}
-      <div className="p-10">
-          <button onClick={handleAddAllToCarrito} className="px-4 py-2 bg-orange-500 text-white rounded text-lg">
-            Agregar Todos al Carrito
-          </button>
-      <Link to={"/tienda/catalogo"}>
-            <button onClick={handleClearWishlist} className="px-4 py-2 bg-white text-orange-500 rounded text-lg">
-              Borrar Todo de la Wishlist
-            </button>
-          </Link>
+          ) : (
+            <Link className="underline" to="/tienda/catalogo">
+              Explorar la tienda
+            </Link>
+          )}
+        </section>
       </div>
-    </div>
+    </>
   );
 };
 

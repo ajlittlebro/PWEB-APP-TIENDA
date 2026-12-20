@@ -1,6 +1,6 @@
 import axios from "./axios.js";
 
-export const getGenerosRequest = () => axios.get("/crud/generos");
+export const getGenerosRequest = () => axios.get("/tienda/generos");
 
 export const getGeneroRequest = (id) => axios.get("/crud/generos/" + id);
 
@@ -12,5 +12,4 @@ export const updateGeneroRequest = (id, genero) => {
   return axios.put("/crud/generos/" + id, genero);
 };
 
-export const deleteGeneroRequest = (id) =>
-  axios.delete("/crud/generos/" + id);
+export const deleteGeneroRequest = (id) => axios.delete("/crud/generos/" + id);

@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import Portada from "../../components/Portada";
+import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useForm } from "react-hook-form";
-import { useImagenes } from "../../context/ImagenesContext";
-import { useProductos } from "../../context/ProductosContext";
+import { useImagenes } from "../../context/ImagenesContext.js";
+import { useProductos } from "../../context/ProductosContext.js";
 import { useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -13,7 +14,8 @@ function CUImagenes() {
     register,
     handleSubmit,
     setValue,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm();
   const { createImagen, getImagen, updateImagen } = useImagenes();
   const { productos, getProductos } = useProductos();
@@ -27,6 +29,7 @@ function CUImagenes() {
     async function loadImagen() {
       if (params.id) {
         const imagen = await getImagen(params.id);
+        if (!imagen) return setError("root", { message: "No se pudo cargar el registro." });
         if (imagen) {
           setValue("id_producto", imagen.id_producto || "");
           setValue("id_imagen", imagen.id_imagen);
@@ -48,10 +51,11 @@ function CUImagenes() {
     }
     loadProductos();
     loadImagen();
-  }, [params.id, setValue, getProductos, getImagen]);
+  }, [params.id, setValue, setError, getProductos, getImagen]);
 
   const onFileChange = (e) => {
     const file = e.target.files[0];
+    if (!file) return;
     setValue("image", file);
     setImagenUrl(URL.createObjectURL(file));
   };
@@ -68,15 +72,14 @@ function CUImagenes() {
         await createImagen(dataValid);
       }
 
-      const response = { status: 200 };
-
-      if (response.status === 200) {
-        navigate("/crud/imagenes");
-      } else {
-        console.error("Unexpected response status:", response.status);
-      }
+      navigate("/crud/imagenes");
     } catch (error) {
-      console.error("Error:", error);
+      setError("root", {
+        message:
+          error.response?.status === 409
+            ? "Registro en uso o duplicado."
+            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      });
     }
   });
 
@@ -84,14 +87,14 @@ function CUImagenes() {
     <div className="w-full max-w-md mx-auto">
       <form
         onSubmit={onSubmit}
+        aria-busy={isSubmitting}
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
-        {imagenUrl && <img src={imagenUrl} alt="Imagen" />}
+        {errors.root && <p role="alert">{errors.root.message}</p>}
+        {imagenUrl && <Portada src={imagenUrl} alt="Imagen" />}
 
         {idImagen !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            ID de la imagen: {idImagen}
-          </label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">ID de la imagen: {idImagen}</label>
         )}
         <Select
           {...register("id_producto", { required: true })}
@@ -109,16 +112,17 @@ function CUImagenes() {
         />
         <input
           type="file"
+          required={!params.id}
+          accept="image/png,image/jpeg,image/webp"
           onChange={onFileChange}
           className="block w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 mt-4"
         />
-        {errors.imagen && (
-          <p className="text-red-500 text-xs italic mt-2">
-            Imagen es requerida
-          </p>
-        )}
+        {errors.imagen && <p className="text-red-500 text-xs italic mt-2">Imagen es requerida</p>}
 
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4">
+        <button
+          disabled={isSubmitting}
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
+        >
           Guardar
         </button>
       </form>

@@ -1,7 +1,7 @@
-import React from "react";
+import CambioCuenta from "../../components/CambioCuenta";
 
 function CambiarContrasena() {
-  return <h1>Cambiar Contraseña</h1>;
+  return <CambioCuenta campo="contrasena" titulo="Cambiar contraseña" />;
 }
 
 export default CambiarContrasena;

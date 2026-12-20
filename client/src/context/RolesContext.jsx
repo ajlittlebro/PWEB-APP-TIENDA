@@ -1,23 +1,14 @@
-import { createContext, useContext, useState } from "react";
+import PropTypes from "prop-types";
+import { useCallback, useState } from "react";
 import { getRolRequest, getRolesRequest } from "../api/roles.js";
 
-const rolesContext = createContext();
-
-export const useRoles = () => {
-  const context = useContext(rolesContext);
-
-  if (!context) {
-    throw new Error("useRoles must be used within a RolProvider");
-  }
-
-  return context;
-};
+import { rolesContext } from "./RolesContext.js";
 
 export function RolProvider({ children }) {
   const [roles, setRoles] = useState([]);
   const [dataLoaded, setDataLoaded] = useState(false);
 
-  const getRoles = async () => {
+  const getRoles = useCallback(async () => {
     try {
       if (!dataLoaded) {
         const res = await getRolesRequest();
@@ -27,16 +18,16 @@ export function RolProvider({ children }) {
     } catch (error) {
       console.error(error);
     }
-  };
+  }, [dataLoaded]);
 
-  const getRol = async (id) => {
+  const getRol = useCallback(async (id) => {
     try {
       const res = await getRolRequest(id);
       return res.data;
     } catch (error) {
       console.error(error);
     }
-  };
+  }, []);
 
   return (
     <rolesContext.Provider
@@ -44,10 +35,12 @@ export function RolProvider({ children }) {
         roles,
         getRol,
         getRoles,
-        setDataLoaded
+        setDataLoaded,
       }}
     >
       {children}
     </rolesContext.Provider>
   );
 }
+
+RolProvider.propTypes = { children: PropTypes.node.isRequired };

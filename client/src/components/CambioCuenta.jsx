@@ -1,0 +1,71 @@
+import PropTypes from "prop-types";
+import { useForm } from "react-hook-form";
+import { Link, useNavigate } from "react-router-dom";
+import { UseAuth } from "../context/AuthContext";
+
+function CambioCuenta({ campo, titulo }) {
+  const { user, updateCuenta, deleteCuenta } = UseAuth();
+  const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm();
+  const navigate = useNavigate();
+  const eliminar = campo === "eliminar";
+  const onSubmit = handleSubmit(async (data) => {
+    if (eliminar) {
+      if (await deleteCuenta(data)) navigate("/tienda/catalogo", { replace: true });
+    } else if (await updateCuenta(data)) navigate("/tienda/cuenta");
+  });
+
+  return (
+    <form className="cuenta space-y-5" onSubmit={onSubmit}>
+      <h1 className="font-bold text-2xl">Mi cuenta</h1>
+      {campo !== "contrasena" && (
+        <p className="break-all">
+          Correo electrónico actual
+          <br />
+          {user.correo}
+        </p>
+      )}
+      {campo === "correo" && (
+        <label>
+          Nuevo correo
+          <input type="email" required maxLength={200} {...register("correo")} />
+        </label>
+      )}
+      {campo === "contrasena" && (
+        <label>
+          Nueva contraseña
+          <input
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={6}
+            {...register("contrasena")}
+          />
+        </label>
+      )}
+      <label>
+        Contraseña actual
+        <input type="password" required autoComplete="current-password" {...register("actual")} />
+      </label>
+      {eliminar && (
+        <label className="text-red-200">
+          <input type="checkbox" required /> Entiendo que perderé el acceso y se borrarán mi carrito y mi
+          lista de deseos. Los registros de venta y envío se conservarán.
+        </label>
+      )}
+      <button className="accion" disabled={isSubmitting}>
+        {eliminar ? titulo : "Confirmar cambio"}
+      </button>
+      <Link to="/tienda/cuenta" className="block text-center">
+        Cancelar
+      </Link>
+    </form>
+  );
+}
+
+export default CambioCuenta;
+
+CambioCuenta.propTypes = { campo: PropTypes.string, titulo: PropTypes.string };

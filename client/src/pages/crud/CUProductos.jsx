@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import Portada from "../../components/Portada";
+import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useForm } from "react-hook-form";
-import { useDesarrolladores } from "../../context/DesarrolladoresContext";
-import { useEditoras } from "../../context/EditorasContext";
-import { useProductos } from "../../context/ProductosContext";
-import { usePlataformas } from "../../context/PlataformasContext";
+import { useDesarrolladores } from "../../context/DesarrolladoresContext.js";
+import { useEditoras } from "../../context/EditorasContext.js";
+import { useProductos } from "../../context/ProductosContext.js";
+import { usePlataformas } from "../../context/PlataformasContext.js";
 import { useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -15,10 +16,10 @@ function CUProductos() {
     register,
     handleSubmit,
     setValue,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm();
-  const { createProducto, getProducto, updateProducto, setDataLoaded } =
-    useProductos();
+  const { createProducto, getProducto, updateProducto, setDataLoaded } = useProductos();
   const { plataformas, getPlataformas } = usePlataformas();
   const { editoras, getEditoras } = useEditoras();
   const { desarrolladores, getDesarrolladores } = useDesarrolladores();
@@ -34,10 +35,8 @@ function CUProductos() {
     async function loadProducto() {
       if (params.id) {
         const producto = await getProducto(params.id);
-        const formattedFecha = dayjs(
-          producto.fecha_lanzamiento,
-          "DD/MM/YYYY"
-        ).format("YYYY-MM-DD");
+        if (!producto) return setError("root", { message: "No se pudo cargar el registro." });
+        const formattedFecha = dayjs(producto.fecha_lanzamiento, "DD/MM/YYYY").format("YYYY-MM-DD");
         if (producto) {
           setValue("id_plataforma", producto.id_plataforma || "");
           setValue("id_editora", producto.id_editora || "");
@@ -47,6 +46,7 @@ function CUProductos() {
           setValue("descripcion", producto.descripcion);
           setValue("existencia", producto.existencia);
           setValue("precio", producto.precio);
+          setValue("clasificacion", producto.clasificacion);
           setValue("fecha_lanzamiento", formattedFecha);
           setIdProducto(producto.id_producto);
           setImagenUrl(producto.imagen);
@@ -90,17 +90,11 @@ function CUProductos() {
     loadPlataformas();
     loadDesarrolladores();
     loadEditoras();
-  }, [
-    params.id,
-    setValue,
-    getPlataformas,
-    getProducto,
-    getEditoras,
-    getDesarrolladores,
-  ]);
+  }, [params.id, setError, setValue, getPlataformas, getProducto, getEditoras, getDesarrolladores]);
 
   const onFileChange = (e) => {
     const file = e.target.files[0];
+    if (!file) return;
     setValue("image", file);
     setImagenUrl(URL.createObjectURL(file));
   };
@@ -120,16 +114,15 @@ function CUProductos() {
         await createProducto(dataValid);
       }
 
-      const response = { status: 200 };
-
-      if (response.status === 200) {
-        setDataLoaded(false);
-        navigate("/crud/productos");
-      } else {
-        console.error("Unexpected response status:", response.status);
-      }
+      setDataLoaded(false);
+      navigate("/crud/productos");
     } catch (error) {
-      console.error("Error:", error);
+      setError("root", {
+        message:
+          error.response?.status === 409
+            ? "Registro en uso o duplicado."
+            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      });
     }
   });
 
@@ -137,18 +130,16 @@ function CUProductos() {
     <div className="w-full max-w-md mx-auto">
       <form
         onSubmit={onSubmit}
+        aria-busy={isSubmitting}
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
-        {imagenUrl && <img src={imagenUrl} alt="Imagen" />}
+        {errors.root && <p role="alert">{errors.root.message}</p>}
+        {imagenUrl && <Portada src={imagenUrl} alt="Imagen" />}
 
         {idProducto !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            ID del producto: {idProducto}
-          </label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">ID del producto: {idProducto}</label>
         )}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">
-          Plataforma
-        </h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">Plataforma</h3>
         <Select
           {...register("id_plataforma", { required: true })}
           value={selectedPlataforma}
@@ -163,9 +154,7 @@ function CUProductos() {
           isSearchable
           className="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
         />
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">
-          Desarrollador
-        </h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">Desarrollador</h3>
         <Select
           {...register("id_desarrollador", { required: true })}
           value={selectedDesarrollador}
@@ -203,28 +192,35 @@ function CUProductos() {
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
+        <label className="block text-gray-700 text-sm font-bold mb-2">
+          Clasificación
+          <select {...register("clasificacion")} className="block border p-2 w-full">
+            {["Sin clasificar", "A", "B", "B15", "C", "D"].map((valor) => (
+              <option key={valor}>{valor}</option>
+            ))}
+          </select>
+        </label>
         <h3 className="block text-gray-700 text-sm font-bold mb-2">Precio</h3>
         <input
-          type="text"
+          type="number"
+          min="0"
+          step="0.01"
           placeholder="Precio"
           {...register("precio", { required: true })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">
-          Existencia
-        </h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">Existencia</h3>
         <input
-          type="text"
+          type="number"
+          min="0"
           placeholder="Existencia"
           {...register("existencia", { required: true })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
         {errors.nombre && <p>Nombre es requerido</p>}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">
-          Descripcion
-        </h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">Descripcion</h3>
         <textarea
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
           rows="3"
@@ -245,7 +241,10 @@ function CUProductos() {
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
         {errors.fecha && <p>Fecha de lanzamiento es requerida</p>}
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4">
+        <button
+          disabled={isSubmitting}
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
+        >
           Guardar
         </button>
       </form>

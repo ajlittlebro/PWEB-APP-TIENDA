@@ -1,4 +1,4 @@
-﻿# Arranca la tienda en local: Docker (MySQL + API) y el frontend Vite.
+# Arranca la tienda en local: Docker (MySQL + API) y el frontend Vite.
 # Uso, en PowerShell desde la raíz del proyecto:  .\docker\iniciar.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -27,6 +27,8 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "2/4 Levantando MySQL y la API (Docker)..." -ForegroundColor Cyan
 docker compose -f docker/docker-compose.yml --env-file .env up -d
 if ($LASTEXITCODE -ne 0) { throw "Falló docker compose." }
+docker compose -f docker/docker-compose.yml --env-file .env restart api
+if ($LASTEXITCODE -ne 0) { throw "No se pudo reiniciar la API." }
 
 Write-Host "3/4 Esperando a la API en http://localhost:4000 ..." -ForegroundColor Cyan
 $ok = $false
@@ -46,10 +48,12 @@ for ($i = 0; $i -lt 30; $i++) {
     if (Test-Puerto 5173) { break }
 }
 # Primera vez (base de datos vacía): carga los datos de ejemplo.
-$n = docker exec tienda-mysql sh -c 'MYSQL_PWD=$MYSQL_ROOT_PASSWORD mysql -uroot -N -D tienda-db -e ''SELECT COUNT(*) FROM productos'' 2>/dev/null'
+$n = docker exec tienda-mysql sh -c 'MYSQL_PWD=$MYSQL_ROOT_PASSWORD mysql -uroot -N -D tienda-db -e ''SELECT (SELECT COUNT(*) FROM productos) + (SELECT COUNT(*) FROM usuarios) + (SELECT COUNT(*) FROM ventas)'''
+if ($LASTEXITCODE -ne 0) { throw "No se pudo comprobar el contenido de MySQL." }
 if ("$n".Trim() -eq "0") {
     Write-Host "Base de datos vacía: cargando datos de ejemplo..." -ForegroundColor Cyan
-    node docker/seed.mjs
+    node docker/seed.mjs --docker
+    if ($LASTEXITCODE -ne 0) { throw "No se pudieron cargar los datos de ejemplo." }
 }
-Start-Process "http://localhost:5173/crud/login"
+Start-Process "http://localhost:5173/tienda/catalogo"
 Write-Host "Listo: http://localhost:5173" -ForegroundColor Green

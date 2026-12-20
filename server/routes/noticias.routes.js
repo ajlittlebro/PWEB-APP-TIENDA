@@ -17,4 +17,6 @@ router.post("/crud/noticias", authRequired, adminRequired, createNoticia);
 router.put("/crud/noticias/:id", authRequired, adminRequired, updateNoticia);
 router.delete("/crud/noticias/:id", authRequired, adminRequired, deleteNoticia);
 
+router.get("/tienda/noticias", getNoticias);
+
 export default router;

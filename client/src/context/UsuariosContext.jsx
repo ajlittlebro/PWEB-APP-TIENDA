@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from "react";
+import PropTypes from "prop-types";
+import { useCallback, useState } from "react";
 import {
   createUsuarioRequest,
   getUsuarioRequest,
@@ -7,23 +8,13 @@ import {
   updateUsuarioRequest,
 } from "../api/usuarios.js";
 
-const usuariosContext = createContext();
-
-export const useUsuarios = () => {
-  const context = useContext(usuariosContext);
-
-  if (!context) {
-    throw new Error("useUsuarios must be used within a UsuarioProvider");
-  }
-
-  return context;
-};
+import { usuariosContext } from "./UsuariosContext.js";
 
 export function UsuarioProvider({ children }) {
   const [usuarios, setUsuarios] = useState([]);
   const [dataLoaded, setDataLoaded] = useState(false);
 
-  const getUsuarios = async () => {
+  const getUsuarios = useCallback(async () => {
     try {
       if (!dataLoaded) {
         const res = await getUsuariosRequest();
@@ -33,38 +24,30 @@ export function UsuarioProvider({ children }) {
     } catch (error) {
       console.error(error);
     }
-  };
+  }, [dataLoaded]);
   const createUsuario = async (usuario) => {
-    const res = await createUsuarioRequest(usuario);
-    console.log(res);
+    return createUsuarioRequest(usuario);
   };
 
   const deleteUsuario = async (id) => {
     try {
       const res = await deleteUsuarioRequest(id);
-      if (res.status === 204)
-        setUsuarios(usuarios.filter((usuario) => usuario.id_usuario !== id));
+      if (res.status === 204) setUsuarios(usuarios.filter((usuario) => usuario.id_usuario !== id));
     } catch (error) {
       console.error(error);
     }
   };
 
-  const getUsuario = async (id) => {
+  const getUsuario = useCallback(async (id) => {
     try {
       const res = await getUsuarioRequest(id);
       return res.data;
     } catch (error) {
       console.error(error);
     }
-  };
+  }, []);
 
-  const updateUsuario = async (id, usuario) => {
-    try {
-      await updateUsuarioRequest(id, usuario);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const updateUsuario = (id, usuario) => updateUsuarioRequest(id, usuario);
 
   return (
     <usuariosContext.Provider
@@ -75,10 +58,12 @@ export function UsuarioProvider({ children }) {
         deleteUsuario,
         getUsuarios,
         updateUsuario,
-        setDataLoaded
+        setDataLoaded,
       }}
     >
       {children}
     </usuariosContext.Provider>
   );
 }
+
+UsuarioProvider.propTypes = { children: PropTypes.node.isRequired };

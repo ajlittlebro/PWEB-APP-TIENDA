@@ -119,55 +119,22 @@ export const deleteProductoGenero = async (req, res) => {
       [id_producto, id_genero]
     );
 
-    return res.sendStatus(200);
+    return res.sendStatus(204);
   } catch (error) {
     return res.status(500).json({ message: error.message });
   }
 };
 
-
-
-/*export const updateProductoGenero = async (req, res) => {
+export const updateProductoGenero = async (req, res) => {
   try {
     const { id_producto, id_genero } = req.body;
-
-    
-    const [productoInfo] = await pool.query(
-      "SELECT * FROM productos WHERE id_producto = ?",
-      [id_producto]
+    if (!Number.isInteger(id_producto) || !Number.isInteger(id_genero)) return res.sendStatus(400);
+    const [result] = await pool.query(
+      "UPDATE productos_generos SET id_producto = ?, id_genero = ? WHERE id_producto = ? AND id_genero = ?",
+      [id_producto, id_genero, req.params.id_producto, req.params.id_genero]
     );
-
-    const [generoInfo] = await pool.query(
-      "SELECT * FROM generos WHERE id_genero = ?",
-      [id_genero]
-    );
-
-    if (productoInfo.length === 0 || generoInfo.length === 0) {
-      return res
-        .status(404)
-        .json({ message: "Producto o género no encontrado" });
-    }
-
-    
-    const [existingRelation] = await pool.query(
-      "SELECT * FROM productos_generos WHERE id_producto = ? AND id_genero = ?",
-      [id_producto, id_genero]
-    );
-
-    if (existingRelation.length === 0) {
-      return res.status(404).json({ message: "La relación no existe" });
-    }
-
-    
-
-    await pool.query(
-      "UPDATE productos_generos SET ? WHERE id_producto = ? AND id_genero = ?",
-      [req.body, id_producto, id_genero]
-    );
-
-    return res.sendStatus(200);
+    return res.sendStatus(result.affectedRows ? 204 : 404);
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(409).json({ message: "Comprueba que la relación no exista ya" });
   }
-};*/
-
+};

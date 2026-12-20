@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from "react";
+import PropTypes from "prop-types";
+import { useCallback, useState } from "react";
 import {
   createGeneroRequest,
   getGenerosRequest,
@@ -7,22 +8,12 @@ import {
   updateGeneroRequest,
 } from "../api/generos.js";
 
-const generosContext = createContext();
-
-export const useGeneros = () => {
-  const context = useContext(generosContext);
-
-  if (!context) {
-    throw new Error("useGeneros must be used within a GeneroProvider");
-  }
-
-  return context;
-};
+import { generosContext } from "./GenerosContext.js";
 
 export function GeneroProvider({ children }) {
   const [generos, setGeneros] = useState([]);
   const [dataLoaded, setDataLoaded] = useState(false);
-  const getGeneros = async () => {
+  const getGeneros = useCallback(async () => {
     try {
       if (!dataLoaded) {
         const res = await getGenerosRequest();
@@ -32,38 +23,30 @@ export function GeneroProvider({ children }) {
     } catch (error) {
       console.error(error);
     }
-  };
+  }, [dataLoaded]);
   const createGenero = async (genero) => {
-    const res = await createGeneroRequest(genero);
-    console.log(res);
+    return createGeneroRequest(genero);
   };
 
   const deleteGenero = async (id) => {
     try {
       const res = await deleteGeneroRequest(id);
-      if (res.status === 204)
-        setGeneros(generos.filter((genero) => genero.id_genero !== id));
+      if (res.status === 204) setGeneros(generos.filter((genero) => genero.id_genero !== id));
     } catch (error) {
       console.error(error);
     }
   };
 
-  const getGenero = async (id) => {
+  const getGenero = useCallback(async (id) => {
     try {
       const res = await getGeneroRequest(id);
       return res.data;
     } catch (error) {
       console.error(error);
     }
-  };
+  }, []);
 
-  const updateGenero = async (id, genero) => {
-    try {
-      await updateGeneroRequest(id, genero);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const updateGenero = (id, genero) => updateGeneroRequest(id, genero);
 
   return (
     <generosContext.Provider
@@ -81,3 +64,5 @@ export function GeneroProvider({ children }) {
     </generosContext.Provider>
   );
 }
+
+GeneroProvider.propTypes = { children: PropTypes.node.isRequired };

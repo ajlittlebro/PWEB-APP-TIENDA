@@ -1,4 +1,6 @@
-import { createContext, useContext, useState } from "react";
+import PropTypes from "prop-types";
+import toast from "react-hot-toast";
+import { useCallback, useState } from "react";
 import {
   getWishlist,
   addToWishlist,
@@ -8,40 +10,37 @@ import {
   addProductoCarrito,
 } from "../api/wishlist";
 
-const WishlistContext = createContext();
-
-export const useWishlist = () => {
-  const context = useContext(WishlistContext);
-
-  if (!context) {
-    throw new Error("useWishlist must be used within a WishlistProvider");
-  }
-
-  return context;
-};
+import { WishlistContext } from "./WishlistContext.js";
 
 export function WishlistProvider({ children }) {
   const [wishlist, setWishlist] = useState([]);
+  const [loadError, setLoadError] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
 
-  const getWishlistData = async () => {
+  const getWishlistData = useCallback(async () => {
     try {
       if (!dataLoaded) {
+        setLoadError(false);
         const res = await getWishlist();
         setWishlist(res.data);
         setDataLoaded(true);
       }
     } catch (error) {
-      console.error(error);
+      setLoadError(true);
+      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      return false;
     }
-  };
+  }, [dataLoaded]);
 
   const addToWishlistItem = async (id_producto) => {
     try {
       await addToWishlist(id_producto);
-      setDataLoaded(false); 
+      toast.success("Lista actualizada");
+      setDataLoaded(false);
+      return true;
     } catch (error) {
-      console.error(error);
+      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      return false;
     }
   };
 
@@ -50,41 +49,53 @@ export function WishlistProvider({ children }) {
       await deleteProductoWishlist(id_producto);
       setWishlist((prevWishlist) => prevWishlist.filter((producto) => producto.id_producto !== id_producto));
       setDataLoaded(false);
+      return true;
     } catch (error) {
-      console.error(error);
+      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      return false;
     }
   };
 
   const clearWishlist = async () => {
     try {
       await deleteWishlist();
-      setDataLoaded(false); 
+      setWishlist([]);
+      setDataLoaded(false);
+      return true;
     } catch (error) {
-      console.error(error);
+      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      return false;
     }
   };
 
   const addToCarritoFromWishlist = async () => {
     try {
       await addCarrito();
-      setDataLoaded(false); 
+      setDataLoaded(false);
+      return true;
     } catch (error) {
-      console.error(error);
+      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      return false;
     }
   };
 
   const addProductoToCarrito = async (id_producto) => {
     try {
       await addProductoCarrito(id_producto);
-      setDataLoaded(false); 
+      toast.success("Agregado al carrito");
+      setDataLoaded(false);
+      return true;
     } catch (error) {
-      console.error(error);
+      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      return false;
     }
   };
 
   return (
     <WishlistContext.Provider
       value={{
+        dataLoaded,
+        loadError,
         wishlist,
         getWishlistData,
         addToWishlistItem,
@@ -99,3 +110,5 @@ export function WishlistProvider({ children }) {
     </WishlistContext.Provider>
   );
 }
+
+WishlistProvider.propTypes = { children: PropTypes.node.isRequired };

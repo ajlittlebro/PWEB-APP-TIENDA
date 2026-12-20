@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useGeneros } from "../../context/GenerosContext";
+import { useGeneros } from "../../context/GenerosContext.js";
 import { useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -11,7 +11,8 @@ function CUGeneros() {
     register,
     handleSubmit,
     setValue,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm();
   const { createGenero, getGenero, updateGenero, setDataLoaded } = useGeneros();
   const navigate = useNavigate();
@@ -22,6 +23,7 @@ function CUGeneros() {
     async function loadGenero() {
       if (params.id) {
         const genero = await getGenero(params.id);
+        if (!genero) return setError("root", { message: "No se pudo cargar el registro." });
 
         setValue("id_genero", genero.id_genero);
         setValue("nombre", genero.nombre);
@@ -29,7 +31,7 @@ function CUGeneros() {
       }
     }
     loadGenero();
-  }, [params.id, setValue]);
+  }, [params.id, setValue, setError, getGenero]);
 
   const onSubmit = handleSubmit(async (data) => {
     const dataValid = {
@@ -43,16 +45,15 @@ function CUGeneros() {
         await createGenero(dataValid);
       }
 
-      const response = { status: 200 };
-
-      if (response.status === 200) {
-        setDataLoaded(false);
-        navigate("/crud/generos");
-      } else {
-        console.error("Unexpected response status:", response.status);
-      }
+      setDataLoaded(false);
+      navigate("/crud/generos");
     } catch (error) {
-      console.error("Error:", error);
+      setError("root", {
+        message:
+          error.response?.status === 409
+            ? "Registro en uso o duplicado."
+            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      });
     }
   });
 
@@ -60,12 +61,12 @@ function CUGeneros() {
     <div className="w-full max-w-md mx-auto">
       <form
         onSubmit={onSubmit}
+        aria-busy={isSubmitting}
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
+        {errors.root && <p role="alert">{errors.root.message}</p>}
         {idGenero !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            ID del género: {idGenero}
-          </label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">ID del género: {idGenero}</label>
         )}
 
         <input
@@ -75,10 +76,11 @@ function CUGeneros() {
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        {errors.nombre && (
-          <p className="text-red-500 text-xs italic">Nombre es requerido</p>
-        )}
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+        {errors.nombre && <p className="text-red-500 text-xs italic">Nombre es requerido</p>}
+        <button
+          disabled={isSubmitting}
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        >
           Guardar
         </button>
       </form>

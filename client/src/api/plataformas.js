@@ -1,7 +1,7 @@
 import axios from "./axios.js";
 
 export const getPlataformasRequest = () => {
-  return axios.get("/crud/plataformas");
+  return axios.get("/tienda/plataformas");
 }
 
 export const getPlataformaRequest = (id) => axios.get("/crud/plataformas/" + id);

@@ -1,19 +1,15 @@
-import Jwt from "jsonwebtoken";
+import { SignJWT, jwtVerify } from "jose";
 import { JWT_SECRET } from "../config.js";
-function createAccessToken(payload) {
-  return new Promise((resolve, reject) => {
-    Jwt.sign(
-      payload,
-      JWT_SECRET,
-      {
-        expiresIn: "1d",
-      },
-      (err, token) => {
-        if (err) reject(err);
-        resolve(token);
-      }
-    );
-  });
-}
 
-export default createAccessToken;
+const key = new TextEncoder().encode(JWT_SECRET);
+export default function createAccessToken(payload) {
+  return new SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+    .setIssuedAt()
+    .setExpirationTime("1d")
+    .sign(key);
+}
+export async function verifySession(token) {
+  const { payload } = await jwtVerify(token, key, { algorithms: ["HS256"], requiredClaims: ["exp", "id"] });
+  return payload;
+}

@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useForm } from "react-hook-form";
-import { useUsuarios } from "../../context/UsuariosContext";
-import { useRoles } from "../../context/RolesContext";
+import { useUsuarios } from "../../context/UsuariosContext.js";
+import { useRoles } from "../../context/RolesContext.js";
 import { useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -13,10 +13,10 @@ function CUUsuarios() {
     register,
     handleSubmit,
     setValue,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm();
-  const { createUsuario, getUsuario, updateUsuario, setDataLoaded } =
-    useUsuarios();
+  const { createUsuario, getUsuario, updateUsuario, setDataLoaded } = useUsuarios();
   const { roles, getRoles } = useRoles();
   const navigate = useNavigate();
   const params = useParams();
@@ -27,6 +27,7 @@ function CUUsuarios() {
     async function loadUsuario() {
       if (params.id) {
         const usuario = await getUsuario(params.id);
+        if (!usuario) return setError("root", { message: "No se pudo cargar el registro." });
         if (usuario) {
           setValue("id_rol", usuario.id_rol || "");
           setValue("id_usuario", usuario.id_usuario);
@@ -50,7 +51,7 @@ function CUUsuarios() {
     }
     loadRoles();
     loadUsuario();
-  }, [params.id, setValue, getRoles, getUsuario]);
+  }, [params.id, setValue, setError, getRoles, getUsuario]);
 
   const onSubmit = handleSubmit(async (data) => {
     const dataValid = {
@@ -65,15 +66,14 @@ function CUUsuarios() {
       }
       setDataLoaded(false);
 
-      const response = { status: 200 };
-
-      if (response.status === 200) {
-        navigate("/crud/usuarios");
-      } else {
-        console.error("Unexpected response status:", response.status);
-      }
+      navigate("/crud/usuarios");
     } catch (error) {
-      console.error("Error:", error);
+      setError("root", {
+        message:
+          error.response?.status === 409
+            ? "Registro en uso o duplicado."
+            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      });
     }
   });
 
@@ -81,12 +81,12 @@ function CUUsuarios() {
     <div className="w-full max-w-md mx-auto">
       <form
         onSubmit={onSubmit}
+        aria-busy={isSubmitting}
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
+        {errors.root && <p role="alert">{errors.root.message}</p>}
         {idUsuario !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            ID de usuario: {idUsuario}
-          </label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">ID de usuario: {idUsuario}</label>
         )}
         <h3 className="block text-gray-700 text-sm font-bold mb-2">Rol</h3>
         <Select
@@ -119,9 +119,7 @@ function CUUsuarios() {
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">
-          Contraseña
-        </h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">Contraseña</h3>
         <input
           type="password"
           placeholder={params.id ? "Dejar vacío para no cambiarla" : "Contraseña"}
@@ -130,7 +128,10 @@ function CUUsuarios() {
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
         {errors.nombre && <p>Nombre es requerido</p>}
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4">
+        <button
+          disabled={isSubmitting}
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
+        >
           Guardar
         </button>
       </form>

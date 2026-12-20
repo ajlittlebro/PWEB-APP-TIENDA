@@ -6,19 +6,18 @@ import {
   getSortedRowModel,
   getFilteredRowModel,
 } from "@tanstack/react-table";
-import { useNoticias } from "../context/noticiasContext";
+import { useNoticias } from "../context/noticiasContext.js";
 import { useEffect, useState } from "react";
 import "../css/Tablas.css";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
-import React from "react";
 dayjs.extend(utc);
 function Tablas() {
   const { getNoticias, noticias, deleteNoticia } = useNoticias();
 
   useEffect(() => {
     getNoticias();
-  }, []);
+  }, [getNoticias]);
 
   const columns = [
     {
@@ -104,29 +103,15 @@ function Tablas() {
 
   return (
     <div>
-      <input
-        type="text"
-        value={filtering}
-        onChange={(e) => setFiltering(e.target.value)}
-      />
+      <input type="text" value={filtering} onChange={(e) => setFiltering(e.target.value)} />
       <table>
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <th
-                  key={header.id}
-                  onClick={header.column.getToggleSortingHandler()}
-                >
-                  {flexRender(
-                    header.column.columnDef.header,
-                    header.getContext()
-                  )}
-                  {
-                    { asc: "⬆️", desc: "⬇️" }[
-                      header.column.getIsSorted() ?? null
-                    ]
-                  }
+                <th key={header.id} onClick={header.column.getToggleSortingHandler()}>
+                  {flexRender(header.column.columnDef.header, header.getContext())}
+                  {{ asc: "⬆️", desc: "⬇️" }[header.column.getIsSorted() ?? null]}
                 </th>
               ))}
             </tr>
@@ -136,43 +121,27 @@ function Tablas() {
           {table.getRowModel().rows.map((row) => (
             <tr key={row.id}>
               {row.getVisibleCells().map((cell, index) => (
-                <td key={index}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
+                <td key={index}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
               ))}
               <td>
                 <button>Editar</button>
-                <button onClick={() => handleDelete(row.original.id_noticia)}>
-                  Borrar
-                </button>
+                <button onClick={() => handleDelete(row.original.id_noticia)}>Borrar</button>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <button
-        onClick={() => table.setPageIndex(0)}
-        disabled={!table.getCanPreviousPage()}
-      >
+      <button onClick={() => table.setPageIndex(0)} disabled={!table.getCanPreviousPage()}>
         Primer Página
       </button>
-      <button
-        onClick={() => table.previousPage()}
-        disabled={!table.getCanPreviousPage()}
-      >
+      <button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
         Página Anterior
       </button>
-      <button
-        onClick={() => table.nextPage()}
-        disabled={!table.getCanNextPage()}
-      >
+      <button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
         Página Siguiente
       </button>
-      <button
-        onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-        disabled={!table.getCanNextPage()}
-      >
+      <button onClick={() => table.setPageIndex(table.getPageCount() - 1)} disabled={!table.getCanNextPage()}>
         Última Página
       </button>
       <span className="flex items-center gap-1">

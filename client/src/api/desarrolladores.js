@@ -1,9 +1,8 @@
 import axios from "./axios.js";
 
-export const getDesarrolladoresRequest = () =>
-  {
-    return axios.get("/crud/desarrolladores");
-  }
+export const getDesarrolladoresRequest = () => {
+  return axios.get("/crud/desarrolladores");
+};
 
 export const getDesarrolladorRequest = (id) =>
   axios.get("/crud/desarrolladores/" + id);

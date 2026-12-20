@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import Portada from "../../components/Portada";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNoticias } from "../../context/noticiasContext";
+import { useNoticias } from "../../context/noticiasContext.js";
 import { useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -11,7 +12,8 @@ function CUNoticias() {
     register,
     handleSubmit,
     setValue,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm();
   const { createNoticia, getNoticia, updateNoticia } = useNoticias();
   const navigate = useNavigate();
@@ -24,9 +26,8 @@ function CUNoticias() {
     async function loadNoticia() {
       if (params.id) {
         const noticia = await getNoticia(params.id);
-        const formattedFecha = dayjs(noticia.fecha, "DD/MM/YYYY").format(
-          "YYYY-MM-DD"
-        );
+        if (!noticia) return setError("root", { message: "No se pudo cargar el registro." });
+        const formattedFecha = dayjs(noticia.fecha, "DD/MM/YYYY").format("YYYY-MM-DD");
         setValue("id_noticia", noticia.id_noticia);
         setValue("nombre_usuario", noticia.nombre_usuario);
         setValue("titulo", noticia.titulo);
@@ -38,10 +39,11 @@ function CUNoticias() {
       }
     }
     loadNoticia();
-  }, [params.id, setValue]);
+  }, [params.id, setValue, setError, getNoticia]);
 
   const onFileChange = (e) => {
     const file = e.target.files[0];
+    if (!file) return;
     setValue("image", file);
     setImagenUrl(URL.createObjectURL(file));
   };
@@ -61,15 +63,14 @@ function CUNoticias() {
         await createNoticia(dataValid);
       }
 
-      const response = { status: 200 };
-
-      if (response.status === 200) {
-        navigate("/crud/noticias");
-      } else {
-        console.error("Unexpected response status:", response.status);
-      }
+      navigate("/crud/noticias");
     } catch (error) {
-      console.error("Error:", error);
+      setError("root", {
+        message:
+          error.response?.status === 409
+            ? "Registro en uso o duplicado."
+            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      });
     }
   });
 
@@ -77,13 +78,13 @@ function CUNoticias() {
     <div className="w-full max-w-md mx-auto">
       <form
         onSubmit={onSubmit}
+        aria-busy={isSubmitting}
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
-        {imagenUrl && <img src={imagenUrl} alt="Imagen" />}
+        {errors.root && <p role="alert">{errors.root.message}</p>}
+        {imagenUrl && <Portada src={imagenUrl} alt="Imagen" />}
         {idNoticia !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            ID de la Noticia: {idNoticia}
-          </label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">ID de la Noticia: {idNoticia}</label>
         )}
         {nombreUsuario !== null && (
           <label className="block text-gray-700 text-sm font-bold mb-2">
@@ -99,9 +100,7 @@ function CUNoticias() {
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
         {errors.titulo && <p>Título es requerido</p>}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">
-          Descripción
-        </h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">Descripción</h3>
         <textarea
           rows="3"
           placeholder="Descripción"
@@ -114,11 +113,7 @@ function CUNoticias() {
           onChange={onFileChange}
           className="block w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 mt-4"
         />
-        {errors.imagen && (
-          <p className="text-red-500 text-xs italic mt-2">
-            Imagen es requerida
-          </p>
-        )}
+        {errors.imagen && <p className="text-red-500 text-xs italic mt-2">Imagen es requerida</p>}
         <h3 className="block text-gray-700 text-sm font-bold mb-2">Fecha</h3>
         <input
           type="date"
@@ -127,7 +122,10 @@ function CUNoticias() {
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
         {errors.fecha && <p>Fecha es requerida</p>}
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4">
+        <button
+          disabled={isSubmitting}
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
+        >
           Guardar
         </button>
       </form>

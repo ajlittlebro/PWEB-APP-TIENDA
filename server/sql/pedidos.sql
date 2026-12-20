@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS envios (
+  id_venta INT PRIMARY KEY,
+  envio VARCHAR(20) NOT NULL,
+  estado VARCHAR(30) NOT NULL DEFAULT 'En preparación',
+  entrega DATE NOT NULL,
+  FOREIGN KEY (id_venta) REFERENCES ventas(id_venta) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

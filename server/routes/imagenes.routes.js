@@ -17,4 +17,6 @@ router.post("/crud/imagenes", authRequired, adminRequired, createImagen);
 router.put("/crud/imagenes/:id", authRequired, adminRequired, updateImagen);
 router.delete("/crud/imagenes/:id", authRequired, adminRequired, deleteImage);
 
+router.get("/tienda/imagenes", getImagenes);
+
 export default router;

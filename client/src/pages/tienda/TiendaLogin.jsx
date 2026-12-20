@@ -1,7 +1,87 @@
-import React from "react";
+import PropTypes from "prop-types";
+import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { useForm } from "react-hook-form";
+import { Link, Navigate, useLocation } from "react-router-dom";
+import { UseAuth } from "../../context/AuthContext";
 
-function TiendaLogin() {
-  return <h1>Login</h1>;
+function TiendaLogin({ registro = false }) {
+  const [visible, setVisible] = useState(false);
+  const { signup, signin, isAuthenticated, loading, errors } = UseAuth();
+  const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm();
+  const { state } = useLocation();
+
+  if (loading) return <p>Cargando...</p>;
+  if (isAuthenticated) return <Navigate replace to={state?.desde || "/tienda/catalogo"} />;
+
+  return (
+    <form className="cuenta ingreso" onSubmit={handleSubmit(registro ? signup : signin)}>
+      <h1>{registro ? "Registrarse" : "Bienvenido"}</h1>
+      {registro && (
+        <input
+          aria-label="Nombre completo"
+          placeholder="Nombre completo"
+          required
+          maxLength={50}
+          autoComplete="name"
+          {...register("nombre")}
+        />
+      )}
+      <input
+        type="email"
+        placeholder={registro ? "Correo electrónico" : "Email"}
+        aria-label="Correo electrónico"
+        required
+        maxLength={200}
+        autoComplete="email"
+        {...register("correo")}
+      />
+      <div className="clave">
+        <input
+          aria-label="Contraseña"
+          placeholder="Contraseña"
+          type={visible ? "text" : "password"}
+          required
+          minLength={registro ? 6 : 1}
+          autoComplete={registro ? "new-password" : "current-password"}
+          {...register("contrasena")}
+        />
+        <button
+          type="button"
+          aria-label="Mostrar contraseña"
+          aria-pressed={visible}
+          onClick={() => setVisible(!visible)}
+        >
+          {visible ? <FaEyeSlash /> : <FaEye />}
+        </button>
+      </div>
+      {!registro && (
+        <Link className="block text-right" to="/tienda/recuperar">
+          ¿Has olvidado tu contraseña?
+        </Link>
+      )}
+      {errors.map((error, i) => (
+        <p role="alert" key={i} className="text-orange-300">
+          {error}
+        </p>
+      ))}
+      <button disabled={isSubmitting} className="accion">
+        {registro ? "Registrarse" : "Iniciar sesión"}
+      </button>
+      <p className="text-center">
+        {registro ? "¿Ya tienes una cuenta?" : "¿No tienes cuenta?"}{" "}
+        <Link state={state} to={registro ? "/tienda/login" : "/tienda/registro"}>
+          {registro ? "Iniciar sesión" : "Crear cuenta"}
+        </Link>
+      </p>
+    </form>
+  );
 }
 
 export default TiendaLogin;
+
+TiendaLogin.propTypes = { registro: PropTypes.bool };

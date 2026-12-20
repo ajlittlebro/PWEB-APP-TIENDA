@@ -1,7 +1,22 @@
-import React from "react";
+import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { UseAuth } from "../../context/AuthContext";
 
 function PerfilEmpleado() {
-  return <h1>Mi perfil</h1>;
+  const { user, updateCuenta } = UseAuth();
+  const { register, handleSubmit, formState: { isSubmitting } } = useForm();
+  return (
+    <form onSubmit={handleSubmit(updateCuenta)}>
+      <h1>Información de mi cuenta</h1>
+      <label>ID de usuario<input readOnly value={user.id || user.id_usuario || ""} /></label>
+      <label>Rol<input readOnly value="Administrador" /></label>
+      <label>Nombre completo<input required maxLength={50} defaultValue={user.nombre} {...register("nombre")} /></label>
+      <label>Correo<input readOnly value={user.correo} /></label>
+      <div><Link to="/tienda/cuenta/correo">Cambiar correo</Link>
+        <Link to="/tienda/cuenta/contrasena">Cambiar contraseña</Link></div>
+      <button disabled={isSubmitting}>Guardar</button>
+    </form>
+  );
 }
 
 export default PerfilEmpleado;

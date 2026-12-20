@@ -1,30 +1,21 @@
-import { createContext, useContext, useState } from "react";
+import PropTypes from "prop-types";
+import { useCallback, useState } from "react";
 import {
   createProductoGeneroRequest,
   getProductosGenerosRequest,
   deleteProductoGeneroRequest,
   getProductoGeneroRequest,
- // updateProductoGeneroRequest,
+  updateProductoGeneroRequest,
 } from "../api/prodgen";
 
-const productosGenerosContext = createContext();
-
-export const useProductosGeneros = () => {
-  const context = useContext(productosGenerosContext);
-
-  if (!context) {
-    throw new Error("useProductosGeneros must be used within a ProductosGenerosProvider");
-  }
-
-  return context;
-};
+import { productosGenerosContext } from "./ProductosGenerosContext.js";
 
 export function ProductosGenerosProvider({ children }) {
   const [productosGeneros, setProductosGeneros] = useState([]);
-  const [dataLoaded, setDataLoaded] = useState(false); 
-  const getProductosGeneros = async () => {
+  const [dataLoaded, setDataLoaded] = useState(false);
+  const getProductosGeneros = useCallback(async () => {
     try {
-      if (!dataLoaded) { 
+      if (!dataLoaded) {
         const res = await getProductosGenerosRequest();
         setProductosGeneros(res.data);
         setDataLoaded(true);
@@ -32,50 +23,34 @@ export function ProductosGenerosProvider({ children }) {
     } catch (error) {
       console.error(error);
     }
-  };
+  }, [dataLoaded]);
 
-  const createProductoGenero = async (productoGenero) => {
-    try {
-      const res = await createProductoGeneroRequest(productoGenero);
-      console.log(res);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const createProductoGenero = (datos) => createProductoGeneroRequest(datos);
 
   const deleteProductoGenero = async (idProducto, idGenero) => {
     try {
       const res = await deleteProductoGeneroRequest(idProducto, idGenero);
       if (res.status === 204) {
         setProductosGeneros((prevProductosGeneros) =>
-          prevProductosGeneros.filter(
-            (pg) => !(pg.id_producto === idProducto && pg.id_genero === idGenero)
-          )
+          prevProductosGeneros.filter((pg) => !(pg.id_producto === idProducto && pg.id_genero === idGenero)),
         );
       }
     } catch (error) {
       console.error(error);
     }
   };
-  
 
-  const getProductoGenero = async (idProducto, idGenero) => {
+  const getProductoGenero = useCallback(async (idProducto, idGenero) => {
     try {
       const res = await getProductoGeneroRequest(idProducto, idGenero);
       return res.data;
     } catch (error) {
       console.error(error);
     }
-  };
-/*
-   const updateProductoGenero = async (id, productoGenero) => {
-     try {
-       await updateProductoGeneroRequest(id, productoGenero);
-     } catch (error) {
-       console.error(error);
-     }
-   };
-*/
+  }, []);
+  const updateProductoGenero = (producto, genero, datos) =>
+    updateProductoGeneroRequest(producto, genero, datos);
+
   return (
     <productosGenerosContext.Provider
       value={{
@@ -85,10 +60,12 @@ export function ProductosGenerosProvider({ children }) {
         deleteProductoGenero,
         getProductoGenero,
         setDataLoaded,
-        //updateProductoGenero,
+        updateProductoGenero,
       }}
     >
       {children}
     </productosGenerosContext.Provider>
   );
 }
+
+ProductosGenerosProvider.propTypes = { children: PropTypes.node.isRequired };

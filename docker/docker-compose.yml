@@ -23,14 +23,14 @@ services:
     container_name: tienda-api
     restart: unless-stopped
     working_dir: /app
-    env_file: ../.env
+    env_file: ${TIENDA_ENV_FILE:-../.env}
     environment:
       DB_HOST: db
       DB_PORT: "3306"
     volumes:
       - ..:/app
       - tienda-api-modules:/app/node_modules
-    command: sh -c "[ -d node_modules/express ] || npm ci --omit=dev --ignore-scripts --no-audit --no-fund; node server/index.js"
+    command: sh -ec 'if [ ! -f node_modules/.tienda-lock ] || ! sha256sum -c node_modules/.tienda-lock >/dev/null; then npm ci --omit=dev --ignore-scripts --no-audit --no-fund; sha256sum package-lock.json > node_modules/.tienda-lock; fi; exec node server/index.js'
     ports:
       - "127.0.0.1:4000:4000"
     depends_on:

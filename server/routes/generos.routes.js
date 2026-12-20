@@ -17,4 +17,6 @@ router.post("/crud/generos", authRequired, adminRequired, createGenero);
 router.put("/crud/generos/:id", authRequired, adminRequired, updateGenero);
 router.delete("/crud/generos/:id", authRequired, adminRequired, deleteGenero);
 
+router.get("/tienda/generos", getGeneros);
+
 export default router;

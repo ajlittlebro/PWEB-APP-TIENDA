@@ -1,9 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { useCarrito } from "../../context/CarritoContext";
+import Portada from "../../components/Portada";
+import { useEffect } from "react";
+import { useCarrito } from "../../context/CarritoContext.js";
 import { Link } from "react-router-dom";
 
 const CarritoPage = () => {
   const {
+    dataLoaded,
+    loadError,
     carrito,
     getCarritoData,
     updateCarritoItem,
@@ -24,102 +27,92 @@ const CarritoPage = () => {
   };
 
   const handleClearCarrito = async () => {
-    await clearCarritoData();
+    if (window.confirm("¿Vaciar tu carrito?")) await clearCarritoData();
   };
 
   const calcularPrecioTotal = () => {
-    return carrito.reduce(
-      (total, producto) => total + producto.precio * producto.cantidad,
-      0
-    );
+    return carrito.reduce((total, producto) => total + producto.precio * producto.cantidad, 0);
   };
 
+  if (loadError)
+    return (
+      <p role="alert">
+        No se pudo cargar la información. <button onClick={getCarritoData}>Reintentar</button>
+      </p>
+    );
+  if (!dataLoaded) return <p role="status">Cargando…</p>;
   return (
-    <div>
-      <div className="bg-gray-800 p-4">
-    <nav className="container mx-auto px-6 py-4">
-        <ul className="flex space-x-8">
-            <li>
-                <a href="/tienda/catalogo" className="text-white hover:text-gray-300">Catálogo</a>
-            </li>
-            <li>
-                <a href="/tienda/sobrenosotros" className="text-white hover:text-gray-300">Sobre Nosotros</a>
-            </li>
-            <li>
-                <a href="/tienda/noticias" className="text-white hover:text-gray-300">Noticias</a>
-            </li>
-            
-            <li>
-                <a href="/tienda/wishlist" className="text-white hover:text-gray-300">Wishlist</a>
-            </li>
-            <li>
-                <a href="/tienda/carrito" className="text-white hover:text-gray-300">Carrito</a>
-            </li>
-            <li>
-                <a href="/tienda/soporte" className="text-white hover:text-gray-300">Soporte</a>
-            </li>
-        </ul>
-    </nav>
-</div>
-      <div className="p-4">
-      
-      <h1 className="text-4xl font-bold mb-6 text-purple-500">Carrito</h1>
-      {carrito.length === 0 ? (
-        <p>Tu carrito está vacío.</p>
+    <>
+      <h1>Mi carrito</h1>
+      {!carrito.length ? (
+        <Link className="underline" to="/tienda/catalogo">
+          Carrito vacío. Volver a la tienda
+        </Link>
       ) : (
-        <div>
-          {carrito.map((producto) => (
-            <div key={producto.id_producto} className="mb-4 p-4 border border-gray-300 rounded">
-              {producto.imagen && (
-                <img src={producto.imagen} alt="Imagen del producto" className="w-24 h-24 object-cover mb-2 rounded" />
-              )}
-              <h2 className="text-xl font-bold mb-2 text-white">${producto.precio}</h2>
-              <p className="text-white mb-2">{producto.nombre}</p>
-              <p className="text-white mb-2">{producto.nombre_plataforma}</p>
-              <p className="text-white mb-2">Cantidad: {producto.cantidad}</p>
-              <div className="mb-2 flex items-center">
-                <label className="mr-2 text-white">Cantidad:</label>
-                <div className="flex items-center">
+        <div className="mi-carrito">
+          <section>
+            {carrito.map((p) => (
+              <article key={p.id_producto}>
+                <Link to={"/tienda/catalogo/producto/" + p.id_producto}>
+                  <Portada src={p.imagen} alt={p.nombre} />
+                </Link>
+                <div>
+                  <strong>{p.nombre}</strong>
+                  <p>Plataforma: {p.nombre_plataforma}</p>
+                  {p.cantidad > p.existencia && <p role="alert">Disponibles: {p.existencia}</p>}
+                </div>
+                <div className="unidades">
                   <button
-                    onClick={() => handleUpdateCarritoItem(producto.id_producto, producto.cantidad + 1)}
-                    className="bg-purple-500 text-white px-2 py-1 rounded"
+                    aria-label={"Aumentar cantidad de " + p.nombre}
+                    disabled={p.cantidad >= p.existencia}
+                    onClick={() => handleUpdateCarritoItem(p.id_producto, p.cantidad + 1)}
                   >
                     +
                   </button>
-                  <span className="text-white mx-2">{producto.cantidad}</span>
+                  {p.cantidad}
                   <button
-                    onClick={() => handleUpdateCarritoItem(producto.id_producto, producto.cantidad - 1)}
-                    disabled={producto.cantidad <= 1}
-                    className={`bg-purple-500 text-white px-2 py-1 rounded ${producto.cantidad <= 1 && 'opacity-50 cursor-not-allowed'}`}
+                    aria-label={"Reducir cantidad de " + p.nombre}
+                    disabled={p.cantidad <= 1 || !p.existencia}
+                    onClick={() =>
+                      handleUpdateCarritoItem(p.id_producto, Math.min(p.cantidad - 1, p.existencia))
+                    }
                   >
-                    -
+                    −
                   </button>
+                  <strong>${(p.precio * p.cantidad).toFixed(2)}</strong>
                 </div>
-              </div>
-              <button
-                onClick={() => handleDeleteCarritoItem(producto.id_producto)}
-                className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-700"
-              >
-                Eliminar del Carrito
-              </button>
-            </div>
-          ))}
-          <div className="mb-4 p-4 border border-gray-300 rounded">
-            <p className="text-white font-semibold mb-2">Precio Total: ${calcularPrecioTotal()}</p>
-            <Link to={"/tienda/catalogo"}>
-              <button
-                onClick={handleClearCarrito}
-                className="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-700"
-              >
-                Vaciar Carrito
-              </button>
-            </Link>
-          </div>
+                <button
+                  className="quitar"
+                  aria-label={"Eliminar " + p.nombre}
+                  onClick={() => handleDeleteCarritoItem(p.id_producto)}
+                >
+                  ×
+                </button>
+              </article>
+            ))}
+          </section>
+          <aside>
+            {carrito.some((p) => p.cantidad > p.existencia) ? (
+              <p role="alert">Reduce las cantidades o retira los productos agotados.</p>
+            ) : (
+              <Link className="naranja" to="/tienda/checkout">
+                Pasar a comprar
+              </Link>
+            )}
+            <p>
+              {carrito.reduce((suma, p) => suma + p.cantidad, 0)} productos{" "}
+              <span>${calcularPrecioTotal().toFixed(2)}</span>
+            </p>
+            <p>
+              Total: <span>${calcularPrecioTotal().toFixed(2)} MXN</span>
+            </p>
+            <button onClick={handleClearCarrito} className="muted">
+              Vaciar carrito
+            </button>
+          </aside>
         </div>
       )}
-    </div>
-    </div>
-    
+    </>
   );
 };
 

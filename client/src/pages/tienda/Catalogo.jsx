@@ -1,14 +1,26 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getProductosRequest } from "../../api/productos";
-import { usePlataformas } from "../../context/PlataformasContext";
-import { useGeneros } from "../../context/GenerosContext";
-import { useProductosGeneros } from "../../context/ProductosGenerosContext";
-import { useWishlist } from "../../context/WishlistContext";
-import { useCarrito } from "../../context/CarritoContext";
-import { Link } from "react-router-dom";
+import { usePlataformas } from "../../context/PlataformasContext.js";
+import { useGeneros } from "../../context/GenerosContext.js";
+import { useProductosGeneros } from "../../context/ProductosGenerosContext.js";
+import { useWishlist } from "../../context/WishlistContext.js";
+import { useCarrito } from "../../context/CarritoContext.js";
+import { UseAuth } from "../../context/AuthContext";
+import { FaFilter, FaRegHeart, FaShoppingCart, FaTimes } from "react-icons/fa";
+import Portada from "../../components/Portada";
+import Filtro from "../../components/Filtro";
+import Destacados from "../../components/Destacados";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import "../../css/Tienda.css";
 
 function Catalogo() {
+  const { search, hash, key } = useLocation();
+  const { user } = UseAuth();
+  const navigate = useNavigate();
+  const [clasificacion, setClasificacion] = useState("");
+  const [mensaje, setMensaje] = useState("Cargando catálogo...");
+  const agregar = (accion, id) =>
+    user ? accion(id) : navigate("/tienda/login", { state: { desde: "/tienda/catalogo/producto/" + id } });
   const [productos, setProductos] = useState([]);
   const [filtroPrecioMin, setFiltroPrecioMin] = useState("");
   const [filtroPrecioMax, setFiltroPrecioMax] = useState("");
@@ -25,40 +37,30 @@ function Catalogo() {
   const { addToCarritoItem } = useCarrito();
 
   useEffect(() => {
-    async function loadProductos() {
-      const response = await getProductosRequest();
-      setProductos(response.data);
-    }
-
-    async function loadPlataformas() {
-      try {
-        await getPlataformas();
-      } catch (error) {
-        console.error(error);
-      }
-    }
-
-    async function loadGeneros() {
-      try {
-        await getGeneros();
-      } catch (error) {
-        console.error(error);
-      }
-    }
-
-    async function loadProductosGeneros() {
-      try {
-        await getProductosGeneros();
-      } catch (error) {
-        console.error(error);
-      }
-    }
-
-    loadProductos();
-    loadPlataformas();
-    loadGeneros();
-    loadProductosGeneros();
-  }, [getPlataformas, getGeneros, getProductosGeneros]);
+    let active = true;
+    getProductosRequest()
+      .then(({ data }) => {
+        if (active) {
+          setProductos(data);
+          setMensaje("");
+        }
+      })
+      .catch(() => {
+        if (active) setMensaje("No se pudo cargar el catálogo. Comprueba la conexión con la API.");
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  useEffect(() => {
+    getPlataformas();
+  }, [getPlataformas]);
+  useEffect(() => {
+    getGeneros();
+  }, [getGeneros]);
+  useEffect(() => {
+    getProductosGeneros();
+  }, [getProductosGeneros]);
 
   const handlePrecioMinChange = (e) => {
     setFiltroPrecioMin(e.target.value);
@@ -109,6 +111,7 @@ function Catalogo() {
   };
 
   const handleRestablecerFiltros = () => {
+    setClasificacion("");
     setFiltroPrecioMin("");
     setFiltroPrecioMax("");
     setFiltroPlataformas([]);
@@ -118,6 +121,20 @@ function Catalogo() {
     setFiltroNombreGenero("");
     setOrdenSeleccionado("fechaReciente");
   };
+
+  useEffect(() => {
+    handleRestablecerFiltros();
+    const params = new URLSearchParams(search);
+    setFiltroNombre(params.get("q") || "");
+    if (params.get("genero")) setFiltroGeneros([Number(params.get("genero"))]);
+  }, [key, search]);
+
+  useEffect(() => {
+    if (hash === "#catalogo" && productos.length) {
+      const id = requestAnimationFrame(() => document.getElementById("catalogo")?.scrollIntoView());
+      return () => cancelAnimationFrame(id);
+    }
+  }, [key, hash, productos]);
 
   const handleAddToWishlist = (productoId) => {
     addToWishlistItem(productoId);
@@ -132,25 +149,15 @@ function Catalogo() {
       case "fechaReciente":
         return productos
           .slice()
-          .sort(
-            (a, b) =>
-              new Date(b.fecha_lanzamiento) - new Date(a.fecha_lanzamiento)
-          );
+          .sort((a, b) => new Date(b.fecha_lanzamiento) - new Date(a.fecha_lanzamiento));
       case "fechaAntigua":
         return productos
           .slice()
-          .sort(
-            (a, b) =>
-              new Date(a.fecha_lanzamiento) - new Date(b.fecha_lanzamiento)
-          );
+          .sort((a, b) => new Date(a.fecha_lanzamiento) - new Date(b.fecha_lanzamiento));
       case "nombreAZ":
-        return productos
-          .slice()
-          .sort((a, b) => a.nombre.localeCompare(b.nombre));
+        return productos.slice().sort((a, b) => a.nombre.localeCompare(b.nombre));
       case "nombreZA":
-        return productos
-          .slice()
-          .sort((a, b) => b.nombre.localeCompare(a.nombre));
+        return productos.slice().sort((a, b) => b.nombre.localeCompare(a.nombre));
       default:
         return productos;
     }
@@ -160,27 +167,19 @@ function Catalogo() {
     const productosOrdenados = ordenarProductos(productos);
 
     return productosOrdenados.filter((producto) => {
-      const precioMinCondicion =
-        filtroPrecioMin === "" ||
-        producto.precio >= parseFloat(filtroPrecioMin);
+      const precioMinCondicion = filtroPrecioMin === "" || producto.precio >= parseFloat(filtroPrecioMin);
 
-      const precioMaxCondicion =
-        filtroPrecioMax === "" ||
-        producto.precio <= parseFloat(filtroPrecioMax);
+      const precioMaxCondicion = filtroPrecioMax === "" || producto.precio <= parseFloat(filtroPrecioMax);
 
       const plataformaCondicion =
-        filtroPlataformas.length === 0 ||
-        filtroPlataformas.includes(producto.id_plataforma);
+        filtroPlataformas.length === 0 || filtroPlataformas.includes(producto.id_plataforma);
 
       const nombreCondicion =
-        filtroNombre === "" ||
-        producto.nombre.toLowerCase().includes(filtroNombre.toLowerCase());
+        filtroNombre === "" || producto.nombre.toLowerCase().includes(filtroNombre.toLowerCase());
 
       const nombrePlataformaCondicion =
         filtroNombrePlataforma === "" ||
-        producto.nombre_plataforma
-          .toLowerCase()
-          .includes(filtroNombrePlataforma.toLowerCase());
+        producto.nombre_plataforma.toLowerCase().includes(filtroNombrePlataforma.toLowerCase());
 
       const generoCondicion =
         filtroGeneros.length === 0 ||
@@ -196,10 +195,11 @@ function Catalogo() {
             generos
               .find((genero) => genero.id_genero === pg.id_genero)
               ?.nombre.toLowerCase()
-              .includes(filtroNombreGenero.toLowerCase())
+              .includes(filtroNombreGenero.toLowerCase()),
           );
 
       return (
+        (!clasificacion || clasificacion === producto.clasificacion) &&
         generoCondicion &&
         precioMinCondicion &&
         precioMaxCondicion &&
@@ -211,195 +211,169 @@ function Catalogo() {
     });
   };
 
-  return (
-    <div>
-      <div className="bg-gray-800 p-4">
-    <nav className="container mx-auto px-6 py-4">
-    <ul className="flex space-x-8">
-            <li>
-                <a href="/tienda/catalogo" className="text-white hover:text-gray-300">Catálogo</a>
-            </li>
-            <li>
-                <a href="/tienda/sobrenosotros" className="text-white hover:text-gray-300">Sobre Nosotros</a>
-            </li>
-            <li>
-                <a href="/tienda/noticias" className="text-white hover:text-gray-300">Noticias</a>
-            </li>
-            
-            <li>
-                <a href="/tienda/wishlist" className="text-white hover:text-gray-300">Wishlist</a>
-            </li>
-            <li>
-                <a href="/tienda/carrito" className="text-white hover:text-gray-300">Carrito</a>
-            </li>
-            <li>
-                <a href="/tienda/soporte" className="text-white hover:text-gray-300">Soporte</a>
-            </li>
-        </ul>
-    </nav>
-</div>
-      <h1 className="text-4xl font-bold mb-6 text-purple-500">Catálogo</h1>
+  const destacados = productos
+    .slice()
+    .sort((a, b) => new Date(b.fecha_lanzamiento) - new Date(a.fecha_lanzamiento));
+  const visibles = filtrarProductos();
+  const plataformasFiltro = plataformas.map(({ id_plataforma: id, nombre }) => ({
+    id,
+    nombre,
+    cantidad: productos.filter((p) => p.id_plataforma === id).length,
+  }));
+  const generosFiltro = generos.map(({ id_genero: id, nombre }) => ({
+    id,
+    nombre,
+    cantidad: productosGeneros.filter((pg) => pg.id_genero === id).length,
+  }));
+  const filtros = [
+    [filtroNombre, () => setFiltroNombre("")],
+    [filtroPrecioMin && "Desde $" + filtroPrecioMin, () => setFiltroPrecioMin("")],
+    [filtroPrecioMax && "Hasta $" + filtroPrecioMax, () => setFiltroPrecioMax("")],
+    [filtroNombrePlataforma, () => setFiltroNombrePlataforma("")],
+    [filtroNombreGenero, () => setFiltroNombreGenero("")],
+    [clasificacion, () => setClasificacion("")],
+    ...plataformasFiltro
+      .filter((p) => filtroPlataformas.includes(p.id))
+      .map((p) => [p.nombre, () => handlePlataformaChange(p.id)]),
+    ...generosFiltro
+      .filter((g) => filtroGeneros.includes(g.id))
+      .map((g) => [g.nombre, () => handleGeneroChange(g.id)]),
+  ].filter(([valor]) => valor);
 
-      <div className="flex">
-        <div className="flex ">
-          <div className="bg-purple-500 p-4 mr-5 rounded border-white w-[230px] h-[950px]">
-            <div className="mb-4">
-              <label className="text-white">Nombre de producto:</label>
+  return (
+    <>
+      {productos.length > 0 && (
+        <Destacados
+          productos={destacados}
+          agregar={(id) => agregar(addToCarritoItem, id)}
+          restablecer={handleRestablecerFiltros}
+        />
+      )}
+      <div id="catalogo">
+        <aside className="filtros">
+          <section>
+            <h3>Nombre del producto</h3>
+            <input
+              type="search"
+              aria-label="Nombre del producto"
+              value={filtroNombre}
+              onChange={handleNombreChange}
+              placeholder="Buscar"
+            />
+          </section>
+          <section>
+            <h3>Precio (MXN)</h3>
+            <div className="rango">
               <input
-                type="text"
-                value={filtroNombre}
-                onChange={handleNombreChange}
-                className="rounded border-white p-2"
-              />
-            </div>
-            <div className="mb-4">
-              <label className="text-white">Precio mínimo:</label>
-              <input
-                type="text"
+                aria-label="Precio mínimo"
+                type="number"
+                min="0"
+                placeholder="Mín."
                 value={filtroPrecioMin}
                 onChange={handlePrecioMinChange}
-                className="rounded border-white p-2"
               />
-            </div>
-            <div className="mb-4">
-              <label className="text-white">Precio máximo:</label>
+              –{" "}
               <input
-                type="text"
+                aria-label="Precio máximo"
+                type="number"
+                min="0"
+                placeholder="Máx."
                 value={filtroPrecioMax}
                 onChange={handlePrecioMaxChange}
-                className="rounded border-white p-2"
               />
             </div>
-            <div className="mb-4">
-              <label className="text-white">Nombre de plataforma:</label>
-              <input
-                type="text"
-                value={filtroNombrePlataforma}
-                onChange={handleNombrePlataformaChange}
-                className="rounded border-white p-2"
-              />
-            </div>
-            <div className="mb-4">
-              <label className="text-white">Plataformas:</label>
-
-              {plataformas.map((plataforma) => (
-                <div
-                  key={plataforma.id_plataforma}
-                  className="flex items-center mb-2"
-                >
-                  <input
-                    type="checkbox"
-                    id={`plataforma-${plataforma.id_plataforma}`}
-                    checked={filtroPlataformas.includes(
-                      plataforma.id_plataforma
-                    )}
-                    onChange={() =>
-                      handlePlataformaChange(plataforma.id_plataforma)
-                    }
-                    className="mr-2"
-                  />
-                  <label
-                    htmlFor={`plataforma-${plataforma.id_plataforma}`}
-                    className="text-white"
-                  >
-                    {plataforma.nombre}
-                  </label>
-                </div>
+          </section>
+          <Filtro
+            titulo="Plataforma"
+            opciones={plataformasFiltro}
+            seleccion={filtroPlataformas}
+            buscar={filtroNombrePlataforma}
+            cambiar={handleNombrePlataformaChange}
+            marcar={handlePlataformaChange}
+            limite={3}
+          />
+          <Filtro
+            titulo="Género"
+            opciones={generosFiltro}
+            seleccion={filtroGeneros}
+            buscar={filtroNombreGenero}
+            cambiar={handleNombreGeneroChange}
+            marcar={handleGeneroChange}
+            limite={6}
+          />
+          <section>
+            <h3>Clasificación</h3>
+            <select
+              aria-label="Clasificación"
+              value={clasificacion}
+              onChange={(e) => setClasificacion(e.target.value)}
+            >
+              <option value="">Todas</option>
+              {[...new Set(productos.map((p) => p.clasificacion))].map((c) => (
+                <option key={c}>{c}</option>
               ))}
-            </div>
-            <div className="mb-4">
-              <label className="text-white">Buscar por género:</label>
-              <input
-                type="text"
-                value={filtroNombreGenero}
-                onChange={handleNombreGeneroChange}
-                className="rounded border-white p-2"
-              />
-            </div>
-            <div className="mb-4">
-              <label className="text-white">Géneros:</label>
-              {generos.map((genero) => (
-                <div key={genero.id_genero} className="flex items-center mb-2">
-                  <input
-                    type="checkbox"
-                    className="mr-2"
-                    id={`genero-${genero.id_genero}`}
-                    checked={filtroGeneros.includes(genero.id_genero)}
-                    onChange={() => handleGeneroChange(genero.id_genero)}
-                  />
-                  <label htmlFor={`genero-${genero.id_genero}`} className="text-white">
-                    {genero.nombre}
-                  </label>
-                </div>
-              ))}
-            </div>
-
-            <div className="mb-4">
-              <label className="text-white">Ordenar por:</label>
-              <select
-                value={ordenSeleccionado}
-                onChange={handleOrdenChange}
-                className="rounded border-white p-2"
-              >
+            </select>
+          </section>
+        </aside>
+        <section className="min-w-0">
+          <div className="seleccion">
+            {filtros.map(([valor, quitar], i) => (
+              <button key={i} onClick={quitar}>
+                {valor}
+                <FaTimes />
+              </button>
+            ))}
+            <button onClick={handleRestablecerFiltros}>Restablecer todos los filtros</button>
+          </div>
+          <div className="orden">
+            <span aria-live="polite">Resultados encontrados: {visibles.length}</span>
+            <label>
+              <FaFilter />
+              <select aria-label="Ordenar por" value={ordenSeleccionado} onChange={handleOrdenChange}>
                 <option value="precioAsc">Precio: de bajo a alto</option>
                 <option value="precioDesc">Precio: de alto a bajo</option>
-                <option value="fechaReciente">Fecha: más reciente</option>
-                <option value="fechaAntigua">Fecha: más antigua</option>
-                <option value="nombreAZ">Nombre: A a la Z</option>
-                <option value="nombreZA">Nombre: Z a la A</option>
+                <option value="fechaReciente">Fecha: el más reciente primero</option>
+                <option value="fechaAntigua">Fecha: el más antiguo primero</option>
+                <option value="nombreAZ">Título: A-Z</option>
+                <option value="nombreZA">Título: Z-A</option>
               </select>
-            </div>
-            <div>
-              <button
-                onClick={handleRestablecerFiltros}
-                className="border-white bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple active:bg-purple-800"
-              >
-                Restablecer Filtros
-              </button>
-            </div>
+            </label>
           </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {filtrarProductos().map((producto) => (
-            <div
-              key={producto.id_producto}
-              className="bg-[#382c2c] rounded-lg shadow-md text-white"
-            >
-              <Link to={`/tienda/catalogo/producto/${producto.id_producto}`}>
-                {producto.imagen && (
-                  <img
-                    src={producto.imagen}
-                    alt="Imagen"
-                    className="w-full h-48 object-cover rounded-t-lg"
-                  />
-                )}
-              </Link>
-              <div className="p-4">
-                <h2 className="text-xl font-semibold mb-2">
-                  ${producto.precio}
-                </h2>
-                <p className="text-gray-500">{producto.nombre}</p>
-                <p className="text-gray-500">{producto.nombre_plataforma}</p>
-                <div className="flex items-center justify-between mt-4">
+          {mensaje || (!visibles.length && <p>Sin resultados. Prueba otros filtros.</p>)}
+          <div className="juegos">
+            {visibles.map((p) => (
+              <article key={p.id_producto}>
+                <Link to={"/tienda/catalogo/producto/" + p.id_producto}>
+                  <Portada src={p.imagen} alt={p.nombre} />
+                  <small>{p.existencia ? "JUEGO FÍSICO" : "AGOTADO"}</small>
+                  <span title={p.nombre + " · " + p.nombre_plataforma}>{p.nombre}</span>
+                </Link>
+                <div>
                   <button
-                    onClick={() => addToCarritoItem(producto.id_producto)}
-                    className="px-2 py-1 bg-white text-orange-500 rounded text-sm"
+                    className="corazon"
+                    title="Añadir a la lista de deseos"
+                    aria-label={"Añadir a deseos " + p.nombre}
+                    onClick={() => agregar(handleAddToWishlist, p.id_producto)}
                   >
-                    Agregar al Carrito
+                    <FaRegHeart />
                   </button>
                   <button
-                    onClick={() => handleAddToWishlist(producto.id_producto)}
-                    className="px-2 py-1 bg-orange-500 text-white rounded text-sm"
+                    className="carrito-rapido"
+                    disabled={!p.existencia}
+                    title="Añadir al carrito"
+                    aria-label={"Añadir al carrito " + p.nombre}
+                    onClick={() => agregar(addToCarritoItem, p.id_producto)}
                   >
-                    Agregar a la Wishlist
+                    <FaShoppingCart />
                   </button>
+                  <strong>${p.precio}</strong>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
-    </div>
+    </>
   );
 }
 

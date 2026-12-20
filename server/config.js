@@ -1,4 +1,6 @@
 export const PORT = process.env.PORT || 4000;
+export const FRONTEND_URL = new URL(process.env.FRONTEND_URL || "http://localhost:5173").origin;
+export const PUBLIC_API_URL = new URL(process.env.PUBLIC_API_URL || "http://localhost:" + PORT).origin;
 export const DB_HOST = process.env.DB_HOST || "localhost";
 export const DB_USER = process.env.DB_USER || "root";
 export const DB_PASSWORD = process.env.DB_PASSWORD || "";

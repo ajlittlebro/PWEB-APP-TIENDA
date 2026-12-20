@@ -1,8 +1,10 @@
 import axios from "./axios.js";
 
-export const getProductosRequest = () => axios.get("/crud/productos");
+export const getProductosRequest = () => axios.get("/tienda/productos");
+export const getInventoryRequest = () => axios.get("/crud/productos");
+export const getInventoryItemRequest = (id) => axios.get("/crud/productos/" + id);
 
-export const getProductoRequest = (id) => axios.get("/crud/productos/" + id);
+export const getProductoRequest = (id) => axios.get("/tienda/productos/" + id);
 
 export const createProductoRequest = (producto) => {
   const form = new FormData();
@@ -28,6 +30,7 @@ export const updateProductoRequest = (id, producto) => {
   form.append("id_desarrollador", producto.id_desarrollador);
   form.append("id_plataforma", producto.id_plataforma);
   form.append("precio", producto.precio);
+  form.append("clasificacion", producto.clasificacion);
   form.append("existencia", producto.existencia);
 
   if (producto.image) {
@@ -41,5 +44,4 @@ export const updateProductoRequest = (id, producto) => {
   });
 };
 
-export const deleteProductoRequest = (id) =>
-  axios.delete("/crud/productos/" + id);
+export const deleteProductoRequest = (id) => axios.delete("/crud/productos/" + id);

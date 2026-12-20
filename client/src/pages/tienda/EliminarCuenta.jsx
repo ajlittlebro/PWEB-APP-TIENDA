@@ -1,7 +1,7 @@
-import React from "react";
+import CambioCuenta from "../../components/CambioCuenta";
 
 function EliminarCuenta() {
-  return <h1>Eliminar Cuenta</h1>;
+  return <CambioCuenta campo="eliminar" titulo="Eliminar cuenta" />;
 }
 
 export default EliminarCuenta;

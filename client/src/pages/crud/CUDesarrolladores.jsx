@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useDesarrolladores } from "../../context/DesarrolladoresContext";
+import { useDesarrolladores } from "../../context/DesarrolladoresContext.js";
 import { useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -11,14 +11,10 @@ function CUDesarrolladores() {
     register,
     handleSubmit,
     setValue,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm();
-  const {
-    createDesarrollador,
-    getDesarrollador,
-    updateDesarrollador,
-    setDataLoaded,
-  } = useDesarrolladores();
+  const { createDesarrollador, getDesarrollador, updateDesarrollador, setDataLoaded } = useDesarrolladores();
   const navigate = useNavigate();
   const params = useParams();
   const [idDesarrollador, setIdDesarrollador] = useState(null);
@@ -27,6 +23,7 @@ function CUDesarrolladores() {
     async function loadDesarrollador() {
       if (params.id) {
         const desarrollador = await getDesarrollador(params.id);
+        if (!desarrollador) return setError("root", { message: "No se pudo cargar el registro." });
 
         setValue("id_desarrollador", desarrollador.id_desarrollador);
         setValue("nombre", desarrollador.nombre);
@@ -34,7 +31,7 @@ function CUDesarrolladores() {
       }
     }
     loadDesarrollador();
-  }, [params.id, setValue]);
+  }, [params.id, setValue, setError, getDesarrollador]);
 
   const onSubmit = handleSubmit(async (data) => {
     const dataValid = {
@@ -48,16 +45,15 @@ function CUDesarrolladores() {
         await createDesarrollador(dataValid);
       }
 
-      const response = { status: 200 };
-
-      if (response.status === 200) {
-        setDataLoaded(false);
-        navigate("/crud/desarrolladores");
-      } else {
-        console.error("Unexpected response status:", response.status);
-      }
+      setDataLoaded(false);
+      navigate("/crud/desarrolladores");
     } catch (error) {
-      console.error("Error:", error);
+      setError("root", {
+        message:
+          error.response?.status === 409
+            ? "Registro en uso o duplicado."
+            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      });
     }
   });
 
@@ -65,8 +61,10 @@ function CUDesarrolladores() {
     <div className="w-full max-w-md mx-auto">
       <form
         onSubmit={onSubmit}
+        aria-busy={isSubmitting}
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
+        {errors.root && <p role="alert">{errors.root.message}</p>}
         {idDesarrollador !== null && (
           <label className="block text-gray-700 text-sm font-bold mb-2">
             ID del desarrollador: {idDesarrollador}
@@ -80,10 +78,11 @@ function CUDesarrolladores() {
           {...register("nombre", { required: true })}
           autoFocus
         />
-        {errors.nombre && (
-          <p className="text-red-500 text-xs italic">Nombre es requerido</p>
-        )}
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+        {errors.nombre && <p className="text-red-500 text-xs italic">Nombre es requerido</p>}
+        <button
+          disabled={isSubmitting}
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        >
           Guardar
         </button>
       </form>
