@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import PropTypes from "prop-types";
 import { useState, useEffect } from "react";
 import { getUsuariosRequest } from "../../api/usuarios";
@@ -6,7 +7,7 @@ import Listado from "../../components/Listado";
 
 function Consultas({ cuentas }) {
   const [filas, setFilas] = useState([]);
-  const [mensaje, setMensaje] = useState("Cargando...");
+  const [mensaje, setMensaje] = useState(t("Cargando..."));
   useEffect(() => {
     async function cargar() {
       try {
@@ -28,7 +29,7 @@ function Consultas({ cuentas }) {
         }
         setMensaje("");
       } catch {
-        setMensaje("No se pudieron cargar los datos.");
+        setMensaje(t("No se pudieron cargar los datos."));
       }
     }
     cargar();
@@ -36,13 +37,13 @@ function Consultas({ cuentas }) {
 
   return (
     <Listado
-      titulo={cuentas ? "Cuentas" : "Domicilios"}
+      titulo={cuentas ? t("Cuentas") : t("Domicilios")}
       mensaje={mensaje}
       filas={filas}
       columnas={
         cuentas
-          ? ["ID", "Nombre completo", "Correo electrónico", "Último pedido"]
-          : ["ID pedido", "Calle", "No. casa", "Colonia", "Ciudad", "Provincia", "CP"]
+          ? [t("ID"), t("Nombre completo"), t("Correo electrónico"), t("Último pedido")]
+          : [t("ID pedido"), t("Calle"), t("No. casa"), t("Colonia"), t("Ciudad"), t("Provincia"), t("CP")]
       }
     />
   );

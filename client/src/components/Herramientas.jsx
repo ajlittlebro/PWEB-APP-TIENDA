@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
@@ -9,22 +10,22 @@ export default function Herramientas({ titulo, crear, columnas, filas, filtro, c
     <>
       <h1>{titulo}</h1>
       <div className="herramientas">
-        {!demo && (typeof crear === "string" ? <Link to={crear}>Crear</Link> : crear)}
+        {!demo && (typeof crear === "string" ? <Link to={crear}>{t("Crear")}</Link> : crear)}
         <Reporte titulo={titulo} columnas={columnas} filas={filas} />
         <label>
-          Mostrar
+          {t("Mostrar")}
           <select value={cantidad} onChange={(e) => mostrar(Number(e.target.value))}>
             {[10, 20, 30, 40, 50].map((n) => (
               <option key={n}>{n}</option>
             ))}
           </select>
-          registros
+          {t("registros")}
         </label>
         <label className="busqueda">
           <input
             type="search"
-            placeholder="Búsqueda"
-            aria-label="Búsqueda"
+            placeholder={t("Búsqueda")}
+            aria-label={t("Búsqueda")}
             value={filtro}
             onChange={(e) => cambiar(e.target.value)}
           />
@@ -43,10 +44,10 @@ export function Paginacion({ pagina, paginas, ir }) {
         «
       </button>
       <button disabled={!pagina} onClick={() => ir(pagina - 1)}>
-        Anterior
+        {t("Anterior")}
       </button>
       <label>
-        Página{" "}
+        {t("Página")}{" "}
         <input
           min="1"
           max={paginas}
@@ -55,10 +56,10 @@ export function Paginacion({ pagina, paginas, ir }) {
           defaultValue={pagina + 1}
           onChange={(e) => e.target.value && e.target.validity.valid && ir(Number(e.target.value) - 1)}
         />{" "}
-        de {paginas}
+        {t("de")} {paginas}
       </label>
       <button disabled={pagina >= paginas - 1} onClick={() => ir(pagina + 1)}>
-        Siguiente
+        {t("Siguiente")}
       </button>
       <button disabled={pagina >= paginas - 1} onClick={() => ir(paginas - 1)}>
         »

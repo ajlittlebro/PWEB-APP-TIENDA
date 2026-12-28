@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import { demo } from "../../demo";
 import Listado from "../../components/Listado";
 import { useState, useEffect } from "react";
@@ -15,7 +16,7 @@ function Metodos() {
       const res = await getMetodosRequest();
       setMetodos(res.data);
     } catch (error) {
-      toast.error("No se pudieron cargar los métodos");
+      toast.error(t("No se pudieron cargar los métodos"));
     }
   };
   useEffect(() => { cargar(); }, []);
@@ -31,27 +32,27 @@ function Metodos() {
       setAbierto(false);
       await cargar();
     } catch (error) {
-      toast.error(error.response?.data?.message || "No se pudo guardar el cambio");
+      toast.error(error.response?.data?.message || t("No se pudo guardar el cambio"));
     }
   };
 
   return (
     <>
-      <Listado titulo="Métodos de pago" crear={<button onClick={() => editar(null)}>Crear</button>}
-        columnas={["ID", "Nombre"]} filas={metodos.map((m) => [m.id_metodo, m.metodo])}
+      <Listado titulo={t("Métodos de pago")} crear={<button onClick={() => editar(null)}>{t("Crear")}</button>}
+        columnas={[t("ID"), t("Nombre")]} filas={metodos.map((m) => [m.id_metodo, t(m.metodo)])}
         renderizar={([clave, metodo]) => <tr key={clave}>
           <td>{clave}</td><td>{metodo}</td>
           {!demo && <td className="acciones">
-            <button onClick={() => editar({ id_metodo: clave, metodo })}>Editar</button>
-            <button onClick={() => window.confirm("¿Eliminar este método?") && guardar(deleteMetodoRequest(clave))}>Eliminar</button>
+            <button onClick={() => editar(metodos.find((m) => m.id_metodo === clave))}>{t("Editar")}</button>
+            <button onClick={() => window.confirm(t("¿Eliminar este método?")) && guardar(deleteMetodoRequest(clave))}>{t("Eliminar")}</button>
           </td>}
         </tr>} />
       {abierto && <dialog className="formulario" ref={(d) => d && !d.open && d.showModal()} onClose={() => setAbierto(false)}>
-        <button className="cerrar" aria-label="Cancelar" onClick={() => setAbierto(false)}>×</button>
-        <h1>Métodos de pago</h1>
+        <button className="cerrar" aria-label={t("Cancelar")} onClick={() => setAbierto(false)}>×</button>
+        <h1>{t("Métodos de pago")}</h1>
         <form onSubmit={handleSubmit((data) => guardar(id ? updateMetodoRequest(id, data) : createMetodoRequest(data)))}>
-          <input required maxLength={50} placeholder="Método de pago" {...register("metodo")} />
-          <button>{id ? "Guardar" : "Crear"}</button>
+          <input required maxLength={50} placeholder={t("Método de pago")} {...register("metodo")} />
+          <button>{id ? t("Guardar") : t("Crear")}</button>
         </form>
       </dialog>}
     </>

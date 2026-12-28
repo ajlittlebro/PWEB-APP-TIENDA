@@ -1,4 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b2d26"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Kingdom of</text><text x="150" y="234" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Ash</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j2_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j2_frame)">
+    <!-- Background: Ash grey sky -->
+    <rect x="0" y="0" width="300" height="400" fill="#4A4644"/>
+
+    <!-- Split atmospheric plume: dark ash cloud rising diagonally (two fates) -->
+    <path d="M150 400 L150 220 C130 185 110 155 128 115 C144 82 118 42 96 0 L300 0 L300 400 Z" fill="#2A2726"/>
+    <!-- Crimson ember glow behind the crown / citadel -->
+    <circle cx="150" cy="244" r="88" fill="#B83224"/>
+    <circle cx="150" cy="244" r="64" fill="#C79A4B" opacity="0.35"/>
+
+    <!-- Middleground: Split ruined kingdom silhouette (left intact spire, right shattered keep) -->
+    <path d="M0 296 L24 274 L32 274 L32 246 L38 232 L44 246 L44 272 L68 272 L68 250 L78 250 L78 264 L96 264 L106 284 L126 284 L150 264 L174 284 L196 276 L212 248 L224 258 L234 242 L248 276 L268 266 L282 288 L300 278 L300 400 L0 400 Z" fill="#161414"/>
+
+    <!-- Falling ruin stones on the right side -->
+    <g fill="#161414">
+      <rect x="202" y="224" width="7" height="7" transform="rotate(24 205 227)"/>
+      <rect x="228" y="216" width="5" height="6" transform="rotate(-18 230 219)"/>
+      <rect x="252" y="238" width="6" height="5" transform="rotate(35 255 240)"/>
+    </g>
+
+    <!-- Cracked Iron Crown hovering starkly against the crimson disk -->
+    <g>
+      <!-- Left half of crown -->
+      <path d="M90 246 L82 184 L114 214 L138 168 L147 218 L146 246 Z" fill="#161414"/>
+      <path d="M90 246 L82 184 L114 214 L138 168 L147 218 L146 246 Z" fill="none" stroke="#C79A4B" stroke-width="2.2"/>
+      <!-- Right half of crown, fractured and slightly tilted -->
+      <path d="M156 246 L154 216 L166 170 L188 214 L220 186 L210 246 Z" fill="#161414" transform="rotate(5 184 220)"/>
+      <path d="M156 246 L154 216 L166 170 L188 214 L220 186 L210 246 Z" fill="none" stroke="#C79A4B" stroke-width="2.2" transform="rotate(5 184 220)"/>
+      <!-- Crown band details -->
+      <rect x="92" y="236" width="52" height="8" fill="#C79A4B"/>
+      <rect x="157" y="236" width="52" height="8" fill="#C79A4B" transform="rotate(5 184 220)"/>
+      <!-- Crack lightning gap with ember -->
+      <polygon points="148,176 154,194 149,212 155,234 150,248 147,232 151,210 146,192" fill="#E6DFD3"/>
+    </g>
+
+    <!-- Foreground: Ash mounds & jagged stone staircase leading up -->
+    <path d="M0 326 Q72 308 122 332 L150 318 L178 332 Q228 308 300 326 L300 400 L0 400 Z" fill="#2A2726"/>
+    <path d="M0 356 Q80 342 132 368 L150 348 L168 368 Q220 342 300 356 L300 400 L0 400 Z" fill="#161414"/>
+
+    <!-- Narrow central path / steps in bone ash -->
+    <polygon points="144,318 156,318 176,400 124,400" fill="#4A4644"/>
+    <line x1="138" y1="342" x2="162" y2="342" stroke="#161414" stroke-width="2"/>
+    <line x1="133" y1="364" x2="167" y2="364" stroke="#161414" stroke-width="2.5"/>
+    <line x1="128" y1="386" x2="172" y2="386" stroke="#161414" stroke-width="3"/>
+
+    <!-- Tiny cloaked sovereign silhouette at the threshold -->
+    <g fill="#161414">
+      <circle cx="150" cy="296" r="4.5"/>
+      <path d="M144 301 L156 301 L162 336 L138 336 Z"/>
+      <!-- Sword planted in ash -->
+      <line x1="163" y1="306" x2="163" y2="338" stroke="#E6DFD3" stroke-width="1.8"/>
+      <line x1="158" y1="312" x2="168" y2="312" stroke="#C79A4B" stroke-width="2"/>
+    </g>
+
+    <!-- Rising embers across the whole composition -->
+    <g fill="#E6DFD3">
+      <rect x="74" y="268" width="3" height="3" transform="rotate(45 75 269)"/>
+      <rect x="224" y="256" width="3.5" height="3.5" transform="rotate(45 225 257)"/>
+      <rect x="116" y="158" width="2.5" height="2.5" transform="rotate(45 117 159)"/>
+      <rect x="188" y="148" width="3" height="3" transform="rotate(45 189 149)"/>
+      <rect x="44" y="192" width="2.5" height="2.5" transform="rotate(45 45 193)"/>
+      <rect x="256" y="176" width="2.5" height="2.5" transform="rotate(45 257 177)"/>
+    </g>
+    <g fill="#B83224">
+      <rect x="102" y="294" width="4" height="4" transform="rotate(45 104 296)"/>
+      <rect x="198" y="290" width="3.5" height="3.5" transform="rotate(45 199 291)"/>
+      <rect x="136" y="140" width="3" height="3" transform="rotate(45 137 141)"/>
+      <rect x="168" y="128" width="3" height="3" transform="rotate(45 169 129)"/>
+    </g>
+
+    <!-- Title integrated into upper ash sky -->
+    <g text-anchor="middle">
+      <text x="150" y="64" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="38" fill="#E6DFD3" letter-spacing="3" textLength="244" lengthAdjust="spacingAndGlyphs">KINGDOM</text>
+      <!-- Ornate divider with OF -->
+      <line x1="36" y1="84" x2="122" y2="84" stroke="#C79A4B" stroke-width="1.5"/>
+      <line x1="178" y1="84" x2="264" y2="84" stroke="#C79A4B" stroke-width="1.5"/>
+      <polygon points="150,72 155,84 150,96 145,84" fill="#B83224" opacity="0.65"/>
+      <text x="150" y="90" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#C79A4B" letter-spacing="2" textLength="32" lengthAdjust="spacingAndGlyphs">OF</text>
+      <text x="150" y="144" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="60" fill="#E6DFD3" letter-spacing="8" textLength="168" lengthAdjust="spacingAndGlyphs">ASH</text>
+    </g>
+  </g>
+</svg>

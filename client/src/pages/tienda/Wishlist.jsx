@@ -1,3 +1,4 @@
+import { mxn, precio, t } from "../../idioma";
 import { Link } from "react-router-dom";
 import { FaHeart, FaShoppingCart } from "react-icons/fa";
 import Portada from "../../components/Portada";
@@ -31,7 +32,7 @@ const WishlistPage = () => {
   };
 
   const handleClearWishlist = () => {
-    if (window.confirm("¿Vaciar tu lista de deseos?")) clearWishlist();
+    if (window.confirm(t("¿Vaciar tu lista de deseos?"))) clearWishlist();
   };
 
   const handleAddToCarrito = async (productoId) => {
@@ -48,28 +49,28 @@ const WishlistPage = () => {
   if (loadError)
     return (
       <p role="alert">
-        No se pudo cargar la información. <button onClick={getWishlistData}>Reintentar</button>
+        {t("No se pudo cargar la información.")} <button onClick={getWishlistData}>{t("Reintentar")}</button>
       </p>
     );
-  if (!dataLoaded) return <p role="status">Cargando…</p>;
+  if (!dataLoaded) return <p role="status">{t("Cargando…")}</p>;
   return (
     <>
-      <h1>Mi lista de deseos</h1>
+      <h1>{t("Mi lista de deseos")}</h1>
       <div className="lista-deseos">
         <aside className="filtros">
           <section>
-            <h3>Nombre del producto</h3>
+            <h3>{t("Nombre del producto")}</h3>
             <input
               type="search"
-              aria-label="Buscar en mi lista"
-              placeholder="Buscar"
+              aria-label={t("Buscar en mi lista")}
+              placeholder={t("Buscar")}
               value={buscar}
               onChange={(e) => setBuscar(e.target.value)}
             />
           </section>
         </aside>
         <section>
-          <strong>Resultados encontrados: {juegos.length}</strong>
+          <strong>{t("Resultados encontrados:")} {juegos.length}</strong>
           <div className="guardados">
             {juegos.map((p) => (
               <article key={p.id_producto}>
@@ -80,15 +81,15 @@ const WishlistPage = () => {
                 <div>
                   <button
                     className="corazon"
-                    aria-label={"Quitar " + p.nombre}
+                    aria-label={t("Quitar ") + p.nombre}
                     onClick={() => handleDeleteFromWishlist(p.id_producto)}
                   >
                     <FaHeart />
                   </button>
-                  <strong>${p.precio} MXN</strong>
+                  <strong>{precio(p.precio)}{mxn}</strong>
                   <button
-                    title="Añadir al carrito"
-                    aria-label={"Añadir al carrito " + p.nombre}
+                    title={t("Añadir al carrito")}
+                    aria-label={t("Añadir al carrito ") + p.nombre}
                     onClick={() => handleAddToCarrito(p.id_producto)}
                   >
                     <FaShoppingCart />
@@ -100,15 +101,15 @@ const WishlistPage = () => {
           {wishlist.length > 0 ? (
             <div className="flex flex-wrap gap-4 mt-6">
               <button className="borde" onClick={handleAddAllToCarrito}>
-                Agregar todos al carrito
+                {t("Agregar todos al carrito")}
               </button>
               <button className="muted" onClick={handleClearWishlist}>
-                Vaciar lista
+                {t("Vaciar lista")}
               </button>
             </div>
           ) : (
             <Link className="underline" to="/tienda/catalogo">
-              Explorar la tienda
+              {t("Explorar la tienda")}
             </Link>
           )}
         </section>

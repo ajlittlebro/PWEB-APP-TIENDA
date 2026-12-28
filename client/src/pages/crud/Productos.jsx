@@ -1,3 +1,4 @@
+import { FECHA, t } from "../../idioma";
 import Portada from "../../components/Portada";
 import Tabla from "../../components/Tabla";
 import {
@@ -23,7 +24,7 @@ function Productos() {
 
   const columns = [
     {
-      header: "ID",
+      header: t("ID"),
       accessorKey: "id_producto",
     },
     /*{
@@ -35,42 +36,42 @@ function Productos() {
       accessorKey: "nombre_usuario",
     },*/
     {
-      header: "EDITORA",
+      header: t("EDITORA"),
       accessorFn: (row) => `${row.id_editora} ${row.nombre_editora}`,
     },
     {
-      header: "DESARROLLADOR",
+      header: t("DESARROLLADOR"),
       accessorFn: (row) => `${row.id_desarrollador} ${row.nombre_desarrollador}`,
     },
     {
-      header: "PLATAFORMA",
+      header: t("PLATAFORMA"),
       accessorFn: (row) => `${row.id_plataforma} ${row.nombre_plataforma}`,
     },
     {
-      header: "NOMBRE",
+      header: t("NOMBRE"),
       accessorKey: "nombre",
     },
     {
-      header: "PRECIO",
+      header: t("PRECIO"),
       accessorKey: "precio",
     },
     {
-      header: "FECHA DE LANZAMIENTO",
+      header: t("FECHA DE LANZAMIENTO"),
       accessorKey: "fecha_lanzamiento",
       cell: (info) => {
-        return dayjs(info.getValue()).format("DD/MM/YYYY");
+        return dayjs(info.getValue()).format(FECHA);
       },
     },
     {
-      header: "EXISTENCIA",
+      header: t("EXISTENCIA"),
       accessorKey: "existencia",
     },
     {
-      header: "DESCRIPCIÓN",
-      accessorKey: "descripcion",
+      header: t("DESCRIPCIÓN"),
+      accessorFn: (row) => t(row.descripcion),
     },
     {
-      header: "IMAGEN",
+      header: t("IMAGEN"),
       accessorKey: "imagen",
       cell: (info) => <Portada src={info.getValue()} alt={info.row.original.nombre} />,
     },
@@ -98,13 +99,13 @@ function Productos() {
 
   return (
     <Tabla
-      titulo="Inventario"
+      titulo={t("Inventario")}
       crear="/crud/productos/crear"
       table={table}
       acciones={(row) => (
         <td className="acciones">
-          <Link to={"/crud/productos/" + row.original.id_producto}>Editar</Link>
-          <button onClick={() => handleDelete(row.original.id_producto)}>Eliminar</button>
+          <Link to={"/crud/productos/" + row.original.id_producto}>{t("Editar")}</Link>
+          <button onClick={() => handleDelete(row.original.id_producto)}>{t("Eliminar")}</button>
         </td>
       )}
     />

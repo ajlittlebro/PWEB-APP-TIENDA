@@ -192,6 +192,9 @@ test("HTTP routes, role checks and session revocation", async (t) => {
   });
   assert.equal((await fetch(base + "/tienda/productos")).status, 200);
   assert.equal((await fetch(base + "/tienda/compras")).status, 401);
+  const visitor = await fetch(base + "/verify");
+  assert.deepEqual([visitor.status, await visitor.json()], [200, null]);
+  assert.equal((await fetch(base + "/verify", { headers: { cookie: "token=wrong" } })).status, 401);
   const request = async (version) =>
     fetch(base + "/crud/ventas", { headers: { cookie: "token=" + (await sign({ id: 7, version })) } });
   assert.equal((await request(1)).status, 401);

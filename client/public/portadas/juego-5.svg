@@ -1,4 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34495e"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Iron Legion</text><text x="150" y="234" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Tactics</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j5_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j5_frame)">
+    <!-- Background: Aged tactical parchment -->
+    <rect x="0" y="0" width="300" height="400" fill="#E4D8BE"/>
+
+    <!-- Subtle cartographic contour elevation rings & river -->
+    <path d="M180 124 C224 134 264 114 300 132 L300 264 C244 252 212 288 158 272 C110 258 98 206 132 162 Z" fill="#D5C6A5"/>
+    <path d="M210 154 C244 160 272 152 300 164 L300 228 C264 222 238 242 204 226 C182 214 186 168 210 154 Z" fill="#C7B692"/>
+    <path d="M-10 226 C52 218 88 246 146 238 C206 230 236 276 310 268" fill="none" stroke="#5A6648" stroke-width="10" opacity="0.45"/>
+
+    <!-- Hexagonal tactical map grid overlay -->
+    <g fill="none" stroke="#A67C46" stroke-width="1.2" opacity="0.55">
+      <polygon points="180,150 202,138 224,150 224,174 202,186 180,174"/>
+      <polygon points="224,150 246,138 268,150 268,174 246,186 224,174"/>
+      <polygon points="202,186 224,174 246,186 246,210 224,222 202,210"/>
+      <polygon points="158,186 180,174 202,186 202,210 180,222 158,210"/>
+      <polygon points="246,186 268,174 290,186 290,210 268,222 246,210"/>
+      <polygon points="180,222 202,210 224,222 224,246 202,258 180,246"/>
+      <polygon points="224,222 246,210 268,222 268,246 246,258 224,246"/>
+    </g>
+
+    <!-- Middleground: Tactical unit blocks & manoeuvre arrows -->
+    <g>
+      <!-- Olive enemy cohorts -->
+      <rect x="218" y="154" width="26" height="14" transform="rotate(-14 231 161)" fill="#5A6648"/>
+      <rect x="252" y="168" width="26" height="14" transform="rotate(-14 265 175)" fill="#5A6648"/>
+      <!-- Crimson legion cohorts advancing -->
+      <rect x="172" y="216" width="28" height="14" transform="rotate(-14 186 223)" fill="#9E2A2B"/>
+      <rect x="208" y="226" width="28" height="14" transform="rotate(-14 222 233)" fill="#9E2A2B"/>
+      <rect x="242" y="242" width="28" height="14" transform="rotate(-14 256 249)" fill="#9E2A2B"/>
+      <!-- Dashed flanking arrow -->
+      <path d="M188 210 Q186 184 214 172" fill="none" stroke="#9E2A2B" stroke-width="3" stroke-dasharray="6 4"/>
+      <polygon points="220,168 208,167 214,178" fill="#9E2A2B"/>
+    </g>
+
+    <!-- Foreground: Iconic Roman/Iron Legion crested helmet & scutum shield rising from lower-left -->
+    <g>
+      <!-- Tall iron-slate spear / vexillum standard pole -->
+      <rect x="150" y="156" width="6" height="244" fill="#2B333C"/>
+      <polygon points="153,136 146,162 160,162" fill="#A67C46"/>
+      <!-- Crimson standard pennant -->
+      <polygon points="156,166 202,166 194,202 156,202" fill="#9E2A2B"/>
+      <polygon points="156,166 202,166 194,172 156,172" fill="#A67C46"/>
+
+      <!-- Curved Scutum Shield on lower-left -->
+      <path d="M14 276 Q66 262 120 278 L114 400 L10 400 Z" fill="#9E2A2B"/>
+      <path d="M14 276 Q66 262 120 278 L119 288 Q66 272 14 286 Z" fill="#A67C46"/>
+      <!-- Shield boss & geometric lightning wings -->
+      <circle cx="64" cy="342" r="20" fill="#2B333C"/>
+      <circle cx="64" cy="342" r="11" fill="#A67C46"/>
+      <polygon points="34,316 54,328 46,336 24,322" fill="#E4D8BE"/>
+      <polygon points="94,316 74,328 82,336 104,322" fill="#E4D8BE"/>
+      <polygon points="34,368 54,356 46,348 24,362" fill="#E4D8BE"/>
+      <polygon points="94,368 74,356 82,348 104,362" fill="#E4D8BE"/>
+
+      <!-- Crested Iron Legionary Helmet profile silhouette -->
+      <!-- Crimson plume crest -->
+      <path d="M44 176 C68 140 132 142 146 184 C132 190 120 198 112 208 C100 182 68 182 54 202 Z" fill="#9E2A2B"/>
+      <!-- Bronze crest holder -->
+      <path d="M58 198 C76 178 108 182 118 206 L108 212 C98 194 76 192 64 206 Z" fill="#A67C46"/>
+      <!-- Iron helm dome & neck guard -->
+      <path d="M52 216 C56 188 108 184 122 214 L132 224 L118 232 L116 264 L96 276 L72 268 L62 248 L36 254 L34 242 L52 232 Z" fill="#2B333C"/>
+      <!-- Bronze brow band & cheek highlight -->
+      <path d="M62 222 L124 220 L122 228 L64 230 Z" fill="#A67C46"/>
+      <path d="M88 236 L112 236 L106 266 L90 264 Z" fill="#3D4854"/>
+    </g>
+
+    <!-- Cartographic compass rose accent bottom-right -->
+    <g transform="translate(254 352)" fill="#2B333C" opacity="0.75">
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#2B333C" stroke-width="1.5"/>
+      <polygon points="0,-28 5,-5 0,0 -5,-5" fill="#9E2A2B"/>
+      <polygon points="0,28 5,5 0,0 -5,5"/>
+      <polygon points="28,0 5,5 0,0 5,-5"/>
+      <polygon points="-28,0 -5,5 0,0 -5,-5"/>
+    </g>
+
+    <!-- Title: Constructivist military poster lockup at top -->
+    <g>
+      <text x="18" y="66" font-family="Impact, 'Arial Black', sans-serif" font-size="52" fill="#2B333C" letter-spacing="1" textLength="264" lengthAdjust="spacingAndGlyphs">IRON LEGION</text>
+      <!-- Crimson tactical banner bar -->
+      <polygon points="18,78 282,78 272,114 18,114" fill="#9E2A2B"/>
+      <text x="146" y="105" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="26" fill="#E4D8BE" letter-spacing="10" textLength="204" lengthAdjust="spacingAndGlyphs">TACTICS</text>
+    </g>
+  </g>
+</svg>

@@ -1,4 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3a93"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Starfall Odyssey</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j1_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+    <clipPath id="j1_planet_clip">
+      <circle cx="245" cy="118" r="96"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j1_frame)">
+    <!-- Background: Deep space navy -->
+    <rect x="0" y="0" width="300" height="400" fill="#0B1320"/>
+
+    <!-- Stars -->
+    <g fill="#F5EEDB">
+      <circle cx="28" cy="148" r="1.4"/>
+      <circle cx="64" cy="126" r="1"/>
+      <circle cx="102" cy="158" r="1.5"/>
+      <circle cx="42" cy="204" r="1.2"/>
+      <circle cx="136" cy="134" r="1"/>
+      <circle cx="26" cy="22" r="1.2"/>
+      <circle cx="148" cy="26" r="1.4"/>
+      <circle cx="192" cy="18" r="1"/>
+      <circle cx="88" cy="188" r="1.1"/>
+      <path d="M126 168 L128 174 L134 176 L128 178 L126 184 L124 178 L118 176 L124 174 Z"/>
+      <path d="M56 172 L57.5 176.5 L62 178 L57.5 179.5 L56 184 L54.5 179.5 L50 178 L54.5 176.5 Z"/>
+    </g>
+
+    <!-- Back half of planetary ring -->
+    <ellipse cx="245" cy="118" rx="152" ry="30" transform="rotate(-24 245 118)" fill="none" stroke="#D99B4E" stroke-width="7"/>
+    <ellipse cx="245" cy="118" rx="136" ry="25" transform="rotate(-24 245 118)" fill="none" stroke="#C85A32" stroke-width="2.5"/>
+
+    <!-- Ochre ringed planet -->
+    <circle cx="245" cy="118" r="96" fill="#D99B4E"/>
+    <g clip-path="url(#j1_planet_clip)">
+      <!-- Banding on planet -->
+      <path d="M140 82 Q245 62 350 96 L350 116 Q245 84 140 102 Z" fill="#C85A32"/>
+      <path d="M140 132 Q245 114 350 144 L350 156 Q245 128 140 144 Z" fill="#F5EEDB" opacity="0.55"/>
+      <!-- Terminator shadow -->
+      <path d="M145 118 A96 96 0 0 0 320 190 L145 220 Z" fill="#1C364A" opacity="0.82"/>
+      <circle cx="212" cy="145" r="78" fill="#0B1320" opacity="0.35"/>
+    </g>
+
+    <!-- Front half of planetary ring -->
+    <path d="M107 180 A152 30 -24 0 0 383 56" fill="none" stroke="#F5EEDB" stroke-width="6"/>
+    <path d="M121 173 A136 25 -24 0 0 369 63" fill="none" stroke="#D99B4E" stroke-width="3"/>
+
+    <!-- Falling starfall comets slicing diagonally -->
+    <g>
+      <polygon points="210,164 152,226 156,229" fill="#F5EEDB"/>
+      <circle cx="154" cy="227.5" r="2.6" fill="#F5EEDB"/>
+      <polygon points="264,196 218,244 221,247" fill="#D99B4E"/>
+      <circle cx="219.5" cy="245.5" r="2.2" fill="#F5EEDB"/>
+      <polygon points="168,194 128,236 130.5,238" fill="#C85A32"/>
+      <circle cx="129.2" cy="237" r="1.8" fill="#F5EEDB"/>
+      <polygon points="286,162 252,198 254,200" fill="#F5EEDB"/>
+    </g>
+
+    <!-- Middleground: Alien mesas and canyon ridges -->
+    <path d="M0 264 L54 252 L92 268 L146 238 L186 246 L232 222 L274 234 L300 220 L300 400 L0 400 Z" fill="#1C364A"/>
+    <!-- Terracotta sunlit ridge faces -->
+    <path d="M146 238 L186 246 L170 286 L124 274 Z" fill="#C85A32"/>
+    <path d="M232 222 L274 234 L300 220 L300 282 L212 276 Z" fill="#C85A32"/>
+    <path d="M232 222 L252 246 L212 276 Z" fill="#D99B4E"/>
+
+    <!-- Secondary mid-ridge -->
+    <path d="M0 300 L72 282 L138 302 L206 272 L262 290 L300 278 L300 400 L0 400 Z" fill="#132636"/>
+    <!-- Distant explorer starship banking through the canyon -->
+    <g transform="translate(216 254) rotate(-22)">
+      <polygon points="0,0 -22,6 -16,0 -22,-6" fill="#F5EEDB"/>
+      <polygon points="-16,0 -40,2 -40,-2" fill="#D99B4E"/>
+    </g>
+
+    <!-- Foreground: Cliff promontory on lower-left + jagged dark ridge -->
+    <path d="M0 286 L68 294 L118 320 L154 358 L208 370 L300 344 L300 400 L0 400 Z" fill="#0B1320"/>
+    <!-- Crisp ochre rim-light along cliff edge -->
+    <path d="M0 286 L68 294 L118 320 L154 358 L146 361 L112 326 L65 301 L0 293 Z" fill="#D99B4E"/>
+
+    <!-- Foreground silhouette: Lone space explorer standing on promontory -->
+    <g fill="#0B1320">
+      <!-- Legs braced -->
+      <path d="M56 300 L44 350 L54 352 L66 314 L76 354 L87 354 L78 302 Z"/>
+      <!-- Torso & backpack -->
+      <path d="M44 252 L74 250 L82 296 L52 302 Z"/>
+      <!-- Life-support pack -->
+      <rect x="33" y="256" width="14" height="32" rx="3"/>
+      <!-- Antenna -->
+      <line x1="38" y1="256" x2="34" y2="232" stroke="#0B1320" stroke-width="2.5"/>
+      <circle cx="34" cy="231" r="2.2" fill="#C85A32"/>
+      <!-- Helmet -->
+      <circle cx="63" cy="238" r="13"/>
+      <!-- Visor gleaming cream facing up-right -->
+      <path d="M64 230 C72 230 76 235 75 241 C71 243 65 243 62 240 Z" fill="#F5EEDB"/>
+      <!-- Right arm holding pulse rifle / scanner -->
+      <path d="M74 260 L98 268 L95 276 L72 272 Z"/>
+      <polygon points="88,262 124,252 126,257 90,271" fill="#1C364A"/>
+      <line x1="112" y1="255" x2="124" y2="252" stroke="#F5EEDB" stroke-width="2"/>
+      <!-- Rim light on shoulder and helmet -->
+      <path d="M55 227 A13 13 0 0 1 73 231" fill="none" stroke="#D99B4E" stroke-width="2"/>
+      <path d="M68 250 L80 264" stroke="#D99B4E" stroke-width="2"/>
+    </g>
+
+    <!-- Title integrated into upper-left space & orbital rule -->
+    <g>
+      <text x="18" y="62" font-family="Impact, 'Arial Narrow', sans-serif" font-size="46" fill="#F5EEDB" textLength="146" lengthAdjust="spacingAndGlyphs">STARFALL</text>
+      <line x1="18" y1="74" x2="136" y2="74" stroke="#C85A32" stroke-width="3"/>
+      <circle cx="143" cy="74" r="3" fill="#D99B4E"/>
+      <text x="18" y="96" font-family="'Trebuchet MS', Verdana, sans-serif" font-weight="bold" font-size="19" fill="#D99B4E" letter-spacing="3" textLength="122" lengthAdjust="spacingAndGlyphs">ODYSSEY</text>
+    </g>
+  </g>
+</svg>

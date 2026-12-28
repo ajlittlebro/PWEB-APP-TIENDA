@@ -1,3 +1,4 @@
+import { t } from "./idioma";
 import { lazy, Suspense } from "react";
 import "./css/Paginas.css";
 import "./css/Tablas.css";
@@ -79,7 +80,7 @@ function App() {
                             <CarritoProvider>
                               <BrowserRouter>
                                 <Toaster />
-                                <Suspense fallback={<p role="status">Cargando…</p>}>
+                                <Suspense fallback={<p role="status">{t("Cargando…")}</p>}>
                                   <Routes>
                                     <Route
                                       path="/"

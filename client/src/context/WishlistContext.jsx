@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import PropTypes from "prop-types";
 import toast from "react-hot-toast";
 import { useCallback, useState } from "react";
@@ -27,7 +28,7 @@ export function WishlistProvider({ children }) {
       }
     } catch (error) {
       setLoadError(true);
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   }, [dataLoaded]);
@@ -35,11 +36,11 @@ export function WishlistProvider({ children }) {
   const addToWishlistItem = async (id_producto) => {
     try {
       await addToWishlist(id_producto);
-      toast.success("Lista actualizada");
+      toast.success(t("Lista actualizada"));
       setDataLoaded(false);
       return true;
     } catch (error) {
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };
@@ -51,7 +52,7 @@ export function WishlistProvider({ children }) {
       setDataLoaded(false);
       return true;
     } catch (error) {
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };
@@ -63,7 +64,7 @@ export function WishlistProvider({ children }) {
       setDataLoaded(false);
       return true;
     } catch (error) {
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };
@@ -74,7 +75,7 @@ export function WishlistProvider({ children }) {
       setDataLoaded(false);
       return true;
     } catch (error) {
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };
@@ -82,11 +83,11 @@ export function WishlistProvider({ children }) {
   const addProductoToCarrito = async (id_producto) => {
     try {
       await addProductoCarrito(id_producto);
-      toast.success("Agregado al carrito");
+      toast.success(t("Agregado al carrito"));
       setDataLoaded(false);
       return true;
     } catch (error) {
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };

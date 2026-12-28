@@ -1,3 +1,4 @@
+import { region, t } from "../idioma";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -38,7 +39,7 @@ export default function Reporte({ titulo, columnas, filas }) {
   return (
     <>
       <button className="reporte" onClick={() => setMostrar(true)}>
-        Generar reporte
+        {t("Generar reporte")}
       </button>
       {mostrar &&
         createPortal(
@@ -48,16 +49,16 @@ export default function Reporte({ titulo, columnas, filas }) {
             onClose={() => setMostrar(false)}
           >
             <div className="impresion">
-              <button onClick={() => window.print()}>Imprimir / Guardar PDF</button>
-              <button onClick={() => setMostrar(false)}>Cerrar</button>
+              <button onClick={() => window.print()}>{t("Imprimir / Guardar PDF")}</button>
+              <button onClick={() => setMostrar(false)}>{t("Cerrar")}</button>
             </div>
             <FaGamepad />
-            <h1>Tienda de videojuegos</h1>
+            <h1>{t("Tienda de videojuegos")}</h1>
             <p>
-              {new Date().toLocaleDateString("es-MX")} · {filas.length}{" "}
-              {filas.length === 1 ? "registro" : "registros"}
+              {new Date().toLocaleDateString(region)} · {filas.length}{" "}
+              {filas.length === 1 ? t("registro") : t("registros")}
             </p>
-            <h2>Reporte de {titulo}</h2>
+            <h2>{t("Reporte de")} {titulo}</h2>
             <Datos columnas={columnas} filas={filas} />
           </dialog>,
           document.body,

@@ -1,3 +1,4 @@
+import { mxn, precio, t } from "../../idioma";
 import Portada from "../../components/Portada";
 import { useEffect } from "react";
 import { useCarrito } from "../../context/CarritoContext.js";
@@ -27,7 +28,7 @@ const CarritoPage = () => {
   };
 
   const handleClearCarrito = async () => {
-    if (window.confirm("¿Vaciar tu carrito?")) await clearCarritoData();
+    if (window.confirm(t("¿Vaciar tu carrito?"))) await clearCarritoData();
   };
 
   const calcularPrecioTotal = () => {
@@ -37,16 +38,16 @@ const CarritoPage = () => {
   if (loadError)
     return (
       <p role="alert">
-        No se pudo cargar la información. <button onClick={getCarritoData}>Reintentar</button>
+        {t("No se pudo cargar la información.")} <button onClick={getCarritoData}>{t("Reintentar")}</button>
       </p>
     );
-  if (!dataLoaded) return <p role="status">Cargando…</p>;
+  if (!dataLoaded) return <p role="status">{t("Cargando…")}</p>;
   return (
     <>
-      <h1>Mi carrito</h1>
+      <h1>{t("Mi carrito")}</h1>
       {!carrito.length ? (
         <Link className="underline" to="/tienda/catalogo">
-          Carrito vacío. Volver a la tienda
+          {t("Carrito vacío. Volver a la tienda")}
         </Link>
       ) : (
         <div className="mi-carrito">
@@ -58,12 +59,12 @@ const CarritoPage = () => {
                 </Link>
                 <div>
                   <strong>{p.nombre}</strong>
-                  <p>Plataforma: {p.nombre_plataforma}</p>
-                  {p.cantidad > p.existencia && <p role="alert">Disponibles: {p.existencia}</p>}
+                  <p>{t("Plataforma:")} {p.nombre_plataforma}</p>
+                  {p.cantidad > p.existencia && <p role="alert">{t("Disponibles:")} {p.existencia}</p>}
                 </div>
                 <div className="unidades">
                   <button
-                    aria-label={"Aumentar cantidad de " + p.nombre}
+                    aria-label={t("Aumentar cantidad de ") + p.nombre}
                     disabled={p.cantidad >= p.existencia}
                     onClick={() => handleUpdateCarritoItem(p.id_producto, p.cantidad + 1)}
                   >
@@ -71,7 +72,7 @@ const CarritoPage = () => {
                   </button>
                   {p.cantidad}
                   <button
-                    aria-label={"Reducir cantidad de " + p.nombre}
+                    aria-label={t("Reducir cantidad de ") + p.nombre}
                     disabled={p.cantidad <= 1 || !p.existencia}
                     onClick={() =>
                       handleUpdateCarritoItem(p.id_producto, Math.min(p.cantidad - 1, p.existencia))
@@ -79,11 +80,11 @@ const CarritoPage = () => {
                   >
                     −
                   </button>
-                  <strong>${(p.precio * p.cantidad).toFixed(2)}</strong>
+                  <strong>{precio((p.precio * p.cantidad).toFixed(2))}</strong>
                 </div>
                 <button
                   className="quitar"
-                  aria-label={"Eliminar " + p.nombre}
+                  aria-label={t("Eliminar ") + p.nombre}
                   onClick={() => handleDeleteCarritoItem(p.id_producto)}
                 >
                   ×
@@ -93,21 +94,21 @@ const CarritoPage = () => {
           </section>
           <aside>
             {carrito.some((p) => p.cantidad > p.existencia) ? (
-              <p role="alert">Reduce las cantidades o retira los productos agotados.</p>
+              <p role="alert">{t("Reduce las cantidades o retira los productos agotados.")}</p>
             ) : (
               <Link className="naranja" to="/tienda/checkout">
-                Pasar a comprar
+                {t("Pasar a comprar")}
               </Link>
             )}
             <p>
-              {carrito.reduce((suma, p) => suma + p.cantidad, 0)} productos{" "}
-              <span>${calcularPrecioTotal().toFixed(2)}</span>
+              {carrito.reduce((suma, p) => suma + p.cantidad, 0)} {t("productos")}{" "}
+              <span>{precio(calcularPrecioTotal().toFixed(2))}</span>
             </p>
             <p>
-              Total: <span>${calcularPrecioTotal().toFixed(2)} MXN</span>
+              {t("Total:")} <span>{precio(calcularPrecioTotal().toFixed(2))}{mxn}</span>
             </p>
             <button onClick={handleClearCarrito} className="muted">
-              Vaciar carrito
+              {t("Vaciar carrito")}
             </button>
           </aside>
         </div>

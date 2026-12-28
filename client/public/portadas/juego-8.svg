@@ -1,4 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e44ad"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Mystic Isles</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j8_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j8_frame)">
+    <!-- Background: Warm sunlit sand-gold sky -->
+    <rect x="0" y="0" width="300" height="400" fill="#EEDBB8"/>
+
+    <!-- Stylized curling maritime clouds & sun disc -->
+    <circle cx="236" cy="172" r="34" fill="#D66D45" opacity="0.88"/>
+    <path d="M0 164 Q44 148 82 164 Q108 152 138 168 L138 220 L0 220 Z" fill="#F7EBD4"/>
+    <path d="M188 186 Q224 170 264 184 Q282 178 300 184 L300 226 L188 226 Z" fill="#F7EBD4"/>
+
+    <!-- Distant twin-peaked Mystic Isle with glowing stone riddle archway -->
+    <path d="M74 236 L128 152 L166 196 L196 164 L248 236 Z" fill="#134B5F"/>
+    <!-- Sunlit coral-ochre cliff face -->
+    <path d="M128 152 L148 198 L166 196 L196 164 L216 236 L158 236 Z" fill="#489E9A"/>
+    <!-- Ancient stone riddle arch carved into the island saddle -->
+    <path d="M148 236 L148 202 A14 14 0 0 1 176 202 L176 236 Z" fill="#102B36"/>
+    <path d="M154 236 L154 205 A8 8 0 0 1 170 205 L170 236 Z" fill="#EEDBB8"/>
+
+    <!-- Middleground: Layered woodblock ocean waves -->
+    <path d="M0 232 Q38 220 76 232 T152 232 T228 232 T300 232 L300 400 L0 400 Z" fill="#489E9A"/>
+
+    <!-- Friendly-mysterious sea creature (leviathan coils & tail) arching from the sea -->
+    <g>
+      <!-- Back coil -->
+      <path d="M188 272 C194 232 234 228 242 268 Z" fill="#102B36"/>
+      <path d="M202 268 C206 244 226 242 232 268 Z" fill="#489E9A"/>
+      <!-- Dorsal coral fins -->
+      <polygon points="204,236 212,224 218,236" fill="#D66D45"/>
+      <polygon points="222,238 232,228 234,242" fill="#D66D45"/>
+      <!-- Graceful arched tail fluke on right -->
+      <path d="M248 276 C262 246 280 234 294 226 C282 244 278 258 286 272 C272 266 262 272 256 284 Z" fill="#102B36"/>
+    </g>
+
+    <!-- Deeper ocean wave band -->
+    <path d="M0 268 Q48 254 96 268 T192 268 T300 264 L300 400 L0 400 Z" fill="#134B5F"/>
+    <!-- Seafoam wave crests -->
+    <path d="M16 286 Q44 278 72 286 M112 292 Q146 284 180 292 M214 284 Q244 276 274 284" fill="none" stroke="#EEDBB8" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Foreground: Iconic lateen-sailed wooden boat with lone explorer -->
+    <g>
+      <!-- Billowing lateen sail in warm cream/sand -->
+      <path d="M98 206 C134 232 146 274 148 310 L76 308 C88 276 92 240 98 206 Z" fill="#F7EBD4"/>
+      <!-- Coral sail stripe & emblem -->
+      <path d="M92 264 L142 266 L144 278 L88 276 Z" fill="#D66D45"/>
+      <!-- Mast & diagonal spar -->
+      <line x1="98" y1="204" x2="98" y2="322" stroke="#102B36" stroke-width="3.5"/>
+      <line x1="68" y1="218" x2="152" y2="306" stroke="#102B36" stroke-width="2.5"/>
+      <!-- Tiny explorer silhouette at the helm -->
+      <circle cx="80" cy="304" r="5" fill="#102B36"/>
+      <path d="M74 310 L86 310 L88 326 L72 326 Z" fill="#102B36"/>
+      <!-- Curved wooden boat hull -->
+      <path d="M56 318 C82 324 134 324 166 314 L152 342 C122 346 92 346 68 340 Z" fill="#102B36"/>
+      <path d="M62 323 C92 329 128 329 160 320 L157 326 C128 334 92 334 65 328 Z" fill="#D66D45"/>
+      <!-- Boat wake foam -->
+      <path d="M40 344 Q108 352 174 342" fill="none" stroke="#EEDBB8" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Foreground rocky headland framing bottom-right & bottom wave -->
+    <path d="M0 358 Q74 344 148 360 Q222 374 300 352 L300 400 L0 400 Z" fill="#102B36"/>
+    <path d="M214 400 L236 340 L272 324 L300 332 L300 400 Z" fill="#102B36"/>
+
+    <!-- Title: Storybook maritime serif integrated into upper sand sky -->
+    <g text-anchor="middle">
+      <text x="150" y="64" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="38" fill="#102B36" letter-spacing="6" textLength="216" lengthAdjust="spacingAndGlyphs">MYSTIC</text>
+      <!-- Nautical wave-rule -->
+      <path d="M52 78 Q76 72 100 78 T148 78 T196 78 T248 78" fill="none" stroke="#489E9A" stroke-width="2.5"/>
+      <text x="150" y="128" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="56" fill="#D66D45" letter-spacing="8" textLength="204" lengthAdjust="spacingAndGlyphs">ISLES</text>
+    </g>
+  </g>
+</svg>

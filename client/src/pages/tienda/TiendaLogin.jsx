@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import EntradaDemo from "../../components/EntradaDemo";
 import { demo } from "../../demo";
 import PropTypes from "prop-types";
@@ -17,18 +18,18 @@ function TiendaLogin({ registro = false }) {
   } = useForm();
   const { state } = useLocation();
 
-  if (loading) return <p>Cargando...</p>;
+  if (loading) return <p>{t("Cargando...")}</p>;
   if (isAuthenticated && demo && user.id_rol === 1) return <Navigate replace to="/crud/dashboard" />;
   if (isAuthenticated && !(demo && state?.admin)) return <Navigate replace to={state?.desde || "/tienda/catalogo"} />;
   if (demo) return <EntradaDemo cliente={!isAuthenticated} />;
 
   return (
     <form className="cuenta ingreso" onSubmit={handleSubmit(registro ? signup : signin)}>
-      <h1>{registro ? "Registrarse" : "Bienvenido"}</h1>
+      <h1>{registro ? t("Registrarse") : t("Bienvenido")}</h1>
       {registro && (
         <input
-          aria-label="Nombre completo"
-          placeholder="Nombre completo"
+          aria-label={t("Nombre completo")}
+          placeholder={t("Nombre completo")}
           required
           maxLength={50}
           autoComplete="name"
@@ -37,8 +38,8 @@ function TiendaLogin({ registro = false }) {
       )}
       <input
         type="email"
-        placeholder={registro ? "Correo electrónico" : "Email"}
-        aria-label="Correo electrónico"
+        placeholder={registro ? t("Correo electrónico") : t("Email")}
+        aria-label={t("Correo electrónico")}
         required
         maxLength={200}
         autoComplete="email"
@@ -46,8 +47,8 @@ function TiendaLogin({ registro = false }) {
       />
       <div className="clave">
         <input
-          aria-label="Contraseña"
-          placeholder="Contraseña"
+          aria-label={t("Contraseña")}
+          placeholder={t("Contraseña")}
           type={visible ? "text" : "password"}
           required
           minLength={registro ? 6 : 1}
@@ -56,7 +57,7 @@ function TiendaLogin({ registro = false }) {
         />
         <button
           type="button"
-          aria-label="Mostrar contraseña"
+          aria-label={t("Mostrar contraseña")}
           aria-pressed={visible}
           onClick={() => setVisible(!visible)}
         >
@@ -65,7 +66,7 @@ function TiendaLogin({ registro = false }) {
       </div>
       {!registro && (
         <Link className="block text-right" to="/tienda/recuperar">
-          ¿Has olvidado tu contraseña?
+          {t("¿Has olvidado tu contraseña?")}
         </Link>
       )}
       {errors.map((error, i) => (
@@ -74,12 +75,12 @@ function TiendaLogin({ registro = false }) {
         </p>
       ))}
       <button disabled={isSubmitting} className="accion">
-        {registro ? "Registrarse" : "Iniciar sesión"}
+        {registro ? t("Registrarse") : t("Iniciar sesión")}
       </button>
       <p className="text-center">
-        {registro ? "¿Ya tienes una cuenta?" : "¿No tienes cuenta?"}{" "}
+        {registro ? t("¿Ya tienes una cuenta?") : t("¿No tienes cuenta?")}{" "}
         <Link state={state} to={registro ? "/tienda/login" : "/tienda/registro"}>
-          {registro ? "Iniciar sesión" : "Crear cuenta"}
+          {registro ? t("Iniciar sesión") : t("Crear cuenta")}
         </Link>
       </p>
     </form>

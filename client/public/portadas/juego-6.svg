@@ -1,4 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3e50"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Shadow Runner</text><text x="150" y="234" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">X</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j6_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j6_frame)">
+    <!-- Background: Stark foggy alabaster sky -->
+    <rect x="0" y="0" width="300" height="400" fill="#DCE3E8"/>
+
+    <!-- Distant brutalist megastructure towers in muted slate-blue -->
+    <g fill="#5D7385">
+      <polygon points="18,400 18,162 66,144 66,400"/>
+      <polygon points="84,400 84,190 128,190 128,400"/>
+      <polygon points="178,400 178,136 226,118 226,400"/>
+      <polygon points="242,400 242,174 288,162 288,400"/>
+    </g>
+
+    <!-- Distant architectural diagonal monorail / cable slicing through fog -->
+    <polygon points="0,204 300,146 300,154 0,214" fill="#36424F"/>
+    <!-- Signal amber zip-line / laser sensor beam -->
+    <line x1="0" y1="248" x2="300" y2="176" stroke="#E86F2C" stroke-width="2.5"/>
+
+    <!-- Giant architectural structural X integrated on upper-right -->
+    <g opacity="0.92">
+      <polygon points="212,24 236,24 284,116 260,116" fill="#E86F2C"/>
+      <polygon points="260,24 284,24 236,116 212,116" fill="#E86F2C"/>
+    </g>
+
+    <!-- Middleground: Steep perspective concrete rooftops on left and right chasm -->
+    <polygon points="0,278 96,298 76,400 0,400" fill="#36424F"/>
+    <polygon points="0,278 96,298 92,312 0,294" fill="#11161D"/>
+
+    <polygon points="184,260 300,226 300,400 156,400" fill="#36424F"/>
+    <polygon points="184,260 300,226 300,242 188,274" fill="#11161D"/>
+    <!-- Rooftop vent & amber warning beacon on right ledge -->
+    <rect x="234" y="218" width="26" height="22" fill="#11161D"/>
+    <rect x="242" y="212" width="10" height="6" fill="#E86F2C"/>
+
+    <!-- Foreground: Dark silhouette of parkour runner mid-leap across the chasm -->
+    <g>
+      <!-- Streaming signal-amber scarf / ribbon trailing behind runner -->
+      <path d="M126 214 C96 206 66 226 26 218 C58 238 92 224 128 228 Z" fill="#E86F2C"/>
+      <path d="M124 222 C102 232 76 244 48 242 C74 252 104 240 128 230 Z" fill="#E86F2C"/>
+
+      <!-- Runner body silhouette in midnight ink -->
+      <g fill="#11161D">
+        <!-- Head / hood leaning forward -->
+        <circle cx="152" cy="202" r="11"/>
+        <!-- Visor slit -->
+        <polygon points="156,198 164,200 162,204 155,202" fill="#E86F2C"/>
+        <!-- Dynamic pitched torso -->
+        <path d="M138 212 L158 216 L146 254 L122 246 Z"/>
+        <!-- Leading arm reaching toward right roof -->
+        <path d="M154 218 L188 206 L192 214 L158 228 Z"/>
+        <!-- Trailing balance arm -->
+        <path d="M136 218 L104 240 L108 248 L140 228 Z"/>
+        <!-- Leading bent knee / leg clearing the gap -->
+        <path d="M142 246 L176 242 L182 252 L162 278 L150 274 L164 254 L138 256 Z"/>
+        <!-- Trailing extended push-off leg -->
+        <path d="M126 244 L94 282 L82 288 L88 296 L106 288 L138 254 Z"/>
+      </g>
+    </g>
+
+    <!-- Deep foreground structural girder corner framing bottom-left -->
+    <polygon points="0,356 120,400 0,400" fill="#11161D"/>
+
+    <!-- Title: Brutalist asymmetric typography integrated at top-left beside the structural X -->
+    <g>
+      <text x="16" y="64" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="42" fill="#11161D" textLength="190" lengthAdjust="spacingAndGlyphs">SHADOW</text>
+      <text x="16" y="106" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="38" fill="#36424F" letter-spacing="2" textLength="188" lengthAdjust="spacingAndGlyphs">RUNNER</text>
+      <rect x="16" y="114" width="188" height="4" fill="#11161D"/>
+    </g>
+  </g>
+</svg>

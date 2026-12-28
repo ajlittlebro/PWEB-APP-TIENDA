@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import PropTypes from "prop-types";
 import toast from "react-hot-toast";
 import { useCallback, useState } from "react";
@@ -21,7 +22,7 @@ export function CarritoProvider({ children }) {
     } catch (error) {
       setLoadError(true);
       if (error.response?.status === 409) setDataLoaded(false);
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   }, [dataLoaded]);
@@ -29,12 +30,12 @@ export function CarritoProvider({ children }) {
   const addToCarritoItem = async (id_producto) => {
     try {
       await addToCarrito(id_producto);
-      toast.success("Carrito actualizado");
+      toast.success(t("Carrito actualizado"));
       setDataLoaded(false);
       return true;
     } catch (error) {
       if (error.response?.status === 409) setDataLoaded(false);
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };
@@ -46,7 +47,7 @@ export function CarritoProvider({ children }) {
       return true;
     } catch (error) {
       if (error.response?.status === 409) setDataLoaded(false);
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };
@@ -59,7 +60,7 @@ export function CarritoProvider({ children }) {
       return true;
     } catch (error) {
       if (error.response?.status === 409) setDataLoaded(false);
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };
@@ -72,7 +73,7 @@ export function CarritoProvider({ children }) {
       return true;
     } catch (error) {
       if (error.response?.status === 409) setDataLoaded(false);
-      toast.error(error.response?.data?.message || "No se pudo completar la operación");
+      toast.error(error.response?.data?.message || t("No se pudo completar la operación"));
       return false;
     }
   };

@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import Portada from "../../components/Portada";
 import Tabla from "../../components/Tabla";
 import {
@@ -23,7 +24,7 @@ function Imagenes() {
 
   const columns = [
     {
-      header: "ID IMAGEN",
+      header: t("ID IMAGEN"),
       accessorKey: "id_imagen",
     },
     /*{
@@ -35,15 +36,15 @@ function Imagenes() {
       accessorKey: "nombre_usuario",
     },*/
     {
-      header: "PRODUCTO",
+      header: t("PRODUCTO"),
       accessorFn: (row) => `${row.id_producto} ${row.nombre_producto}`,
     },
 
     {
-      header: "IMAGEN",
+      header: t("IMAGEN"),
       accessorKey: "imagen",
       cell: (info) => {
-        return <Portada src={info.getValue()} alt="Imagen" />;
+        return <Portada src={info.getValue()} alt={t("Imagen")} />;
       },
     },
   ];
@@ -70,13 +71,13 @@ function Imagenes() {
 
   return (
     <Tabla
-      titulo="Imágenes"
+      titulo={t("Imágenes")}
       crear="/crud/imagenes/crear"
       table={table}
       acciones={(row) => (
         <td className="acciones">
-          <Link to={"/crud/imagenes/" + row.original.id_imagen}>Editar</Link>
-          <button onClick={() => handleDelete(row.original.id_imagen)}>Eliminar</button>
+          <Link to={"/crud/imagenes/" + row.original.id_imagen}>{t("Editar")}</Link>
+          <button onClick={() => handleDelete(row.original.id_imagen)}>{t("Eliminar")}</button>
         </td>
       )}
     />

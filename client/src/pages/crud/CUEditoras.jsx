@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useEditoras } from "../../context/EditorasContext.js";
@@ -23,7 +24,7 @@ function CUEditoras() {
     async function loadEditora() {
       if (params.id) {
         const editora = await getEditora(params.id);
-        if (!editora) return setError("root", { message: "No se pudo cargar el registro." });
+        if (!editora) return setError("root", { message: t("No se pudo cargar el registro.") });
 
         setValue("id_editora", editora.id_editora);
         setValue("nombre", editora.nombre);
@@ -51,8 +52,8 @@ function CUEditoras() {
       setError("root", {
         message:
           error.response?.status === 409
-            ? "Registro en uso o duplicado."
-            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+            ? t("Registro en uso o duplicado.")
+            : t("No se pudo guardar. Revisa los datos e inténtalo de nuevo."),
       });
     }
   });
@@ -66,22 +67,22 @@ function CUEditoras() {
       >
         {errors.root && <p role="alert">{errors.root.message}</p>}
         {idEditora !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">ID de la editora: {idEditora}</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">{t("ID de la editora:")} {idEditora}</label>
         )}
 
         <input
           type="text"
-          placeholder="Nombre"
+          placeholder={t("Nombre")}
           {...register("nombre", { required: true })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        {errors.nombre && <p className="text-red-500 text-xs italic">Nombre es requerido</p>}
+        {errors.nombre && <p className="text-red-500 text-xs italic">{t("Nombre es requerido")}</p>}
         <button
           disabled={isSubmitting}
           className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
         >
-          Guardar
+          {t("Guardar")}
         </button>
       </form>
     </div>

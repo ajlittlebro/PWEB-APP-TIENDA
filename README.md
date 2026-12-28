@@ -68,10 +68,11 @@ For a manual check, open [API health](http://localhost:4000/api/ping) and the [c
 - A second button opens the administration panel in read-only mode.
 - The API refuses every change that is not on a short list ([server/demo](server/demo/index.js)).
 - Visitors older than 24 hours are removed with their orders once a day or when the next visitor enters. The stock is refilled.
+- The interface is available in German, English and Spanish. The Spanish wording is the key of the dictionaries in [client/src/textos](client/src/textos), and `tests/languages.test.js` fails if a text is missing.
 
 [vercel.json](vercel.json) and [api/index.js](api/index.js) run the frontend and the API on one Vercel domain with a TiDB Cloud Starter database. The build prepares the database. Its connection comes from the variables of the TiDB integration (TIDB_HOST, TIDB_PORT, TIDB_USER, TIDB_PASSWORD, TIDB_DATABASE) or from DB_HOST, DB_PORT, DB_USER, DB_PASSWORD and DB_NAME. Set DB_SSL=true for hosted databases.
 
-`integration/demo.test.js` checks the demo against an empty MySQL or TiDB database.
+`integration/demo.test.js` checks the demo against an empty MySQL or TiDB database. `e2e/demo.test.js` checks its languages in Chrome.
 
 ## Author
 

@@ -23,6 +23,7 @@ router.post("/register", validateSchema(registerSchema), register);
 router.post("/login", validateSchema(loginSchema), login);
 router.post("/logout", logout);
 router.get("/profile", authRequired, profile);
-router.get("/verify", authRequired, profile);
+// Asked on every page load: a visitor without a session is no error.
+router.get("/verify", (req, res, next) => (req.cookies.token ? next() : res.json(null)), authRequired, profile);
 
 export default router;

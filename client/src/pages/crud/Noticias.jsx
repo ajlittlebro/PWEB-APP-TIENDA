@@ -1,3 +1,4 @@
+import { FECHA, t } from "../../idioma";
 import Portada from "../../components/Portada";
 import Tabla from "../../components/Tabla";
 import {
@@ -23,7 +24,7 @@ function Noticias() {
 
   const columns = [
     {
-      header: "ID NOTICIA",
+      header: t("ID NOTICIA"),
       accessorKey: "id_noticia",
     },
     /*{
@@ -35,29 +36,29 @@ function Noticias() {
       accessorKey: "nombre_usuario",
     },*/
     {
-      header: "USUARIO",
+      header: t("USUARIO"),
       accessorFn: (row) => `${row.id_usuario} ${row.nombre_usuario}`,
     },
     {
-      header: "TITULO",
-      accessorKey: "titulo",
+      header: t("TITULO"),
+      accessorFn: (row) => t(row.titulo),
     },
     {
-      header: "DESCRIPCION",
-      accessorKey: "descripcion",
+      header: t("DESCRIPCION"),
+      accessorFn: (row) => t(row.descripcion),
     },
     {
-      header: "FECHA",
+      header: t("FECHA"),
       accessorKey: "fecha",
       cell: (info) => {
-        return dayjs(info.getValue()).format("DD/MM/YYYY");
+        return dayjs(info.getValue()).format(FECHA);
       },
     },
     {
-      header: "IMAGEN",
+      header: t("IMAGEN"),
       accessorKey: "imagen",
       cell: (info) => {
-        return <Portada src={info.getValue()} alt="Imagen" />;
+        return <Portada src={info.getValue()} alt={t("Imagen")} />;
       },
     },
   ];
@@ -84,13 +85,13 @@ function Noticias() {
 
   return (
     <Tabla
-      titulo="Noticias"
+      titulo={t("Noticias")}
       crear="/crud/noticias/crear"
       table={table}
       acciones={(row) => (
         <td className="acciones">
-          <Link to={"/crud/noticias/" + row.original.id_noticia}>Editar</Link>
-          <button onClick={() => handleDelete(row.original.id_noticia)}>Eliminar</button>
+          <Link to={"/crud/noticias/" + row.original.id_noticia}>{t("Editar")}</Link>
+          <button onClick={() => handleDelete(row.original.id_noticia)}>{t("Eliminar")}</button>
         </td>
       )}
     />

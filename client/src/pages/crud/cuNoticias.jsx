@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import Portada from "../../components/Portada";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -26,7 +27,7 @@ function CUNoticias() {
     async function loadNoticia() {
       if (params.id) {
         const noticia = await getNoticia(params.id);
-        if (!noticia) return setError("root", { message: "No se pudo cargar el registro." });
+        if (!noticia) return setError("root", { message: t("No se pudo cargar el registro.") });
         const formattedFecha = dayjs(noticia.fecha, "DD/MM/YYYY").format("YYYY-MM-DD");
         setValue("id_noticia", noticia.id_noticia);
         setValue("nombre_usuario", noticia.nombre_usuario);
@@ -68,8 +69,8 @@ function CUNoticias() {
       setError("root", {
         message:
           error.response?.status === 409
-            ? "Registro en uso o duplicado."
-            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+            ? t("Registro en uso o duplicado.")
+            : t("No se pudo guardar. Revisa los datos e inténtalo de nuevo."),
       });
     }
   });
@@ -82,51 +83,51 @@ function CUNoticias() {
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
         {errors.root && <p role="alert">{errors.root.message}</p>}
-        {imagenUrl && <Portada src={imagenUrl} alt="Imagen" />}
+        {imagenUrl && <Portada src={imagenUrl} alt={t("Imagen")} />}
         {idNoticia !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">ID de la Noticia: {idNoticia}</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">{t("ID de la Noticia:")} {idNoticia}</label>
         )}
         {nombreUsuario !== null && (
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Nombre de Usuario: {nombreUsuario}
+            {t("Nombre de Usuario:")} {nombreUsuario}
           </label>
         )}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Título</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Título")}</h3>
         <input
           type="text"
-          placeholder="Titulo"
+          placeholder={t("Titulo")}
           {...register("titulo", { required: true })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        {errors.titulo && <p>Título es requerido</p>}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Descripción</h3>
+        {errors.titulo && <p>{t("Título es requerido")}</p>}
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Descripción")}</h3>
         <textarea
           rows="3"
-          placeholder="Descripción"
+          placeholder={t("Descripción")}
           {...register("descripcion", { required: true })}
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         ></textarea>
-        {errors.descripcion && <p>Descripción es requerida</p>}
+        {errors.descripcion && <p>{t("Descripción es requerida")}</p>}
         <input
           type="file"
           onChange={onFileChange}
           className="block w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 mt-4"
         />
-        {errors.imagen && <p className="text-red-500 text-xs italic mt-2">Imagen es requerida</p>}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Fecha</h3>
+        {errors.imagen && <p className="text-red-500 text-xs italic mt-2">{t("Imagen es requerida")}</p>}
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Fecha")}</h3>
         <input
           type="date"
-          placeholder="Fecha"
+          placeholder={t("Fecha")}
           {...register("fecha", { required: true })}
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        {errors.fecha && <p>Fecha es requerida</p>}
+        {errors.fecha && <p>{t("Fecha es requerida")}</p>}
         <button
           disabled={isSubmitting}
           className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
         >
-          Guardar
+          {t("Guardar")}
         </button>
       </form>
     </div>

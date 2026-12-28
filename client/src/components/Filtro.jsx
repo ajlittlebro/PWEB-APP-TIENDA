@@ -1,7 +1,8 @@
+import { t } from "../idioma";
 import PropTypes from "prop-types";
 import { useState } from "react";
 
-function Filtro({ titulo, opciones, seleccion, buscar, cambiar, marcar, limite }) {
+function Filtro({ titulo, opciones, seleccion, buscar, cambiar, marcar, limite, cargando }) {
   const [expandido, setExpandido] = useState(false);
   const lista = opciones.filter((opcion) => opcion.nombre.toLowerCase().includes(buscar.toLowerCase()));
   return (
@@ -9,9 +10,9 @@ function Filtro({ titulo, opciones, seleccion, buscar, cambiar, marcar, limite }
       <h3>{titulo}</h3>
       <input
         type="search"
-        aria-label={"Buscar " + titulo}
+        aria-label={t("Buscar ") + titulo}
         value={buscar}
-        placeholder="Buscar"
+        placeholder={t("Buscar")}
         onChange={cambiar}
       />
       {lista.slice(0, expandido ? lista.length : limite).map(({ id, nombre, cantidad }) => (
@@ -21,9 +22,15 @@ function Filtro({ titulo, opciones, seleccion, buscar, cambiar, marcar, limite }
           <small>{cantidad}</small>
         </label>
       ))}
+      {cargando && !opciones.length &&
+        Array.from({ length: limite + 1 }, (_, i) => (
+          <label className="hueco" key={i} aria-hidden="true">
+            &nbsp;
+          </label>
+        ))}
       {lista.length > limite && (
         <button onClick={() => setExpandido(!expandido)} aria-expanded={expandido}>
-          {expandido ? "Ver menos ⌃" : lista.length - limite + " más ⌄"}
+          {expandido ? t("Ver menos ⌃") : lista.length - limite + t(" más ⌄")}
         </button>
       )}
     </section>
@@ -40,4 +47,5 @@ Filtro.propTypes = {
   cambiar: PropTypes.func,
   marcar: PropTypes.func,
   limite: PropTypes.number,
+  cargando: PropTypes.bool,
 };

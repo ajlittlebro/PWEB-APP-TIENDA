@@ -1,3 +1,4 @@
+import { FECHA, precio, t } from "../../idioma";
 import Portada from "../../components/Portada";
 import React, { useEffect, useState } from "react";
 import { getProductoRequest } from "../../api/productos";
@@ -50,7 +51,7 @@ function ProductoDetalle() {
       } catch (error) {
         if (!active) return;
         console.error(error);
-        setError("Error al cargar el producto.");
+        setError(t("Error al cargar el producto."));
         setLoading(false);
       }
     };
@@ -67,14 +68,14 @@ function ProductoDetalle() {
     visor.current.showModal();
   };
 
-  if (loading) return <p>Cargando...</p>;
-  if (error || !producto) return <p>{error || "No se encontró el producto."}</p>;
+  if (loading) return <p>{t("Cargando...")}</p>;
+  if (error || !producto) return <p>{error || t("No se encontró el producto.")}</p>;
 
   return (
     <div className="ficha">
       <section>
         <div className="descripcion">
-          <button onClick={() => abrir(imagen)} disabled={!imagen} aria-label="Ampliar portada">
+          <button onClick={() => abrir(imagen)} disabled={!imagen} aria-label={t("Ampliar portada")}>
             <Portada src={imagen} alt={producto.nombre} />
           </button>
           <div>
@@ -84,36 +85,36 @@ function ProductoDetalle() {
             <div className="estrellas" aria-hidden="true">
               ★★★★★
             </div>
-            <p>{producto.descripcion}</p>
+            <p>{t(producto.descripcion)}</p>
           </div>
         </div>
         <div className="galeria">
           {imagenes.map((foto, i) => (
             <button key={foto} onClick={() => abrir(foto)}>
-              <Portada src={foto} alt={"Vista " + (i + 1)} />
+              <Portada src={foto} alt={t("Vista ") + (i + 1)} />
             </button>
           ))}
         </div>
-        <p className="muted">Géneros</p>
+        <p className="muted">{t("Géneros")}</p>
         {generos.length
           ? generos.map((g, i) => (
               <span key={g.id_genero}>
                 {i > 0 && ", "}
                 <Link className="underline" to={"/tienda/catalogo?genero=" + g.id_genero + "#catalogo"}>
-                  {g.nombre_genero}
+                  {t(g.nombre_genero)}
                 </Link>
               </span>
             ))
-          : "Sin género asignado"}
+          : t("Sin género asignado")}
         <dialog ref={visor} onClick={() => visor.current.close()}>
-          <button aria-label="Cerrar imagen">×</button>
+          <button aria-label={t("Cerrar imagen")}>×</button>
           <Portada src={imagen} alt={producto.nombre} />
         </dialog>
       </section>
       <div className="precio-ficha">
-        Plataforma:<p>{producto.nombre_plataforma}</p>
-        <strong>${producto.precio}</strong>
-        <small>JUEGO FÍSICO</small>
+        {t("Plataforma:")}<p>{producto.nombre_plataforma}</p>
+        <strong>{precio(producto.precio)}</strong>
+        <small>{t("JUEGO FÍSICO")}</small>
       </div>
       <aside>
         <button
@@ -121,34 +122,34 @@ function ProductoDetalle() {
           disabled={!producto.existencia}
           onClick={() => agregar(addToCarritoItem, true)}
         >
-          Cómpralo ahora
+          {t("Cómpralo ahora")}
         </button>
         <button className="borde" disabled={!producto.existencia} onClick={() => agregar(addToCarritoItem)}>
-          Añadir al carrito
+          {t("Añadir al carrito")}
         </button>
         <button className="borde" onClick={() => agregar(addToWishlistItem)}>
-          Añadir a la lista de deseos
+          {t("Añadir a la lista de deseos")}
         </button>
         <dl>
           <div>
-            <dt>Desarrollador</dt>
+            <dt>{t("Desarrollador")}</dt>
             <dd>{producto.nombre_desarrollador}</dd>
           </div>
           <div>
-            <dt>Editora</dt>
+            <dt>{t("Editora")}</dt>
             <dd>{producto.nombre_editora}</dd>
           </div>
           <div>
-            <dt>Fecha de lanzamiento</dt>
-            <dd>{dayjs(producto.fecha_lanzamiento).format("DD/MM/YY")}</dd>
+            <dt>{t("Fecha de lanzamiento")}</dt>
+            <dd>{dayjs(producto.fecha_lanzamiento).format(FECHA)}</dd>
           </div>
           <div>
-            <dt>Clasificación</dt>
-            <dd>{producto.clasificacion}</dd>
+            <dt>{t("Clasificación")}</dt>
+            <dd>{t(producto.clasificacion)}</dd>
           </div>
           <div>
-            <dt>Existencias</dt>
-            <dd>{producto.existencia || "Agotado"}</dd>
+            <dt>{t("Existencias")}</dt>
+            <dd>{producto.existencia || t("Agotado")}</dd>
           </div>
         </dl>
       </aside>

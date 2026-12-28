@@ -1,4 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27ae60"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Pocket Gardeners</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j4_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j4_frame)">
+    <!-- Background: Warm sunlit cream -->
+    <rect x="0" y="0" width="300" height="400" fill="#F6EFE2"/>
+
+    <!-- Background greenhouse glass arch -->
+    <path d="M22 250 L22 118 A128 112 0 0 1 278 118 L278 250 Z" fill="#89B6B1" opacity="0.32"/>
+    <path d="M22 250 L22 118 A128 112 0 0 1 278 118 L278 250" fill="none" stroke="#89B6B1" stroke-width="3"/>
+    <!-- Mullions -->
+    <line x1="150" y1="6" x2="150" y2="210" stroke="#F6EFE2" stroke-width="2.5"/>
+    <line x1="86" y1="24" x2="86" y2="210" stroke="#F6EFE2" stroke-width="2.5"/>
+    <line x1="214" y1="24" x2="214" y2="210" stroke="#F6EFE2" stroke-width="2.5"/>
+    <line x1="22" y1="142" x2="278" y2="142" stroke="#F6EFE2" stroke-width="2.5"/>
+
+    <!-- Middleground: Terraced isometric puzzle-garden plots -->
+    <g>
+      <!-- Back sage hill -->
+      <path d="M0 244 Q75 212 150 232 Q225 252 300 220 L300 400 L0 400 Z" fill="#5E8C61"/>
+      <!-- Interlocking colour-puzzle garden tiles (isometric diamond grid) -->
+      <polygon points="150,214 198,236 150,258 102,236" fill="#E9A83B"/>
+      <polygon points="102,236 150,258 102,280 54,258" fill="#89B6B1"/>
+      <polygon points="198,236 246,258 198,280 150,258" fill="#C96B4B"/>
+      <polygon points="150,258 198,280 150,302 102,280" fill="#264635"/>
+      <polygon points="54,258 102,280 54,302 6,280" fill="#E9A83B"/>
+      <polygon points="246,258 294,280 246,302 198,280" fill="#89B6B1"/>
+      <!-- Subtle cream tile outlines -->
+      <path d="M150 214 L246 258 L150 302 L54 258 Z M102 236 L198 280 M198 236 L102 280" fill="none" stroke="#F6EFE2" stroke-width="2"/>
+    </g>
+
+    <!-- Stylized plants growing from puzzle tiles -->
+    <g>
+      <!-- Left marigold bloom -->
+      <line x1="54" y1="278" x2="54" y2="246" stroke="#264635" stroke-width="3"/>
+      <circle cx="54" cy="242" r="10" fill="#C96B4B"/>
+      <circle cx="54" cy="242" r="4.5" fill="#F6EFE2"/>
+      <!-- Right twin tulip sprouts -->
+      <line x1="246" y1="276" x2="246" y2="240" stroke="#264635" stroke-width="3"/>
+      <path d="M236 242 Q246 224 256 242 Z" fill="#E9A83B"/>
+      <ellipse cx="236" cy="260" rx="8" ry="4" transform="rotate(-25 236 260)" fill="#264635"/>
+    </g>
+
+    <!-- Foreground: Iconic central terracotta pot with lush layered foliage silhouette -->
+    <g>
+      <!-- Ground shadow -->
+      <ellipse cx="150" cy="364" rx="74" ry="14" fill="#264635" opacity="0.55"/>
+      <!-- Broad fan leaves behind pot -->
+      <path d="M150 282 C110 250 86 210 104 192 C122 174 146 218 150 256 Z" fill="#264635"/>
+      <path d="M150 282 C190 250 214 210 196 192 C178 174 154 218 150 256 Z" fill="#264635"/>
+      <path d="M150 278 C126 232 134 176 150 168 C166 176 174 232 150 278 Z" fill="#5E8C61"/>
+      <!-- Leaf center veins -->
+      <line x1="150" y1="176" x2="150" y2="274" stroke="#F6EFE2" stroke-width="2"/>
+      <line x1="108" y1="200" x2="146" y2="272" stroke="#5E8C61" stroke-width="2"/>
+      <line x1="192" y1="200" x2="154" y2="272" stroke="#5E8C61" stroke-width="2"/>
+      <!-- Side blooming marigold stems -->
+      <path d="M134 282 Q112 254 114 236" fill="none" stroke="#5E8C61" stroke-width="3.5"/>
+      <circle cx="114" cy="232" r="13" fill="#E9A83B"/>
+      <circle cx="114" cy="232" r="5" fill="#C96B4B"/>
+      <path d="M166 282 Q188 258 186 240" fill="none" stroke="#5E8C61" stroke-width="3.5"/>
+      <circle cx="186" cy="236" r="11" fill="#E9A83B"/>
+      <circle cx="186" cy="236" r="4.5" fill="#F6EFE2"/>
+      <!-- Terracotta clay pot -->
+      <polygon points="104,282 196,282 182,360 118,360" fill="#C96B4B"/>
+      <!-- Pot rim -->
+      <rect x="96" y="272" width="108" height="16" rx="4" fill="#C96B4B"/>
+      <rect x="96" y="286" width="108" height="4" fill="#264635" opacity="0.25"/>
+      <!-- Pot geometric band -->
+      <path d="M109 314 L191 314 L188 330 L112 330 Z" fill="#F6EFE2" opacity="0.85"/>
+      <circle cx="132" cy="322" r="3.5" fill="#5E8C61"/>
+      <circle cx="150" cy="322" r="3.5" fill="#E9A83B"/>
+      <circle cx="168" cy="322" r="3.5" fill="#5E8C61"/>
+    </g>
+
+    <!-- Foreground corner botanical framing leaves -->
+    <path d="M0 328 C34 320 62 344 78 400 L0 400 Z" fill="#264635"/>
+    <path d="M300 328 C266 320 238 344 222 400 L300 400 Z" fill="#264635"/>
+
+    <!-- Title integrated cleanly into the greenhouse arch -->
+    <g text-anchor="middle">
+      <text x="150" y="76" font-family="'Trebuchet MS', Verdana, sans-serif" font-weight="bold" font-size="28" fill="#264635" letter-spacing="7" textLength="168" lengthAdjust="spacingAndGlyphs">POCKET</text>
+      <!-- Botanical label banner for GARDENERS -->
+      <rect x="26" y="88" width="248" height="46" rx="23" fill="#F6EFE2" stroke="#C96B4B" stroke-width="3"/>
+      <text x="150" y="122" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="32" fill="#C96B4B" letter-spacing="1" textLength="216" lengthAdjust="spacingAndGlyphs">GARDENERS</text>
+    </g>
+  </g>
+</svg>

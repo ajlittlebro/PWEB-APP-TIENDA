@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import Tabla from "../../components/Tabla";
 import {
   useReactTable,
@@ -22,11 +23,11 @@ function Plataformas() {
 
   const columns = [
     {
-      header: "ID PLATAFORMA",
+      header: t("ID PLATAFORMA"),
       accessorKey: "id_plataforma",
     },
     {
-      header: "NOMBRE",
+      header: t("NOMBRE"),
       accessorKey: "nombre",
     },
   ];
@@ -53,13 +54,13 @@ function Plataformas() {
 
   return (
     <Tabla
-      titulo="Plataformas"
+      titulo={t("Plataformas")}
       crear="/crud/plataformas/crear"
       table={table}
       acciones={(row) => (
         <td className="acciones">
-          <Link to={"/crud/plataformas/" + row.original.id_plataforma}>Editar</Link>
-          <button onClick={() => handleDelete(row.original.id_plataforma)}>Eliminar</button>
+          <Link to={"/crud/plataformas/" + row.original.id_plataforma}>{t("Editar")}</Link>
+          <button onClick={() => handleDelete(row.original.id_plataforma)}>{t("Eliminar")}</button>
         </td>
       )}
     />

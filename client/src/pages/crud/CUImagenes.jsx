@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import Portada from "../../components/Portada";
 import { useEffect, useState } from "react";
 import Select from "react-select";
@@ -29,7 +30,7 @@ function CUImagenes() {
     async function loadImagen() {
       if (params.id) {
         const imagen = await getImagen(params.id);
-        if (!imagen) return setError("root", { message: "No se pudo cargar el registro." });
+        if (!imagen) return setError("root", { message: t("No se pudo cargar el registro.") });
         if (imagen) {
           setValue("id_producto", imagen.id_producto || "");
           setValue("id_imagen", imagen.id_imagen);
@@ -77,8 +78,8 @@ function CUImagenes() {
       setError("root", {
         message:
           error.response?.status === 409
-            ? "Registro en uso o duplicado."
-            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+            ? t("Registro en uso o duplicado.")
+            : t("No se pudo guardar. Revisa los datos e inténtalo de nuevo."),
       });
     }
   });
@@ -91,10 +92,10 @@ function CUImagenes() {
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
         {errors.root && <p role="alert">{errors.root.message}</p>}
-        {imagenUrl && <Portada src={imagenUrl} alt="Imagen" />}
+        {imagenUrl && <Portada src={imagenUrl} alt={t("Imagen")} />}
 
         {idImagen !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">ID de la imagen: {idImagen}</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">{t("ID de la imagen:")} {idImagen}</label>
         )}
         <Select
           {...register("id_producto", { required: true })}
@@ -117,13 +118,13 @@ function CUImagenes() {
           onChange={onFileChange}
           className="block w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 mt-4"
         />
-        {errors.imagen && <p className="text-red-500 text-xs italic mt-2">Imagen es requerida</p>}
+        {errors.imagen && <p className="text-red-500 text-xs italic mt-2">{t("Imagen es requerida")}</p>}
 
         <button
           disabled={isSubmitting}
           className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
         >
-          Guardar
+          {t("Guardar")}
         </button>
       </form>
     </div>

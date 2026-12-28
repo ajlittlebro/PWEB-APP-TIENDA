@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDesarrolladores } from "../../context/DesarrolladoresContext.js";
@@ -23,7 +24,7 @@ function CUDesarrolladores() {
     async function loadDesarrollador() {
       if (params.id) {
         const desarrollador = await getDesarrollador(params.id);
-        if (!desarrollador) return setError("root", { message: "No se pudo cargar el registro." });
+        if (!desarrollador) return setError("root", { message: t("No se pudo cargar el registro.") });
 
         setValue("id_desarrollador", desarrollador.id_desarrollador);
         setValue("nombre", desarrollador.nombre);
@@ -51,8 +52,8 @@ function CUDesarrolladores() {
       setError("root", {
         message:
           error.response?.status === 409
-            ? "Registro en uso o duplicado."
-            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+            ? t("Registro en uso o duplicado.")
+            : t("No se pudo guardar. Revisa los datos e inténtalo de nuevo."),
       });
     }
   });
@@ -67,23 +68,23 @@ function CUDesarrolladores() {
         {errors.root && <p role="alert">{errors.root.message}</p>}
         {idDesarrollador !== null && (
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            ID del desarrollador: {idDesarrollador}
+            {t("ID del desarrollador:")} {idDesarrollador}
           </label>
         )}
 
         <input
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
           type="text"
-          placeholder="Nombre"
+          placeholder={t("Nombre")}
           {...register("nombre", { required: true })}
           autoFocus
         />
-        {errors.nombre && <p className="text-red-500 text-xs italic">Nombre es requerido</p>}
+        {errors.nombre && <p className="text-red-500 text-xs italic">{t("Nombre es requerido")}</p>}
         <button
           disabled={isSubmitting}
           className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
         >
-          Guardar
+          {t("Guardar")}
         </button>
       </form>
     </div>

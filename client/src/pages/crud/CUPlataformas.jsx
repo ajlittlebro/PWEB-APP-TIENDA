@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { usePlataformas } from "../../context/PlataformasContext.js";
@@ -23,7 +24,7 @@ function CUPlataformas() {
     async function loadPlataforma() {
       if (params.id) {
         const plataforma = await getPlataforma(params.id);
-        if (!plataforma) return setError("root", { message: "No se pudo cargar el registro." });
+        if (!plataforma) return setError("root", { message: t("No se pudo cargar el registro.") });
 
         setValue("id_plataforma", plataforma.id_plataforma);
         setValue("nombre", plataforma.nombre);
@@ -51,8 +52,8 @@ function CUPlataformas() {
       setError("root", {
         message:
           error.response?.status === 409
-            ? "Registro en uso o duplicado."
-            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+            ? t("Registro en uso o duplicado.")
+            : t("No se pudo guardar. Revisa los datos e inténtalo de nuevo."),
       });
     }
   });
@@ -67,23 +68,23 @@ function CUPlataformas() {
         {errors.root && <p role="alert">{errors.root.message}</p>}
         {idPlataforma !== null && (
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            ID de la plataforma: {idPlataforma}
+            {t("ID de la plataforma:")} {idPlataforma}
           </label>
         )}
 
         <input
           type="text"
-          placeholder="Nombre"
+          placeholder={t("Nombre")}
           {...register("nombre", { required: true })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        {errors.nombre && <p>Nombre es requerido</p>}
+        {errors.nombre && <p>{t("Nombre es requerido")}</p>}
         <button
           disabled={isSubmitting}
           className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
         >
-          Guardar
+          {t("Guardar")}
         </button>
       </form>
     </div>

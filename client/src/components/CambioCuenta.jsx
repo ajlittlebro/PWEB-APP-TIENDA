@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { useForm } from "react-hook-form";
@@ -23,23 +24,23 @@ function CambioCuenta({ campo, titulo }) {
 
   return (
     <form className="cuenta space-y-5" onSubmit={onSubmit}>
-      <h1 className="font-bold text-2xl">Mi cuenta</h1>
+      <h1 className="font-bold text-2xl">{t("Mi cuenta")}</h1>
       {campo !== "contrasena" && (
         <p className="break-all">
-          Correo electrónico actual
+          {t("Correo electrónico actual")}
           <br />
           {user.correo}
         </p>
       )}
       {campo === "correo" && (
         <label>
-          Nuevo correo
+          {t("Nuevo correo")}
           <input type="email" required maxLength={200} {...register("correo")} />
         </label>
       )}
       {campo === "contrasena" && (
         <label>
-          Nueva contraseña
+          {t("Nueva contraseña")}
           <input
             type="password"
             autoComplete="new-password"
@@ -50,20 +51,19 @@ function CambioCuenta({ campo, titulo }) {
         </label>
       )}
       <label>
-        Contraseña actual
+        {t("Contraseña actual")}
         <input type="password" required autoComplete="current-password" {...register("actual")} />
       </label>
       {eliminar && (
         <label className="text-red-200">
-          <input type="checkbox" required /> Entiendo que perderé el acceso y se borrarán mi carrito y mi
-          lista de deseos. Los registros de venta y envío se conservarán.
+          <input type="checkbox" required /> {t("Entiendo que perderé el acceso y se borrarán mi carrito y mi lista de deseos. Los registros de venta y envío se conservarán.")}
         </label>
       )}
       <button className="accion" disabled={isSubmitting}>
-        {eliminar ? titulo : "Confirmar cambio"}
+        {eliminar ? titulo : t("Confirmar cambio")}
       </button>
       <Link to="/tienda/cuenta" className="block text-center">
-        Cancelar
+        {t("Cancelar")}
       </Link>
     </form>
   );

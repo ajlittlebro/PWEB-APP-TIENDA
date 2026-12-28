@@ -1,4 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7950b"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Chronicles of</text><text x="150" y="234" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Valor</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j10_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j10_frame)">
+    <!-- Background: Royal midnight navy -->
+    <rect x="0" y="0" width="300" height="400" fill="#162238"/>
+
+    <!-- Heroic golden compass-sunburst behind the paladin & citadel -->
+    <g fill="#D9A74A">
+      <circle cx="176" cy="224" r="68" opacity="0.16"/>
+      <circle cx="176" cy="224" r="46"/>
+      <!-- Crisp heraldic rays -->
+      <polygon points="176,122 181,176 171,176"/>
+      <polygon points="176,326 181,272 171,272"/>
+      <polygon points="74,224 128,219 128,229"/>
+      <polygon points="278,224 224,219 224,229"/>
+      <polygon points="104,152 146,188 139,195"/>
+      <polygon points="248,152 213,195 206,188"/>
+      <polygon points="104,296 139,253 146,260"/>
+      <polygon points="248,296 206,260 213,253"/>
+    </g>
+
+    <!-- Distant mountain citadel silhouette in stone blue-grey -->
+    <path d="M0 292 L38 258 L64 268 L94 234 L126 266 L158 242 L208 274 L256 248 L300 264 L300 400 L0 400 Z" fill="#465B75"/>
+    <!-- Tiny mountain keep spires on left ridge -->
+    <path d="M84 238 L84 218 L90 210 L96 218 L96 226 L104 226 L104 214 L109 206 L114 214 L114 246 Z" fill="#465B75"/>
+
+    <!-- Middleground: Sweeping hillside ridge with advancing tactical squad silhouettes -->
+    <path d="M0 318 Q92 292 184 326 L300 296 L300 400 L0 400 Z" fill="#233452"/>
+    <!-- Tiny advancing bannered squad along left ridge -->
+    <g fill="#162238">
+      <rect x="28" y="294" width="5" height="16"/>
+      <circle cx="30.5" cy="291" r="2.8"/>
+      <line x1="34" y1="278" x2="34" y2="308" stroke="#162238" stroke-width="1.5"/>
+      <polygon points="34,278 46,282 34,286" fill="#A82830"/>
+
+      <rect x="50" y="292" width="5" height="16"/>
+      <circle cx="52.5" cy="289" r="2.8"/>
+      <line x1="56" y1="282" x2="62" y2="306" stroke="#162238" stroke-width="1.5"/>
+
+      <rect x="70" y="295" width="5" height="15"/>
+      <circle cx="72.5" cy="292" r="2.8"/>
+    </g>
+
+    <!-- Foreground: Dark promontory & iconic paladin knight with billowing crimson cloak -->
+    <path d="M88 400 L128 346 L236 336 L300 356 L300 400 Z" fill="#0E1726"/>
+
+    <!-- Billowing crimson cloak streaming dramatically to the left -->
+    <path d="M180 226 C138 232 92 256 44 264 C78 286 112 298 136 338 L184 344 L194 244 Z" fill="#A82830"/>
+    <!-- Cloak fold shadow -->
+    <path d="M174 242 C136 254 102 272 72 278 C104 288 128 304 146 336 L176 340 Z" fill="#7D1C22"/>
+
+    <!-- Paladin knight silhouette planted firmly on the ridge -->
+    <g fill="#0E1726">
+      <!-- Legs & greaves -->
+      <path d="M170 290 L156 356 L170 358 L182 308 L194 358 L208 356 L196 288 Z"/>
+      <!-- Armoured torso & broad pauldrons -->
+      <path d="M162 224 L204 222 L214 242 L198 292 L168 292 L156 242 Z"/>
+      <!-- Helm with gold visor trim -->
+      <path d="M172 198 C174 184 196 184 198 198 L196 220 L174 220 Z"/>
+      <polygon points="174,202 196,202 194,207 176,207" fill="#D9A74A"/>
+      <!-- Pauldron gold rim highlights -->
+      <path d="M158 232 Q168 220 180 226" fill="none" stroke="#D9A74A" stroke-width="2.5"/>
+      <path d="M210 232 Q200 220 188 226" fill="none" stroke="#D9A74A" stroke-width="2.5"/>
+      <!-- Arm extending right to grip planted greatsword -->
+      <path d="M202 234 L228 264 L220 274 L196 248 Z"/>
+    </g>
+
+    <!-- Tall ceremonial greatsword planted into the stone -->
+    <g>
+      <!-- Blade in parchment ivory with gold fuller -->
+      <polygon points="222,276 232,276 230,362 227,374 224,362" fill="#F2EAD7"/>
+      <line x1="227" y1="278" x2="227" y2="356" stroke="#D9A74A" stroke-width="1.8"/>
+      <!-- Crossguard & pommel -->
+      <rect x="206" y="270" width="42" height="7" rx="2" fill="#D9A74A"/>
+      <rect x="224" y="244" width="6" height="26" fill="#A82830"/>
+      <circle cx="227" cy="241" r="5" fill="#D9A74A"/>
+    </g>
+
+    <!-- Title: Classical epic RPG lockup at top -->
+    <g text-anchor="middle">
+      <text x="150" y="52" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="25" fill="#D9A74A" letter-spacing="4" textLength="242" lengthAdjust="spacingAndGlyphs">CHRONICLES</text>
+      <!-- Spear-tip rules flanking OF -->
+      <line x1="34" y1="72" x2="122" y2="72" stroke="#D9A74A" stroke-width="1.5"/>
+      <polygon points="34,69 24,72 34,75" fill="#D9A74A"/>
+      <line x1="178" y1="72" x2="266" y2="72" stroke="#D9A74A" stroke-width="1.5"/>
+      <polygon points="266,69 276,72 266,75" fill="#D9A74A"/>
+      <text x="150" y="78" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#F2EAD7" letter-spacing="2" textLength="28" lengthAdjust="spacingAndGlyphs">OF</text>
+      <text x="150" y="132" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="58" fill="#F2EAD7" letter-spacing="5" textLength="226" lengthAdjust="spacingAndGlyphs">VALOR</text>
+    </g>
+  </g>
+</svg>

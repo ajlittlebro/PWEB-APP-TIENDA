@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useForm } from "react-hook-form";
@@ -30,7 +31,7 @@ function CUProductosGeneros() {
     async function loadProductoGenero() {
       if (params.producto) {
         const productogenero = await getProductoGenero(params.producto, params.genero);
-        if (!productogenero) return setError("root", { message: "No se pudo cargar el registro." });
+        if (!productogenero) return setError("root", { message: t("No se pudo cargar el registro.") });
         if (productogenero) {
           setValue("id_genero", productogenero.id_genero || "");
           setValue("id_producto", productogenero.id_producto);
@@ -74,8 +75,8 @@ function CUProductosGeneros() {
       setError("root", {
         message:
           error.response?.status === 409
-            ? "Registro en uso o duplicado."
-            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+            ? t("Registro en uso o duplicado.")
+            : t("No se pudo guardar. Revisa los datos e inténtalo de nuevo."),
       });
     }
   });
@@ -88,7 +89,7 @@ function CUProductosGeneros() {
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
         {errors.root && <p role="alert">{errors.root.message}</p>}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Género</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Género")}</h3>
         <Select
           {...register("id_genero", { required: true })}
           value={selectedGenero}
@@ -103,7 +104,7 @@ function CUProductosGeneros() {
           isSearchable
           className="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
         />
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Producto</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Producto")}</h3>
         <Select
           {...register("id_producto", { required: true })}
           value={selectedProducto}
@@ -122,7 +123,7 @@ function CUProductosGeneros() {
           disabled={isSubmitting}
           className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
         >
-          Guardar
+          {t("Guardar")}
         </button>
       </form>
     </div>

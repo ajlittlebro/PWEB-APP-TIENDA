@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import PropTypes from "prop-types";
 import toast from "react-hot-toast";
 import { Fragment, createContext, useContext, useEffect, useState } from "react";
@@ -33,7 +34,7 @@ export const AuthProvider = ({ children }) => {
       setisAuthenticated(true);
     } catch (error) {
       const data = error.response?.data;
-      setErrors(Array.isArray(data) ? data : [data?.message || "No se pudo iniciar sesión"]);
+      setErrors(Array.isArray(data) ? data : [data?.message || t("No se pudo iniciar sesión")]);
     }
   };
   const signup = (datos) => autenticar(crearUsuarioRequest, datos);
@@ -44,11 +45,11 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await updateCuentaRequest(datos);
       setUser(res.data);
-      toast.success("Cuenta actualizada");
+      toast.success(t("Cuenta actualizada"));
       return true;
     } catch (error) {
       const data = error.response?.data;
-      toast.error(data?.message || (Array.isArray(data) && data[0]) || "Revisa tus datos");
+      toast.error(data?.message || (Array.isArray(data) && data[0]) || t("Revisa tus datos"));
       return false;
     }
   };
@@ -58,10 +59,10 @@ export const AuthProvider = ({ children }) => {
       await deleteCuentaRequest(datos);
       setUser(null);
       setisAuthenticated(false);
-      toast.success("Cuenta eliminada");
+      toast.success(t("Cuenta eliminada"));
       return true;
     } catch (error) {
-      toast.error(error.response?.data?.message || "No se pudo eliminar tu cuenta");
+      toast.error(error.response?.data?.message || t("No se pudo eliminar tu cuenta"));
       return false;
     }
   };
@@ -71,7 +72,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await logoutRequest();
     } catch (error) {
-      toast.error("No se pudo cerrar la sesión");
+      toast.error(t("No se pudo cerrar la sesión"));
       return;
     }
     setisAuthenticated(false);

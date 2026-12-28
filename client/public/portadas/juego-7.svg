@@ -1,4 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a085"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Club Manager</text><text x="150" y="234" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Pro</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j7_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j7_frame)">
+    <!-- Background: Pitch emerald & mowed turf stripes in diagonal perspective -->
+    <rect x="0" y="0" width="300" height="400" fill="#1F6E43"/>
+    <g fill="#14492C">
+      <polygon points="0,0 300,0 300,48 0,96"/>
+      <polygon points="0,144 300,96 300,148 0,196"/>
+      <polygon points="0,244 300,196 300,248 0,296"/>
+      <polygon points="0,344 300,296 300,348 0,396"/>
+    </g>
+
+    <!-- Chalk white pitch markings in perspective -->
+    <g fill="none" stroke="#F4F6F2" stroke-width="2.5" opacity="0.82">
+      <!-- Touchline & penalty area -->
+      <line x1="0" y1="274" x2="300" y2="210"/>
+      <polygon points="154,242 292,212 254,142 132,168"/>
+      <polygon points="196,233 266,218 248,184 186,197"/>
+      <!-- Centre circle / arc -->
+      <ellipse cx="72" cy="188" rx="44" ry="22" transform="rotate(-12 72 188)"/>
+      <circle cx="72" cy="188" r="3" fill="#F4F6F2"/>
+    </g>
+
+    <!-- Middleground: Chalk tactical formation arrows & player markers -->
+    <g>
+      <!-- Passing & overlap runs in trophy gold and chalk white -->
+      <path d="M126 308 Q162 260 218 214" fill="none" stroke="#D9A441" stroke-width="3.5" stroke-dasharray="8 5"/>
+      <polygon points="225,208 210,211 219,222" fill="#D9A441"/>
+
+      <path d="M168 326 Q226 294 252 248" fill="none" stroke="#F4F6F2" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <polygon points="256,240 245,247 255,254" fill="#F4F6F2"/>
+
+      <path d="M88 238 Q138 228 188 192" fill="none" stroke="#D9A441" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <polygon points="194,187 181,189 188,199" fill="#D9A441"/>
+
+      <!-- Tactical player node circles & opponent X marks -->
+      <circle cx="126" cy="308" r="9" fill="#182436" stroke="#F4F6F2" stroke-width="2.5"/>
+      <circle cx="168" cy="326" r="9" fill="#182436" stroke="#F4F6F2" stroke-width="2.5"/>
+      <circle cx="212" cy="276" r="8" fill="#182436" stroke="#D9A441" stroke-width="2.5"/>
+      <circle cx="88" cy="238" r="8" fill="#182436" stroke="#F4F6F2" stroke-width="2"/>
+
+      <!-- Opponent X markers inside penalty box -->
+      <g stroke="#F4F6F2" stroke-width="2.5" opacity="0.85">
+        <line x1="176" y1="172" x2="188" y2="184"/>
+        <line x1="188" y1="172" x2="176" y2="184"/>
+        <line x1="226" y1="180" x2="238" y2="192"/>
+        <line x1="238" y1="180" x2="226" y2="192"/>
+      </g>
+    </g>
+
+    <!-- Foreground: Iconic suited football manager silhouette at touchline (lower-left) -->
+    <g>
+      <!-- Broad-shouldered blazer silhouette -->
+      <path d="M-8 400 L-4 328 C4 304 28 292 52 290 L88 290 C110 294 126 308 134 334 L144 400 Z" fill="#182436"/>
+      <!-- Crisp white shirt collar & gold tie -->
+      <polygon points="56,290 84,290 70,326" fill="#F4F6F2"/>
+      <polygon points="67,296 73,296 76,348 70,356 64,348" fill="#D9A441"/>
+      <!-- Jacket lapels -->
+      <polygon points="52,290 66,346 42,324" fill="#101926"/>
+      <polygon points="88,290 74,346 98,324" fill="#101926"/>
+      <!-- Head & neat hair silhouette facing right toward pitch -->
+      <circle cx="70" cy="260" r="22" fill="#182436"/>
+      <path d="M52 252 C56 234 86 234 92 250 C82 244 62 244 52 252 Z" fill="#101926"/>
+      <!-- Manager's raised forearm holding tactical clipboard -->
+      <path d="M110 340 L144 316 L154 328 L120 356 Z" fill="#182436"/>
+      <rect x="136" y="294" width="38" height="48" rx="3" transform="rotate(-14 155 318)" fill="#F4F6F2" stroke="#182436" stroke-width="3"/>
+      <rect x="148" y="290" width="14" height="6" rx="1.5" transform="rotate(-14 155 318)" fill="#D9A441"/>
+      <line x1="145" y1="312" x2="164" y2="307" stroke="#1F6E43" stroke-width="2"/>
+      <line x1="147" y1="320" x2="166" y2="315" stroke="#1F6E43" stroke-width="2"/>
+    </g>
+
+    <!-- Title: Swiss sports-editorial lockup anchored in upper pitch -->
+    <g>
+      <!-- Club crest geometric chevron accent -->
+      <rect x="18" y="24" width="6" height="94" fill="#D9A441"/>
+      <text x="34" y="68" font-family="Impact, 'Arial Black', sans-serif" font-size="54" fill="#F4F6F2" letter-spacing="2" textLength="130" lengthAdjust="spacingAndGlyphs">CLUB</text>
+      <text x="34" y="114" font-family="Impact, 'Arial Black', sans-serif" font-size="46" fill="#F4F6F2" letter-spacing="1" textLength="176" lengthAdjust="spacingAndGlyphs">MANAGER</text>
+      <!-- Gold angled PRO tag -->
+      <polygon points="218,78 286,78 278,114 210,114" fill="#D9A441"/>
+      <text x="248" y="106" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="28" fill="#182436" textLength="56" lengthAdjust="spacingAndGlyphs">PRO</text>
+    </g>
+  </g>
+</svg>

@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import Portada from "../../components/Portada";
 import { useEffect, useState } from "react";
 import Select from "react-select";
@@ -35,7 +36,7 @@ function CUProductos() {
     async function loadProducto() {
       if (params.id) {
         const producto = await getProducto(params.id);
-        if (!producto) return setError("root", { message: "No se pudo cargar el registro." });
+        if (!producto) return setError("root", { message: t("No se pudo cargar el registro.") });
         const formattedFecha = dayjs(producto.fecha_lanzamiento, "DD/MM/YYYY").format("YYYY-MM-DD");
         if (producto) {
           setValue("id_plataforma", producto.id_plataforma || "");
@@ -120,8 +121,8 @@ function CUProductos() {
       setError("root", {
         message:
           error.response?.status === 409
-            ? "Registro en uso o duplicado."
-            : "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+            ? t("Registro en uso o duplicado.")
+            : t("No se pudo guardar. Revisa los datos e inténtalo de nuevo."),
       });
     }
   });
@@ -134,12 +135,12 @@ function CUProductos() {
         className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
       >
         {errors.root && <p role="alert">{errors.root.message}</p>}
-        {imagenUrl && <Portada src={imagenUrl} alt="Imagen" />}
+        {imagenUrl && <Portada src={imagenUrl} alt={t("Imagen")} />}
 
         {idProducto !== null && (
-          <label className="block text-gray-700 text-sm font-bold mb-2">ID del producto: {idProducto}</label>
+          <label className="block text-gray-700 text-sm font-bold mb-2">{t("ID del producto:")} {idProducto}</label>
         )}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Plataforma</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Plataforma")}</h3>
         <Select
           {...register("id_plataforma", { required: true })}
           value={selectedPlataforma}
@@ -154,7 +155,7 @@ function CUProductos() {
           isSearchable
           className="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
         />
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Desarrollador</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Desarrollador")}</h3>
         <Select
           {...register("id_desarrollador", { required: true })}
           value={selectedDesarrollador}
@@ -169,7 +170,7 @@ function CUProductos() {
           isSearchable
           className="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
         />
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Editora</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Editora")}</h3>
         <Select
           {...register("id_editora", { required: true })}
           value={selectedEditora}
@@ -184,68 +185,68 @@ function CUProductos() {
           isSearchable
           className="block appearance-none w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
         />
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Nombre</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Nombre")}</h3>
         <input
           type="text"
-          placeholder="Nombre"
+          placeholder={t("Nombre")}
           {...register("nombre", { required: true })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
         <label className="block text-gray-700 text-sm font-bold mb-2">
-          Clasificación
+          {t("Clasificación")}
           <select {...register("clasificacion")} className="block border p-2 w-full">
             {["Sin clasificar", "A", "B", "B15", "C", "D"].map((valor) => (
-              <option key={valor}>{valor}</option>
+              <option key={valor} value={valor}>{t(valor)}</option>
             ))}
           </select>
         </label>
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Precio</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Precio")}</h3>
         <input
           type="number"
           min="0"
           step="0.01"
-          placeholder="Precio"
+          placeholder={t("Precio")}
           {...register("precio", { required: true })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Existencia</h3>
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Existencia")}</h3>
         <input
           type="number"
           min="0"
-          placeholder="Existencia"
+          placeholder={t("Existencia")}
           {...register("existencia", { required: true })}
           autoFocus
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        {errors.nombre && <p>Nombre es requerido</p>}
-        <h3 className="block text-gray-700 text-sm font-bold mb-2">Descripcion</h3>
+        {errors.nombre && <p>{t("Nombre es requerido")}</p>}
+        <h3 className="block text-gray-700 text-sm font-bold mb-2">{t("Descripcion")}</h3>
         <textarea
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
           rows="3"
-          placeholder="Descripción"
+          placeholder={t("Descripción")}
           {...register("descripcion", { required: true })}
         ></textarea>
-        {errors.descripcion && <p>Descripción es requerida</p>}
+        {errors.descripcion && <p>{t("Descripción es requerida")}</p>}
         <input
           type="file"
           onChange={onFileChange}
           className="block w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 mt-4"
         />
-        {errors.imagen && <p>Imagen es requerida</p>}
+        {errors.imagen && <p>{t("Imagen es requerida")}</p>}
         <input
           type="date"
-          placeholder="Fecha de lanzamiento"
+          placeholder={t("Fecha de lanzamiento")}
           {...register("fecha_lanzamiento", { required: true })}
           className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         />
-        {errors.fecha && <p>Fecha de lanzamiento es requerida</p>}
+        {errors.fecha && <p>{t("Fecha de lanzamiento es requerida")}</p>}
         <button
           disabled={isSubmitting}
           className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
         >
-          Guardar
+          {t("Guardar")}
         </button>
       </form>
     </div>

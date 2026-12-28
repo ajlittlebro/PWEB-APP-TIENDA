@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { UseAuth } from "../context/AuthContext";
@@ -13,27 +14,25 @@ export default function EntradaDemo({ cliente = true }) {
   };
   return (
     <section className="cuenta ingreso">
-      <h1>Entrar a la demostración</h1>
+      <h1>{t("Entrar a la demostración")}</h1>
       <p>
         {cliente
-          ? "Sin registro, sin correo y sin contraseña. Elige qué quieres ver:"
-          : "Estás dentro como cliente de prueba. Al cambiar a la administración termina esa visita y se pierde su carrito."}
+          ? t("Sin registro, sin correo y sin contraseña. Elige qué quieres ver:")
+          : t("Estás dentro como cliente de prueba. Al cambiar a la administración termina esa visita y se pierde su carrito.")}
       </p>
       {cliente && (
         <>
           <button className="accion" disabled={ocupado} onClick={() => entrar("cliente")}>
-            Entrar como cliente de prueba
-            <small lang="en">Enter as a test customer</small>
+            {t("Entrar como cliente de prueba")}
           </button>
-          <p>Carrito, lista de deseos y una compra simulada completa. Tus datos de prueba caducan a las 24 horas.</p>
+          <p>{t("Carrito, lista de deseos y una compra simulada completa. Tus datos de prueba caducan a las 24 horas.")}</p>
         </>
       )}
       <button className="accion" disabled={ocupado} onClick={() => entrar("administracion")}>
-        Ver la administración
-        <small lang="en">View the admin panel, read-only</small>
+        {t("Ver la administración")}
       </button>
-      <p>Inventario, ventas y reportes, en solo lectura.</p>
-      <p role="status">{ocupado && "Entrando…"}</p>
+      <p>{t("Inventario, ventas y reportes, en solo lectura.")}</p>
+      <p role="status">{ocupado && t("Entrando…")}</p>
       {errors.map((error) => (
         <p role="alert" key={error}>
           {error}

@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import Herramientas, { Paginacion } from "./Herramientas";
@@ -27,7 +28,7 @@ function Listado({ titulo, crear, columnas, filas, renderizar, mensaje }) {
           setPagina(0);
         }}
       />
-      <div className="registros">
+      <div className="registros" role="region" aria-label={titulo} tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -50,7 +51,7 @@ function Listado({ titulo, crear, columnas, filas, renderizar, mensaje }) {
             )}
           </tbody>
         </table>
-        {!datos.length && <p>{mensaje || "Sin registros."}</p>}
+        {!datos.length && <p>{mensaje || t("Sin registros.")}</p>}
       </div>
       <Paginacion pagina={actual} paginas={paginas} ir={setPagina} />
     </>

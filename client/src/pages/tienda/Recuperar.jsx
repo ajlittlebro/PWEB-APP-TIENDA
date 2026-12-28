@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import { demo } from "../../demo";
 import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
@@ -22,7 +23,7 @@ export default function Recuperar() {
       setError(
         detail?.message ||
           (Array.isArray(detail) && detail[0]) ||
-          "No se pudo completar la solicitud. Inténtalo más tarde.",
+          t("No se pudo completar la solicitud. Inténtalo más tarde."),
       );
     } finally {
       setBusy(false);
@@ -31,33 +32,33 @@ export default function Recuperar() {
   if (demo) return <Navigate to="/tienda/login" replace />;
   return (
     <form className="cuenta ingreso" onSubmit={submit}>
-      <h1>{token ? "Nueva contraseña" : "Recuperar contraseña"}</h1>
+      <h1>{token ? t("Nueva contraseña") : t("Recuperar contraseña")}</h1>
       {done ? (
         <p role="status">
           {token
-            ? "Contraseña actualizada. Vuelve a iniciar sesión."
-            : "Si existe una cuenta con ese correo, recibirás un enlace válido durante 15 minutos."}
+            ? t("Contraseña actualizada. Vuelve a iniciar sesión.")
+            : t("Si existe una cuenta con ese correo, recibirás un enlace válido durante 15 minutos.")}
         </p>
       ) : (
         <>
           {token ? (
             <label>
-              Nueva contraseña
+              {t("Nueva contraseña")}
               <input type="password" autoComplete="new-password" minLength={6} required name="contrasena" />
             </label>
           ) : (
             <label>
-              Correo electrónico
+              {t("Correo electrónico")}
               <input name="correo" type="email" autoComplete="email" required />
             </label>
           )}
           {error && <p role="alert">{error}</p>}
           <button className="accion" disabled={busy}>
-            {busy ? "Procesando…" : token ? "Guardar contraseña" : "Enviar enlace"}
+            {busy ? t("Procesando…") : token ? t("Guardar contraseña") : t("Enviar enlace")}
           </button>
         </>
       )}
-      <Link to="/tienda/login">Volver a iniciar sesión</Link>
+      <Link to="/tienda/login">{t("Volver a iniciar sesión")}</Link>
     </form>
   );
 }

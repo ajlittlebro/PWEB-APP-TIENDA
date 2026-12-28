@@ -92,7 +92,7 @@
 .resumen>*+* {margin-top:.85em}
 .resumen p:not(.border-t) {font-size:.78em}
 .resumen button {width:100%;padding:.88em!important}
-.tienda .mis-pedidos input[type=search] {width:min(90%,320px);margin-bottom:1.4em}
+.tienda .mis-pedidos input[type=search] {display:block;width:min(90%,320px);margin-bottom:1.4em}
 .pedido {margin-bottom:2em}
 .fecha-pedido,.linea-pedido,.detalle-pedido {padding:.8em 4%}
 .fecha-pedido h2 {font-size:1.25em}

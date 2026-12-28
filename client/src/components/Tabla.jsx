@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { flexRender } from "@tanstack/react-table";
@@ -19,7 +20,7 @@ function Tabla({ titulo, crear, table, acciones }) {
         columnas={table.getVisibleLeafColumns().map((columna) => columna.columnDef.header)}
         filas={table.getSortedRowModel().rows.map(celdas)}
       />
-      <div className="registros">
+      <div className="registros" role="region" aria-label={titulo} tabIndex={0}>
         <table>
           <thead>
             {table.getHeaderGroups().map((grupo) => (
@@ -46,7 +47,7 @@ function Tabla({ titulo, crear, table, acciones }) {
             ))}
           </tbody>
         </table>
-        {!table.getRowModel().rows.length && <p>Sin registros.</p>}
+        {!table.getRowModel().rows.length && <p>{t("Sin registros.")}</p>}
       </div>
       <Paginacion pagina={pagination.pageIndex} paginas={table.getPageCount()} ir={table.setPageIndex} />
     </>

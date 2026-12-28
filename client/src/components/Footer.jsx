@@ -1,3 +1,4 @@
+import { t } from "../idioma";
 import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
@@ -14,21 +15,21 @@ function Footer({ logo }) {
     <footer>
       {!demo && (
         <div className="pagos">
-          <img src="/tienda/pagos.jpg" alt="Formas de pago" />
+          <img src="/tienda/pagos.jpg" alt={t("Formas de pago")} />
         </div>
       )}
       <div className="pie">
         <div>
           <section>
-            <strong>Sobre Tienda</strong>
-            <Link to="/tienda/sobrenosotros">Sobre nosotros</Link>
-            <Link to="/tienda/soporte">Soporte</Link>
-            <Link to="/crud/login">{demo ? "Administración de prueba" : "Acceso de empleados"}</Link>
-            {demo && <a href="https://alain-tolentino-portfolio.vercel.app/">Portafolio de Alain Tolentino</a>}
+            <strong>{t("Sobre Tienda")}</strong>
+            <Link to="/tienda/sobrenosotros">{t("Sobre nosotros")}</Link>
+            <Link to="/tienda/soporte">{t("Soporte")}</Link>
+            <Link to="/crud/login">{demo ? t("Administración de prueba") : t("Acceso de empleados")}</Link>
+            {demo && <a href="https://alain-tolentino-portfolio.vercel.app/">{t("Portafolio de Alain Tolentino")}</a>}
           </section>
           {redes.length > 0 && (
             <section>
-              <strong>Síguenos</strong>
+              <strong>{t("Síguenos")}</strong>
               <div className="redes">
                 {redes.map(([label, href, Icon]) => (
                   <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
@@ -41,10 +42,10 @@ function Footer({ logo }) {
         </div>
         <div>
           {logo}
-          <span>© {new Date().getFullYear()} Tienda. {demo ? "Proyecto académico de demostración." : "Todos los derechos reservados."}</span>
+          <span>© {new Date().getFullYear()} {t("Tienda.")} {demo ? t("Proyecto académico de demostración.") : t("Todos los derechos reservados.")}</span>
           <span className="ml-auto">
-            <Link to="/tienda/soporte#privacidad">Política de privacidad</Link>
-            <Link to="/tienda/soporte#terminos">Términos de servicio</Link>
+            <Link to="/tienda/soporte#privacidad">{t("Política de privacidad")}</Link>
+            <Link to="/tienda/soporte#terminos">{t("Términos de servicio")}</Link>
           </span>
         </div>
       </div>

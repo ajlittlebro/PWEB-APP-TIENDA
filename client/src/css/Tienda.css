@@ -99,6 +99,9 @@
 .juegos a>span:not(.sin-imagen) {display:block;font-size:.78em;padding:0 .45em;line-height:1.18;min-height:2.4em;overflow-wrap:anywhere}
 .juegos article>div {gap:.4em;margin-top:auto;padding:.45em .35em}
 .juegos strong {margin-left:auto;font-size:.94em}
+/* German and English prices are longer: they follow the width of the card. */
+:root:not([lang=es]) .juegos article {container-type:inline-size}
+:root:not([lang=es]) .juegos strong {font-size:min(.94em,9cqi);white-space:nowrap}
 .corazon {color:var(--naranja);font-size:1.3em}
 .carrito-rapido {font-size:.85em;color:#f1ecec;min-width:24px;min-height:24px}
 @media(min-width:1051px) and (hover:hover) {
@@ -178,3 +181,16 @@
   .destacados.con-portadas .carrusel .principal img {bottom:51%}
   .destacados.con-portadas .carrusel .lateral img {bottom:54%}
 }
+
+/* Loading: same size as what is about to arrive */
+.hueco {pointer-events:none}
+.juegos .hueco .sin-imagen {display:block;background:#3a3434}
+.juegos .hueco:hover {transform:none}
+.carrusel .hueco {opacity:.45}
+.filtros .hueco {background:#ffffff1f;border-radius:4px}
+
+.idiomas {display:flex;font-size:13px;font-weight:700;border:1px solid #8b8584;border-radius:4em;overflow:hidden}
+.idiomas button {min-width:36px;min-height:28px;padding:0 .5em;color:inherit}
+.tienda .idiomas button[aria-pressed=true] {background:#fff;color:#17120e}
+.admin .idiomas {margin:12px 0;align-self:start;width:max-content}
+.admin .idiomas [aria-pressed=true] {background:#1f1c1d;color:#fff}

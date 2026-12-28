@@ -1,3 +1,4 @@
+import { t } from "../../idioma";
 import Tabla from "../../components/Tabla";
 import {
   useReactTable,
@@ -22,12 +23,12 @@ function Generos() {
 
   const columns = [
     {
-      header: "ID GENERO",
+      header: t("ID GENERO"),
       accessorKey: "id_genero",
     },
     {
-      header: "NOMBRE",
-      accessorKey: "nombre",
+      header: t("NOMBRE"),
+      accessorFn: (row) => t(row.nombre),
     },
   ];
   const [sorting, setSorting] = useState([]);
@@ -53,13 +54,13 @@ function Generos() {
 
   return (
     <Tabla
-      titulo="Géneros"
+      titulo={t("Géneros")}
       crear="/crud/generos/crear"
       table={table}
       acciones={(row) => (
         <td className="acciones">
-          <Link to={"/crud/generos/" + row.original.id_genero}>Editar</Link>
-          <button onClick={() => handleDelete(row.original.id_genero)}>Eliminar</button>
+          <Link to={"/crud/generos/" + row.original.id_genero}>{t("Editar")}</Link>
+          <button onClick={() => handleDelete(row.original.id_genero)}>{t("Eliminar")}</button>
         </td>
       )}
     />

@@ -1,4 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e67e22"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#g)"/><rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff55" stroke-width="2"/>
-<text x="150" y="200" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Neon Drift</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <clipPath id="j9_frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#j9_frame)">
+    <!-- Background: Midnight tarmac navy (NO purple, NO gradients) -->
+    <rect x="0" y="0" width="300" height="400" fill="#0D1520"/>
+
+    <!-- Geometric night skyline towers in steel-blue with synth-equalizer window bars -->
+    <g fill="#1E3A4C">
+      <rect x="10" y="148" width="34" height="120"/>
+      <rect x="52" y="122" width="42" height="146"/>
+      <rect x="102" y="156" width="32" height="112"/>
+      <rect x="142" y="114" width="46" height="154"/>
+      <rect x="196" y="138" width="38" height="130"/>
+      <rect x="242" y="126" width="48" height="142"/>
+    </g>
+    <!-- Rhythmic synth-equalizer window bars in amber & mint-cyan -->
+    <g fill="#F5B841">
+      <rect x="16" y="160" width="22" height="4"/>
+      <rect x="16" y="170" width="22" height="4"/>
+      <rect x="16" y="180" width="22" height="4"/>
+      <rect x="150" y="126" width="30" height="4"/>
+      <rect x="150" y="136" width="30" height="4"/>
+      <rect x="150" y="146" width="30" height="4"/>
+      <rect x="150" y="156" width="30" height="4"/>
+      <rect x="250" y="140" width="32" height="4"/>
+      <rect x="250" y="150" width="32" height="4"/>
+    </g>
+    <g fill="#3DD9C4">
+      <rect x="60" y="136" width="26" height="4"/>
+      <rect x="60" y="146" width="26" height="4"/>
+      <rect x="60" y="156" width="26" height="4"/>
+      <rect x="204" y="152" width="22" height="4"/>
+      <rect x="204" y="162" width="22" height="4"/>
+      <rect x="204" y="172" width="22" height="4"/>
+    </g>
+
+    <!-- Middleground: Elevated curving expressway deck & sodium streetlamps -->
+    <path d="M0 246 C86 218 192 204 300 202 L300 400 L0 400 Z" fill="#162533"/>
+    <!-- Concrete guardrail -->
+    <path d="M0 236 C86 208 192 194 300 192 L300 204 C192 206 86 220 0 248 Z" fill="#3DD9C4" opacity="0.35"/>
+    <path d="M0 246 C86 218 192 204 300 202" fill="none" stroke="#3DD9C4" stroke-width="2.5"/>
+
+    <!-- Sodium-lamp highway posts receding along the curve -->
+    <g stroke="#F5B841" stroke-width="2.5" fill="none">
+      <path d="M36 234 L36 178 L54 178"/>
+      <path d="M114 214 L114 170 L128 170"/>
+      <path d="M190 204 L190 168 L202 168"/>
+      <path d="M256 202 L256 172 L266 172"/>
+    </g>
+    <g fill="#F5B841">
+      <rect x="46" y="176" width="10" height="4"/>
+      <rect x="122" y="168" width="8" height="3.5"/>
+      <rect x="196" y="166" width="7" height="3"/>
+      <rect x="261" y="170" width="6" height="2.5"/>
+    </g>
+
+    <!-- Wet tarmac lane dashes & reflected lamp pools -->
+    <path d="M0 302 C96 266 196 244 300 234" fill="none" stroke="#F5B841" stroke-width="3" stroke-dasharray="16 14" opacity="0.7"/>
+
+    <!-- Foreground: Sweeping mint-cyan drift smoke & coral tail-light ribbon streaks -->
+    <path d="M0 338 C48 336 86 322 126 306 L138 326 C92 346 46 364 0 368 Z" fill="#3DD9C4" opacity="0.28"/>
+    <path d="M0 370 C54 366 102 350 144 330 L152 344 C104 372 52 392 0 396 Z" fill="#3DD9C4" opacity="0.5"/>
+    <!-- Bold coral tail-light light-trails curving from the rear of the drifting car -->
+    <path d="M0 318 C46 312 88 296 122 280 L124 287 C88 304 46 322 0 328 Z" fill="#F25444"/>
+    <path d="M0 334 C46 328 88 312 124 294 L126 300 C88 318 46 336 0 342 Z" fill="#F25444"/>
+
+    <!-- Foreground: Wedge-shaped 80s coupe mid-drift at sharp angle -->
+    <g transform="translate(174 306) rotate(-18)">
+      <!-- Ground shadow -->
+      <polygon points="-92,26 88,26 102,42 -78,42" fill="#080D14"/>
+      <!-- Tires angled in counter-steer -->
+      <rect x="-74" y="12" width="32" height="22" rx="4" fill="#080D14"/>
+      <rect x="38" y="14" width="30" height="20" rx="4" fill="#080D14"/>
+      <!-- Lower chassis body in midnight navy -->
+      <path d="M-88 18 L-84 -10 L-22 -24 L44 -18 L94 0 L90 22 L-82 24 Z" fill="#0D1520"/>
+      <!-- Crisp steel-blue upper flank highlight -->
+      <path d="M-84 -10 L-22 -24 L44 -18 L94 0 L78 4 L-80 2 Z" fill="#1E3A4C"/>
+      <!-- Greenhouse / rear louvred window in mint-cyan -->
+      <polygon points="-46,-14 -16,-26 36,-20 14,-8 -40,-8" fill="#3DD9C4"/>
+      <!-- Louvres across rear glass -->
+      <line x1="-38" y1="-12" x2="-8" y2="-22" stroke="#0D1520" stroke-width="2"/>
+      <line x1="-26" y1="-10" x2="6" y2="-20" stroke="#0D1520" stroke-width="2"/>
+      <line x1="-12" y1="-9" x2="20" y2="-18" stroke="#0D1520" stroke-width="2"/>
+      <!-- Crisp mint edge highlight along roofline & side skirt -->
+      <line x1="-82" y1="6" x2="90" y2="8" stroke="#3DD9C4" stroke-width="2.5"/>
+      <!-- Glowing twin coral tail-lights on rear deck -->
+      <rect x="-86" y="-4" width="16" height="8" rx="1" fill="#F25444"/>
+      <rect x="-84" y="-2" width="6" height="4" fill="#F5B841"/>
+      <!-- Amber headlight beam cutting forward-right -->
+      <polygon points="94,0 166,-18 168,14 92,14" fill="#F5B841" opacity="0.28"/>
+      <rect x="86" y="0" width="8" height="6" fill="#F5B841"/>
+    </g>
+
+    <!-- Title: Retro-futuristic flat skewed typography in upper sky -->
+    <g transform="skewX(-12)">
+      <text x="36" y="64" font-family="'Trebuchet MS', 'Arial Black', sans-serif" font-weight="900" font-size="54" fill="#3DD9C4" letter-spacing="4" textLength="222" lengthAdjust="spacingAndGlyphs">NEON</text>
+      <!-- Sharp speed-cut lines slicing horizontally across NEON -->
+      <line x1="28" y1="44" x2="274" y2="44" stroke="#0D1520" stroke-width="2.5"/>
+      <line x1="28" y1="54" x2="274" y2="54" stroke="#0D1520" stroke-width="2"/>
+      <!-- DRIFT in coral-red right beneath -->
+      <text x="64" y="106" font-family="Impact, 'Arial Black', sans-serif" font-size="46" fill="#F25444" letter-spacing="6" textLength="208" lengthAdjust="spacingAndGlyphs">DRIFT</text>
+    </g>
+  </g>
+</svg>

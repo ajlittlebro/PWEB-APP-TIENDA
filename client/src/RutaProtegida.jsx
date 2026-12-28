@@ -1,3 +1,4 @@
+import { t } from "./idioma";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { UseAuth } from "./context/AuthContext";
 
@@ -5,7 +6,7 @@ function RutaProtegida() {
   const { loading, isAuthenticated } = UseAuth();
   const { pathname } = useLocation();
 
-  if (loading) return <p>Cargando...</p>;
+  if (loading) return <p>{t("Cargando...")}</p>;
   if (!isAuthenticated)
     return (
       <Navigate

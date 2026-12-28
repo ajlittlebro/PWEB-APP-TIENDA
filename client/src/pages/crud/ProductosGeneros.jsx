@@ -1,3 +1,4 @@
+import { FECHA_HORA, t } from "../../idioma";
 import Tabla from "../../components/Tabla";
 import {
   useReactTable,
@@ -22,33 +23,33 @@ function ProductosGeneros() {
 
   const columns = [
     {
-      header: "ID PRODUCTO",
+      header: t("ID PRODUCTO"),
       accessorKey: "id_producto",
     },
     {
-      header: "PRODUCTO",
+      header: t("PRODUCTO"),
       accessorKey: "nombre_producto",
     },
     {
-      header: "ID GENERO",
+      header: t("ID GENERO"),
       accessorKey: "id_genero",
     },
     {
-      header: "GENERO",
-      accessorKey: "nombre_genero",
+      header: t("GENERO"),
+      accessorFn: (row) => t(row.nombre_genero),
     },
     {
-      header: "CREADO",
+      header: t("CREADO"),
       accessorKey: "creadaEn",
       cell: (info) => {
-        return dayjs(info.getValue()).format("MMM D, YYYY h:mm A");
+        return dayjs(info.getValue()).format(FECHA_HORA);
       },
     },
     {
-      header: "ACTUALIZADO",
+      header: t("ACTUALIZADO"),
       accessorKey: "actualizadoEn",
       cell: (info) => {
-        return dayjs(info.getValue()).format("MMM D, YYYY h:mm A");
+        return dayjs(info.getValue()).format(FECHA_HORA);
       },
     },
   ];
@@ -75,16 +76,16 @@ function ProductosGeneros() {
 
   return (
     <Tabla
-      titulo="Géneros de productos"
+      titulo={t("Géneros de productos")}
       crear="/crud/productosgeneros/crear"
       table={table}
       acciones={(row) => (
         <td className="acciones">
           <Link to={`/crud/productosgeneros/${row.original.id_producto}/${row.original.id_genero}`}>
-            Editar
+            {t("Editar")}
           </Link>
           <button onClick={() => handleDelete(row.original.id_producto, row.original.id_genero)}>
-            Eliminar
+            {t("Eliminar")}
           </button>
         </td>
       )}

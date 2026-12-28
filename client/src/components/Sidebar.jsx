@@ -1,4 +1,6 @@
+import { t } from "../idioma";
 import AvisoDemo from "./AvisoDemo";
+import Idiomas from "./Idiomas";
 import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { Navigate, NavLink, Link, Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -22,20 +24,20 @@ import {
 import { UseAuth } from "../context/AuthContext";
 
 const secciones = {
-  dashboard: "Dashboard",
-  usuarios: "Usuarios",
-  productos: "Inventario",
-  generos: "Géneros",
-  cuentas: "Cuentas",
-  noticias: "Noticias",
-  ventas: "Ventas",
-  metodos: "Métodos de pago",
-  imagenes: "Imágenes",
-  domicilios: "Domicilios",
-  plataformas: "Plataformas",
-  productosgeneros: "Géneros de productos",
-  editoras: "Editoras",
-  desarrolladores: "Desarrolladores",
+  dashboard: t("Dashboard"),
+  usuarios: t("Usuarios"),
+  productos: t("Inventario"),
+  generos: t("Géneros"),
+  cuentas: t("Cuentas"),
+  noticias: t("Noticias"),
+  ventas: t("Ventas"),
+  metodos: t("Métodos de pago"),
+  imagenes: t("Imágenes"),
+  domicilios: t("Domicilios"),
+  plataformas: t("Plataformas"),
+  productosgeneros: t("Géneros de productos"),
+  editoras: t("Editoras"),
+  desarrolladores: t("Desarrolladores"),
 };
 
 const iconos = [
@@ -77,11 +79,12 @@ function Sidebar({ tablas }) {
           })}
           <Link to="/tienda/catalogo">
             <FaStore />
-            Volver a la tienda
+            {t("Volver a la tienda")}
           </Link>
         </nav>
-        <NavLink to="/crud/perfil">Cuenta</NavLink>
-        <button onClick={logout}>Cerrar sesión</button>
+        <NavLink to="/crud/perfil">{t("Cuenta")}</NavLink>
+        <button onClick={logout}>{t("Cerrar sesión")}</button>
+        <Idiomas />
       </aside>
       <main className={id ? "edicion" : ruta === "perfil" ? "perfil" : ""}>
         <AvisoDemo admin />
@@ -98,7 +101,7 @@ function Sidebar({ tablas }) {
               ref={(d) => d && !d.open && d.showModal()}
               onClose={() => navigate("/crud/" + ruta)}
             >
-              <Link className="cerrar" aria-label="Volver a la tabla" to={"/crud/" + ruta}>
+              <Link className="cerrar" aria-label={t("Volver a la tabla")} to={"/crud/" + ruta}>
                 ×
               </Link>
               <h1>{secciones[ruta]}</h1>

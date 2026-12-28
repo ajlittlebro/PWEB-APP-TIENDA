@@ -1,3 +1,4 @@
+import { precio, t } from "../../idioma";
 import { useEffect, useState } from "react";
 import { getProductosRequest } from "../../api/productos";
 import { usePlataformas } from "../../context/PlataformasContext.js";
@@ -18,10 +19,11 @@ function Catalogo() {
   const { user } = UseAuth();
   const navigate = useNavigate();
   const [clasificacion, setClasificacion] = useState("");
-  const [mensaje, setMensaje] = useState("Cargando catálogo...");
+  const [mensaje, setMensaje] = useState(t("Cargando catálogo..."));
   const agregar = (accion, id) =>
     user ? accion(id) : navigate("/tienda/login", { state: { desde: "/tienda/catalogo/producto/" + id } });
   const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
   const [filtroPrecioMin, setFiltroPrecioMin] = useState("");
   const [filtroPrecioMax, setFiltroPrecioMax] = useState("");
   const [filtroPlataformas, setFiltroPlataformas] = useState([]);
@@ -46,7 +48,10 @@ function Catalogo() {
         }
       })
       .catch(() => {
-        if (active) setMensaje("No se pudo cargar el catálogo. Comprueba la conexión con la API.");
+        if (active) setMensaje(t("No se pudo cargar el catálogo. Comprueba la conexión con la API."));
+      })
+      .finally(() => {
+        if (active) setCargando(false);
       });
     return () => {
       active = false;
@@ -192,9 +197,8 @@ function Catalogo() {
         productosGeneros
           .filter((pg) => pg.id_producto === producto.id_producto)
           .some((pg) =>
-            generos
-              .find((genero) => genero.id_genero === pg.id_genero)
-              ?.nombre.toLowerCase()
+            t(generos.find((genero) => genero.id_genero === pg.id_genero)?.nombre)
+              ?.toLowerCase()
               .includes(filtroNombreGenero.toLowerCase()),
           );
 
@@ -222,13 +226,13 @@ function Catalogo() {
   }));
   const generosFiltro = generos.map(({ id_genero: id, nombre }) => ({
     id,
-    nombre,
+    nombre: t(nombre),
     cantidad: productosGeneros.filter((pg) => pg.id_genero === id).length,
   }));
   const filtros = [
     [filtroNombre, () => setFiltroNombre("")],
-    [filtroPrecioMin && "Desde $" + filtroPrecioMin, () => setFiltroPrecioMin("")],
-    [filtroPrecioMax && "Hasta $" + filtroPrecioMax, () => setFiltroPrecioMax("")],
+    [filtroPrecioMin && t("Desde {precio}", { precio: precio(filtroPrecioMin) }), () => setFiltroPrecioMin("")],
+    [filtroPrecioMax && t("Hasta {precio}", { precio: precio(filtroPrecioMax) }), () => setFiltroPrecioMax("")],
     [filtroNombrePlataforma, () => setFiltroNombrePlataforma("")],
     [filtroNombreGenero, () => setFiltroNombreGenero("")],
     [clasificacion, () => setClasificacion("")],
@@ -242,7 +246,7 @@ function Catalogo() {
 
   return (
     <>
-      {productos.length > 0 && (
+      {(cargando || productos.length > 0) && (
         <Destacados
           productos={destacados}
           agregar={(id) => agregar(addToCarritoItem, id)}
@@ -252,63 +256,65 @@ function Catalogo() {
       <div id="catalogo">
         <aside className="filtros">
           <section>
-            <h3>Nombre del producto</h3>
+            <h3>{t("Nombre del producto")}</h3>
             <input
               type="search"
-              aria-label="Nombre del producto"
+              aria-label={t("Nombre del producto")}
               value={filtroNombre}
               onChange={handleNombreChange}
-              placeholder="Buscar"
+              placeholder={t("Buscar")}
             />
           </section>
           <section>
-            <h3>Precio (MXN)</h3>
+            <h3>{t("Precio (MXN)")}</h3>
             <div className="rango">
               <input
-                aria-label="Precio mínimo"
+                aria-label={t("Precio mínimo")}
                 type="number"
                 min="0"
-                placeholder="Mín."
+                placeholder={t("Mín.")}
                 value={filtroPrecioMin}
                 onChange={handlePrecioMinChange}
               />
               –{" "}
               <input
-                aria-label="Precio máximo"
+                aria-label={t("Precio máximo")}
                 type="number"
                 min="0"
-                placeholder="Máx."
+                placeholder={t("Máx.")}
                 value={filtroPrecioMax}
                 onChange={handlePrecioMaxChange}
               />
             </div>
           </section>
           <Filtro
-            titulo="Plataforma"
+            titulo={t("Plataforma")}
             opciones={plataformasFiltro}
             seleccion={filtroPlataformas}
             buscar={filtroNombrePlataforma}
             cambiar={handleNombrePlataformaChange}
             marcar={handlePlataformaChange}
             limite={3}
+            cargando={cargando}
           />
           <Filtro
-            titulo="Género"
+            titulo={t("Género")}
             opciones={generosFiltro}
             seleccion={filtroGeneros}
             buscar={filtroNombreGenero}
             cambiar={handleNombreGeneroChange}
             marcar={handleGeneroChange}
             limite={6}
+            cargando={cargando}
           />
           <section>
-            <h3>Clasificación</h3>
+            <h3>{t("Clasificación")}</h3>
             <select
-              aria-label="Clasificación"
+              aria-label={t("Clasificación")}
               value={clasificacion}
               onChange={(e) => setClasificacion(e.target.value)}
             >
-              <option value="">Todas</option>
+              <option value="">{t("Todas")}</option>
               {[...new Set(productos.map((p) => p.clasificacion))].map((c) => (
                 <option key={c}>{c}</option>
               ))}
@@ -323,36 +329,56 @@ function Catalogo() {
                 <FaTimes />
               </button>
             ))}
-            <button onClick={handleRestablecerFiltros}>Restablecer todos los filtros</button>
+            <button onClick={handleRestablecerFiltros}>{t("Restablecer todos los filtros")}</button>
           </div>
           <div className="orden">
-            <span aria-live="polite">Resultados encontrados: {visibles.length}</span>
+            <span aria-live="polite">{t("Resultados encontrados:")} {visibles.length}</span>
             <label>
               <FaFilter />
-              <select aria-label="Ordenar por" value={ordenSeleccionado} onChange={handleOrdenChange}>
-                <option value="precioAsc">Precio: de bajo a alto</option>
-                <option value="precioDesc">Precio: de alto a bajo</option>
-                <option value="fechaReciente">Fecha: el más reciente primero</option>
-                <option value="fechaAntigua">Fecha: el más antiguo primero</option>
-                <option value="nombreAZ">Título: A-Z</option>
-                <option value="nombreZA">Título: Z-A</option>
+              <select aria-label={t("Ordenar por")} value={ordenSeleccionado} onChange={handleOrdenChange}>
+                <option value="precioAsc">{t("Precio: de bajo a alto")}</option>
+                <option value="precioDesc">{t("Precio: de alto a bajo")}</option>
+                <option value="fechaReciente">{t("Fecha: el más reciente primero")}</option>
+                <option value="fechaAntigua">{t("Fecha: el más antiguo primero")}</option>
+                <option value="nombreAZ">{t("Título: A-Z")}</option>
+                <option value="nombreZA">{t("Título: Z-A")}</option>
               </select>
             </label>
           </div>
-          {mensaje || (!visibles.length && <p>Sin resultados. Prueba otros filtros.</p>)}
+          {cargando ? (
+            <p className="sr-only" role="status">
+              {mensaje}
+            </p>
+          ) : (
+            mensaje || (!visibles.length && <p>{t("Sin resultados. Prueba otros filtros.")}</p>)
+          )}
           <div className="juegos">
+            {/* Same size as the games, so that nothing moves when they arrive. */}
+            {cargando &&
+              Array.from({ length: 10 }, (_, i) => (
+                <article className="hueco" key={i} aria-hidden="true">
+                  <a>
+                    <span className="sin-imagen" />
+                    <small>&nbsp;</small>
+                    <span>&nbsp;</span>
+                  </a>
+                  <div>
+                    <strong>&nbsp;</strong>
+                  </div>
+                </article>
+              ))}
             {visibles.map((p) => (
               <article key={p.id_producto}>
                 <Link to={"/tienda/catalogo/producto/" + p.id_producto}>
                   <Portada src={p.imagen} alt={p.nombre} />
-                  <small>{p.existencia ? "JUEGO FÍSICO" : "AGOTADO"}</small>
+                  <small>{p.existencia ? t("JUEGO FÍSICO") : t("AGOTADO")}</small>
                   <span title={p.nombre + " · " + p.nombre_plataforma}>{p.nombre}</span>
                 </Link>
                 <div>
                   <button
                     className="corazon"
-                    title="Añadir a la lista de deseos"
-                    aria-label={"Añadir a deseos " + p.nombre}
+                    title={t("Añadir a la lista de deseos")}
+                    aria-label={t("Añadir a deseos ") + p.nombre}
                     onClick={() => agregar(handleAddToWishlist, p.id_producto)}
                   >
                     <FaRegHeart />
@@ -360,13 +386,13 @@ function Catalogo() {
                   <button
                     className="carrito-rapido"
                     disabled={!p.existencia}
-                    title="Añadir al carrito"
-                    aria-label={"Añadir al carrito " + p.nombre}
+                    title={t("Añadir al carrito")}
+                    aria-label={t("Añadir al carrito ") + p.nombre}
                     onClick={() => agregar(addToCarritoItem, p.id_producto)}
                   >
                     <FaShoppingCart />
                   </button>
-                  <strong>${p.precio}</strong>
+                  <strong>{precio(p.precio)}</strong>
                 </div>
               </article>
             ))}
