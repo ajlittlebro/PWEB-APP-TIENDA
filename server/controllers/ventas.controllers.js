@@ -1,4 +1,8 @@
 import { pool } from "../db.js";
+import { demo } from "../demo/mode.js";
+
+// The demo shows the latest orders only, whatever the number of visitors.
+const LATEST = "AND v.id_venta IN (SELECT id_venta FROM (SELECT id_venta FROM ventas ORDER BY id_venta DESC LIMIT 100) latest)";
 
 export const createVenta = async (req, res) => {
   const { id_metodo, envio, calle, numcasa, colonia, ciudad, provincia, cp, productos } = req.body;
@@ -10,7 +14,7 @@ export const createVenta = async (req, res) => {
     await conexion.beginTransaction();
 
     const [metodos] = await conexion.query(
-      "SELECT id_metodo FROM metododepago WHERE id_metodo = ? FOR SHARE", [id_metodo]
+      "SELECT id_metodo FROM metododepago WHERE id_metodo = ? FOR UPDATE", [id_metodo]
     );
     const [carrito] = await conexion.query(
       `SELECT c.id_producto, c.cantidad, p.precio, p.existencia, p.estado
@@ -47,7 +51,11 @@ export const createVenta = async (req, res) => {
       "INSERT INTO envios (id_venta, envio, entrega) VALUES (?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY))",
       [venta.insertId, envio, envio === "Exprés" ? 2 : 5]
     );
-    await conexion.query("DELETE FROM carrito WHERE id_usuario = ?", [id]);
+    // Only what was bought: another tab may have added a game in the meantime.
+    await conexion.query("DELETE FROM carrito WHERE id_usuario = ? AND id_producto IN (?)", [
+      id,
+      carrito.map((item) => item.id_producto),
+    ]);
     await conexion.commit();
     res.status(201).json({ id_venta: venta.insertId });
   } catch (error) {
@@ -69,7 +77,7 @@ const consultarVentas = async (res, id) => {
        JOIN productos p ON p.id_producto = d.id_producto
        JOIN plataformas pl ON pl.id_plataforma = p.id_plataforma
        LEFT JOIN envios e ON e.id_venta = v.id_venta
-       WHERE ? IS NULL OR v.id_usuario = ?
+       WHERE (? IS NULL OR v.id_usuario = ?) ${demo && !id ? LATEST : ""}
        ORDER BY v.id_venta DESC, d.id_producto`, [id, id]
     );
     const ventas = new Map();

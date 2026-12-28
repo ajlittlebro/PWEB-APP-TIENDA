@@ -5,14 +5,15 @@ import { migrate } from "../server/migrate.js";
 import fs from "node:fs";
 import path from "node:path";
 import bcrypt from "bcryptjs";
+import { randomUUID } from "node:crypto";
 import { createPool } from "mysql2/promise";
+import { databaseName, databaseOptions } from "../server/database-options.js";
+import { demo } from "../server/demo/mode.js";
 
 const connectionPool = createPool({
-  host: process.argv.includes("--docker") ? "127.0.0.1" : process.env.DB_HOST,
-  port: process.argv.includes("--docker") ? 3307 : Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+  ...databaseOptions,
+  ...(process.argv.includes("--docker") && { host: "127.0.0.1", port: 3307 }),
+  database: databaseName,
 });
 
 const FRONT = "";
@@ -96,7 +97,7 @@ const productos = [
     "Acción y sigilo en una ciudad futurista con parkour fluido.",
   ],
   [
-    "Champions League Manager",
+    "Club Manager Pro",
     799,
     1,
     3,
@@ -164,8 +165,9 @@ ${texto}</svg>`;
 const publicDir = path.resolve("client/public/portadas");
 fs.mkdirSync(publicDir, { recursive: true });
 
-const adminCorreo = process.env.SEED_ADMIN_EMAIL || "admin@tienda.local";
-const adminPass = process.env.SEED_ADMIN_PASSWORD;
+const adminCorreo = demo ? "administracion@demo.invalid" : process.env.SEED_ADMIN_EMAIL || "admin@tienda.local";
+// Nobody signs in with a password in the demo.
+const adminPass = demo ? randomUUID() : process.env.SEED_ADMIN_PASSWORD;
 if (!adminPass) throw new Error("Falta SEED_ADMIN_PASSWORD en .env");
 
 const pool = await connectionPool.getConnection();

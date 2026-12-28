@@ -1,3 +1,4 @@
+import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { flexRender } from "@tanstack/react-table";
 import Herramientas, { Paginacion } from "./Herramientas";
@@ -40,7 +41,7 @@ function Tabla({ titulo, crear, table, acciones }) {
                 {celdas(row).map((dato, i) => (
                   <td key={i}>{dato}</td>
                 ))}
-                {acciones(row)}
+                {!demo && acciones(row)}
               </tr>
             ))}
           </tbody>

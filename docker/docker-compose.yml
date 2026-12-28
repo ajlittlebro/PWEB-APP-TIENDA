@@ -8,6 +8,7 @@ services:
     container_name: tienda-mysql
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: tienda-db
     ports:
       - "127.0.0.1:3307:3306"
     volumes:

@@ -1,3 +1,4 @@
+import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
@@ -8,7 +9,7 @@ export default function Herramientas({ titulo, crear, columnas, filas, filtro, c
     <>
       <h1>{titulo}</h1>
       <div className="herramientas">
-        {typeof crear === "string" ? <Link to={crear}>Crear</Link> : crear}
+        {!demo && (typeof crear === "string" ? <Link to={crear}>Crear</Link> : crear)}
         <Reporte titulo={titulo} columnas={columnas} filas={filas} />
         <label>
           Mostrar

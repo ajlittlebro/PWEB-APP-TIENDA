@@ -1,3 +1,5 @@
+import AvisoDemo from "./AvisoDemo";
+import { demo } from "../demo";
 import { NavLink, Outlet, Link, useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { FaGamepad, FaSearch } from "react-icons/fa";
@@ -26,6 +28,7 @@ function Navbar() {
 
   return (
     <div className="tienda">
+      <AvisoDemo />
       <header className="cabecera">
         <div>
           <Logo />
@@ -39,7 +42,7 @@ function Navbar() {
             <Link to="/tienda/wishlist">Lista de deseos</Link>
             <Link to="/tienda/carrito">Carrito</Link>
             {user?.id_rol === 1 && <Link to="/crud/dashboard">Administración</Link>}
-            {user ? <button onClick={logout}>Cerrar sesión</button> : <Link to="/tienda/login">Iniciar sesión / Registrarse</Link>}
+            {user ? <button onClick={logout}>Cerrar sesión</button> : <Link to="/tienda/login">{demo ? "Entrar" : "Iniciar sesión / Registrarse"}</Link>}
           </nav>
         </div>
       </header>

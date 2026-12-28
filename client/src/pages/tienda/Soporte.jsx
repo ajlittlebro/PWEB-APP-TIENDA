@@ -1,3 +1,4 @@
+import { demo } from "../../demo";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -5,7 +6,7 @@ const preguntas = [
   [
     "pedido",
     "¿Cómo puedo ver los detalles de mi pedido?",
-    "Inicia sesión y abre Pedidos. Busca el título o número de pedido y selecciona Ver detalles para consultar el envío, el domicilio y el total.",
+    (demo ? "Entra como cliente de prueba y abre Pedidos." : "Inicia sesión y abre Pedidos.") + " Busca el título o número de pedido y selecciona Ver detalles para consultar el envío, el domicilio y el total.",
   ],
   [
     "devolucion",
@@ -32,7 +33,11 @@ const preguntas = [
     "Términos de servicio",
     "Este proyecto académico permite simular compras en pesos mexicanos. Las fechas y existencias son ilustrativas. Ningún pedido genera una obligación de pago.",
   ],
-];
+].filter(([id]) => !demo || !["clave", "contacto"].includes(id));
+
+if (demo)
+  preguntas.find(([id]) => id === "privacidad")[2] =
+    "La demostración no pide nombre, correo, contraseña ni dirección. Al entrar se crea un visitante ficticio y una cookie de sesión, necesaria para reconocer tu visita: carrito, lista de deseos, pedidos o vista de administración. Caduca a las 24 horas. Los pedidos de prueba aparecen en la administración con el nombre ficticio. Una limpieza diaria borra los visitantes de más de 24 horas con todos sus datos. No hay publicidad ni seguimiento. El alojamiento (Vercel y TiDB Cloud) procesa datos técnicos de conexión, como la dirección IP, para servir la página.";
 
 function Soporte() {
   const { hash } = useLocation();
@@ -82,6 +87,13 @@ function Soporte() {
           <details id={id} key={id} open={!hash && i === 0}>
             <summary>{pregunta}</summary>
             <p>{respuesta}</p>
+            {demo && id === "privacidad" && (
+              <p>
+                <a className="underline" href="https://alain-tolentino-portfolio.vercel.app/en/privacy/">
+                  Responsable y derechos: política de privacidad del portafolio (en inglés)
+                </a>
+              </p>
+            )}
           </details>
         ))}
       </div>

@@ -44,7 +44,7 @@
 .pie>div {display:flex;gap:3em;font-size:.84em}
 .pie>div:last-child {align-items:flex-end;gap:1em;font-size:.75em}
 .pie strong {display:block;font-size:1.15em;margin-bottom:.75em}
-.pie a:not(.logo) {display:block;margin-top:.35em}
+.pie a:not(.logo) {display:block;margin-top:.35em;min-height:24px}
 .redes {display:flex;gap:.45em;font-size:1.35em}
 .destacados {display:grid;grid-template-columns:36.8% 63.2%;margin-bottom:4%;align-items:flex-end}
 .introduccion {align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-right:3%;line-height:1.36;font-size:1.08em}
@@ -78,7 +78,7 @@
 .filtros label {display:flex;gap:.5em;align-items:center;margin-top:.6em;overflow-wrap:anywhere}
 .filtros input[type=checkbox] {width:1em;height:1em;flex:none}
 .filtros small {margin-left:auto;color:#dfcdfa}
-.filtros button {margin-top:.55em;color:#ffbb70;font-weight:600}
+.filtros button {margin-top:.55em;color:#ffd9ad;font-weight:600}
 .rango {display:flex;align-items:center;gap:.4em}
 .rango input {appearance:textfield;padding-inline:.6em!important}
 .rango input::-webkit-inner-spin-button {appearance:none}
@@ -100,7 +100,7 @@
 .juegos article>div {gap:.4em;margin-top:auto;padding:.45em .35em}
 .juegos strong {margin-left:auto;font-size:.94em}
 .corazon {color:var(--naranja);font-size:1.3em}
-.carrito-rapido {font-size:.85em;color:#f1ecec}
+.carrito-rapido {font-size:.85em;color:#f1ecec;min-width:24px;min-height:24px}
 @media(min-width:1051px) and (hover:hover) {
   .carrito-rapido {opacity:0}
   .juegos article:is(:hover,:focus-within) .carrito-rapido {opacity:1}
@@ -164,4 +164,17 @@
   .tienda .menu a {border:0;padding:0;text-align:center;min-height:28px}
   .tienda .menu a.active::after {bottom:0;height:3px}
   .carrusel .anadir,.carrusel .principal .anadir {font-size:11px;min-height:34px;padding:7px 4px}
+}
+
+/* Public demo */
+.aviso-demo {background:#ffd9a8;color:#2a1a05;text-align:center;padding:.6em 1.2em;font-size:14px;line-height:1.4}
+.admin .aviso-demo {display:block;position:static;height:auto;border:0;text-align:left;border-radius:7px;margin-bottom:14px;overflow:visible}
+.cuenta .accion small {display:block;font-weight:400;font-size:.82em;opacity:.9}
+.destacados.con-portadas .carrusel article img {border-radius:10px;width:auto;max-width:78%}
+.destacados.con-portadas .carrusel .principal img {bottom:44%;height:auto;aspect-ratio:3/4;width:58%}
+.admin .perfil:has(.aviso-demo) {grid-template-rows:auto 1fr}
+.destacados.con-portadas .carrusel .lateral img {bottom:49%;height:auto;aspect-ratio:3/4;width:62%}
+@media (max-width:760px) {
+  .destacados.con-portadas .carrusel .principal img {bottom:51%}
+  .destacados.con-portadas .carrusel .lateral img {bottom:54%}
 }

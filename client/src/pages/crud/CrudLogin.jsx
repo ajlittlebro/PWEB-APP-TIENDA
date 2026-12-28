@@ -1,6 +1,7 @@
+import { demo } from "../../demo";
 import { useForm } from "react-hook-form";
 import { UseAuth } from "../../context/AuthContext";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 
 function Login() {
@@ -16,9 +17,11 @@ function Login() {
   });
 
   useEffect(() => {
-    if (isAuthenticated)
+    if (isAuthenticated && (!demo || user?.id_rol === 1))
       navigate(user?.id_rol === 1 ? "/crud/dashboard" : "/tienda/catalogo", { replace: true });
   }, [isAuthenticated, navigate, user?.id_rol]);
+
+  if (demo) return <Navigate to="/tienda/login" state={{ admin: true }} replace />;
 
   return (
     <div className="entrada">

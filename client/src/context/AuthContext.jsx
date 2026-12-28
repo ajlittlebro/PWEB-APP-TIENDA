@@ -4,6 +4,7 @@ import { Fragment, createContext, useContext, useEffect, useState } from "react"
 import {
   crearUsuarioRequest,
   loginRequest,
+  entrarDemoRequest,
   verifyTokenRequest,
   logoutRequest,
   updateCuentaRequest,
@@ -37,6 +38,7 @@ export const AuthProvider = ({ children }) => {
   };
   const signup = (datos) => autenticar(crearUsuarioRequest, datos);
   const signin = (datos) => autenticar(loginRequest, datos);
+  const entrarDemo = (tipo) => autenticar(entrarDemoRequest, tipo);
 
   const updateCuenta = async (datos) => {
     try {
@@ -114,6 +116,7 @@ export const AuthProvider = ({ children }) => {
         deleteCuenta,
         signup,
         signin,
+        entrarDemo,
         logout,
         loading,
         user,

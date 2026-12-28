@@ -36,7 +36,7 @@ MySQL listens on 127.0.0.1 port 3307, the API on port 4000 and Vite on port 5173
 
 ### Existing MySQL 8 installation
 
-For a fresh database, open the MySQL console from the project root and run `source server/sql/BDD.sql` once. Set DB_PORT to the actual database port. Use `npm run db:init` once for sample data on an empty database. Start the API with `npm start` and Vite with `npm run dev --prefix client` in a second terminal. The API initializes missing columns, role IDs 1 and 2, recovery and shipping tables. It needs permission to perform those schema changes.
+Set DB_PORT to the actual database port and run `npm run db:setup`. It creates the database, the tables and, if the store is empty, the sample data. Running it again changes nothing. Start the API with `npm start` and Vite with `npm run dev --prefix client` in a second terminal. The API initializes missing columns, role IDs 1 and 2, recovery and shipping tables. It needs permission to perform those schema changes.
 
 ## Checks
 
@@ -58,7 +58,20 @@ For a manual check, open [API health](http://localhost:4000/api/ping) and the [c
 - Set all three CLOUDINARY variables for cloud storage. Otherwise persist upload/imagenes on disk.
 - The frontend reads client/.env.example at setup time only if copied to client/.env. Configure VITE_SUPPORT_EMAIL and the optional social links with real contact details. Empty entries are hidden.
 - Serve client/dist with history fallback to index.html. Proxy /api and /imagenes to Express on the same origin or set VITE_API_URL at build time. Keep NODE_ENV=production behind HTTPS. Do not expose the database or include administrative credentials in a public deployment.
-- This is a portfolio project. Before opening public access, review account abuse controls, backups, media rights and external service quotas.
+- This is a portfolio project. Before opening public access with real accounts, review account abuse controls, backups, media rights and external service quotas.
+
+## Public demo
+
+`DEMO_MODE=true` on the server and `VITE_DEMO=true` in the frontend build turn the store into a demo without accounts:
+
+- One click creates a temporary fictitious customer with a cart, a wish list and simulated orders of their own. Nobody types a name, an email, a password or an address.
+- A second button opens the administration panel in read-only mode.
+- The API refuses every change that is not on a short list ([server/demo](server/demo/index.js)).
+- Visitors older than 24 hours are removed with their orders once a day or when the next visitor enters. The stock is refilled.
+
+[vercel.json](vercel.json) and [api/index.js](api/index.js) run the frontend and the API on one Vercel domain with a TiDB Cloud Starter database. The build prepares the database. Its connection comes from the variables of the TiDB integration (TIDB_HOST, TIDB_PORT, TIDB_USER, TIDB_PASSWORD, TIDB_DATABASE) or from DB_HOST, DB_PORT, DB_USER, DB_PASSWORD and DB_NAME. Set DB_SSL=true for hosted databases.
+
+`integration/demo.test.js` checks the demo against an empty MySQL or TiDB database.
 
 ## Author
 

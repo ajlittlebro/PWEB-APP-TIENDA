@@ -1,3 +1,4 @@
+import { demo } from "../../demo";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaUsers, FaDollarSign, FaCheck, FaShoppingBag } from "react-icons/fa";
@@ -66,7 +67,7 @@ function Dashboard() {
         <summary>Inventario por reponer</summary>
         {!productos.some((p) => p.existencia <= 5) && <p>Todos los juegos tienen más de cinco unidades.</p>}
         {productos.filter((p) => p.existencia <= 5).map((p) => (
-          <Link key={p.id_producto} to={"/crud/productos/" + p.id_producto}>
+          <Link key={p.id_producto} to={demo ? "/crud/productos" : "/crud/productos/" + p.id_producto}>
             {p.nombre} · {p.nombre_plataforma} · {p.existencia} unidades
           </Link>
         ))}

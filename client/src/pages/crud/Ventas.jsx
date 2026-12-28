@@ -1,3 +1,4 @@
+import { demo } from "../../demo";
 import Listado from "../../components/Listado";
 import { useState, useEffect } from "react";
 import dayjs from "dayjs";
@@ -49,7 +50,7 @@ function Ventas() {
               </details>
             </td>
             <td>{v.metodo}</td><td>{fila[4]}</td><td>{fila[5]}</td>
-            <td>{v.estado ? <select aria-label={"Estado del pedido " + v.id_venta} className="border p-2 rounded" value={v.estado}
+            <td>{v.estado && demo ? v.estado : v.estado ? <select aria-label={"Estado del pedido " + v.id_venta} className="border p-2 rounded" value={v.estado}
               onChange={(e) => actualizar(v.id_venta, e.target.value)}>
               <option>En preparación</option><option>Enviado</option><option>Entregado</option>
             </select> : "Registrado"}</td>

@@ -16,7 +16,7 @@
 .admin aside nav { flex: 1; }
 .admin aside nav a { display: flex; gap: 9px; align-items: center; padding: 0 12px; color: #444; min-height: clamp(38px, 3vw, 52px); }
 .admin aside svg { color: #868686; font-size: 13px; flex-shrink: 0; }
-.admin aside a:hover, .admin aside button:hover, .admin aside .active { background: #e3f5fd; color: #1379b0; }
+.admin aside a:hover, .admin aside button:hover, .admin aside .active { background: #e3f5fd; color: #0d6291; }
 .admin aside > :is(a, button) { text-align: center; padding: 6px; border-top: 1px solid #ddd; }
 .admin main { min-width: 0; padding: 1.35vw 1.85vw 36px; }
 .admin h1 { margin-bottom: 6px; }

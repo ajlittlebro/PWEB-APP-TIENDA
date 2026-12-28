@@ -1,6 +1,7 @@
+import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { UseAuth } from "../context/AuthContext";
 
 function CambioCuenta({ campo, titulo }) {
@@ -17,6 +18,8 @@ function CambioCuenta({ campo, titulo }) {
       if (await deleteCuenta(data)) navigate("/tienda/catalogo", { replace: true });
     } else if (await updateCuenta(data)) navigate("/tienda/cuenta");
   });
+
+  if (demo) return <Navigate to="/tienda/cuenta" replace />;
 
   return (
     <form className="cuenta space-y-5" onSubmit={onSubmit}>

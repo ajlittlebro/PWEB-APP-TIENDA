@@ -1,3 +1,4 @@
+import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -10,7 +11,7 @@ function Destacados({ productos, agregar, restablecer }) {
   const posiciones = n === 1 ? [1] : n === 2 ? [0, 1] : [0, 1, 2];
 
   return (
-    <section className="destacados">
+    <section className={demo ? "destacados con-portadas" : "destacados"}>
       <div className="introduccion">
         <h1>
           Descubre la <br />
@@ -37,7 +38,7 @@ function Destacados({ productos, agregar, restablecer }) {
                 <img
                   alt=""
                   src={
-                    juego.imagen && !juego.imagen.includes("/portadas/juego-")
+                    juego.imagen && (demo || !juego.imagen.includes("/portadas/juego-"))
                       ? juego.imagen
                       : i === 1
                         ? "/tienda/imagensincopyright.png"

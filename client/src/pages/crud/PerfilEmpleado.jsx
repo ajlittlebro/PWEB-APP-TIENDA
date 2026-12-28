@@ -1,3 +1,4 @@
+import { demo } from "../../demo";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { UseAuth } from "../../context/AuthContext";
@@ -10,11 +11,11 @@ function PerfilEmpleado() {
       <h1>Información de mi cuenta</h1>
       <label>ID de usuario<input readOnly value={user.id || user.id_usuario || ""} /></label>
       <label>Rol<input readOnly value="Administrador" /></label>
-      <label>Nombre completo<input required maxLength={50} defaultValue={user.nombre} {...register("nombre")} /></label>
+      <label>Nombre completo<input required readOnly={demo} maxLength={50} defaultValue={user.nombre} {...register("nombre")} /></label>
       <label>Correo<input readOnly value={user.correo} /></label>
-      <div><Link to="/tienda/cuenta/correo">Cambiar correo</Link>
+      {!demo && <><div><Link to="/tienda/cuenta/correo">Cambiar correo</Link>
         <Link to="/tienda/cuenta/contrasena">Cambiar contraseña</Link></div>
-      <button disabled={isSubmitting}>Guardar</button>
+      <button disabled={isSubmitting}>Guardar</button></>}
     </form>
   );
 }

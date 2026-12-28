@@ -1,3 +1,5 @@
+import EntradaDemo from "../../components/EntradaDemo";
+import { demo } from "../../demo";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
@@ -7,7 +9,7 @@ import { UseAuth } from "../../context/AuthContext";
 
 function TiendaLogin({ registro = false }) {
   const [visible, setVisible] = useState(false);
-  const { signup, signin, isAuthenticated, loading, errors } = UseAuth();
+  const { signup, signin, isAuthenticated, loading, errors, user } = UseAuth();
   const {
     register,
     handleSubmit,
@@ -16,7 +18,9 @@ function TiendaLogin({ registro = false }) {
   const { state } = useLocation();
 
   if (loading) return <p>Cargando...</p>;
-  if (isAuthenticated) return <Navigate replace to={state?.desde || "/tienda/catalogo"} />;
+  if (isAuthenticated && demo && user.id_rol === 1) return <Navigate replace to="/crud/dashboard" />;
+  if (isAuthenticated && !(demo && state?.admin)) return <Navigate replace to={state?.desde || "/tienda/catalogo"} />;
+  if (demo) return <EntradaDemo cliente={!isAuthenticated} />;
 
   return (
     <form className="cuenta ingreso" onSubmit={handleSubmit(registro ? signup : signin)}>

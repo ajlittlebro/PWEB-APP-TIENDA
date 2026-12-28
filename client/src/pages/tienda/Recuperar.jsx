@@ -1,5 +1,6 @@
+import { demo } from "../../demo";
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import api from "../../api/axios";
 
 export default function Recuperar() {
@@ -27,6 +28,7 @@ export default function Recuperar() {
       setBusy(false);
     }
   }
+  if (demo) return <Navigate to="/tienda/login" replace />;
   return (
     <form className="cuenta ingreso" onSubmit={submit}>
       <h1>{token ? "Nueva contraseña" : "Recuperar contraseña"}</h1>

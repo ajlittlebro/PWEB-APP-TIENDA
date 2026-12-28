@@ -1,10 +1,12 @@
 import { pool } from "../db.js";
+import { demo } from "../demo/mode.js";
 import bcrypt from "bcryptjs";
 
 export const getUsuarios = async (req, res) => {
   try {
     const [result] = await pool.query(
-      "SELECT usuarios.id_usuario, usuarios.id_rol, usuarios.nombre, usuarios.correo, usuarios.creadaEn, usuarios.actualizadoEn, roles.rol FROM usuarios INNER JOIN roles ON usuarios.id_rol = roles.id_rol WHERE usuarios.estado = 1 ORDER BY usuarios.creadaEn ASC",
+      "SELECT usuarios.id_usuario, usuarios.id_rol, usuarios.nombre, usuarios.correo, usuarios.creadaEn, usuarios.actualizadoEn, roles.rol FROM usuarios INNER JOIN roles ON usuarios.id_rol = roles.id_rol WHERE usuarios.estado = 1 ORDER BY usuarios.creadaEn ASC" +
+        (demo ? " LIMIT 100" : ""),
     );
     res.json(result);
   } catch (error) {

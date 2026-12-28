@@ -1,0 +1,15 @@
+.env
+.env.*
+docs
+e2e
+integration
+tests
+upload
+client/dist
+# The demo shows the store's own covers instead of these pictures.
+client/public/tienda/apexsincopyright.png
+client/public/tienda/flame.jpg
+client/public/tienda/imagensincopyright.png
+client/public/tienda/mariosincopy.webp
+client/public/tienda/morrigan.jpg
+client/public/tienda/pagos.jpg

@@ -1,3 +1,4 @@
+import { demo } from "../../demo";
 import Listado from "../../components/Listado";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -40,10 +41,10 @@ function Metodos() {
         columnas={["ID", "Nombre"]} filas={metodos.map((m) => [m.id_metodo, m.metodo])}
         renderizar={([clave, metodo]) => <tr key={clave}>
           <td>{clave}</td><td>{metodo}</td>
-          <td className="acciones">
+          {!demo && <td className="acciones">
             <button onClick={() => editar({ id_metodo: clave, metodo })}>Editar</button>
             <button onClick={() => window.confirm("¿Eliminar este método?") && guardar(deleteMetodoRequest(clave))}>Eliminar</button>
-          </td>
+          </td>}
         </tr>} />
       {abierto && <dialog className="formulario" ref={(d) => d && !d.open && d.showModal()} onClose={() => setAbierto(false)}>
         <button className="cerrar" aria-label="Cancelar" onClick={() => setAbierto(false)}>×</button>

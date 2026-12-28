@@ -41,7 +41,13 @@ jobs:
       - run: npm run test:e2e
       - name: Load a disposable MySQL database
         run: |
-          MYSQL_PWD="$DB_PASSWORD" mysql -h "$DB_HOST" -u "$DB_USER" < server/sql/BDD.sql
-          npm run db:init
+          npm run db:setup
       - name: Check API against MySQL
         run: node --test integration/mysql.test.js
+      - name: Check the public demo
+        env:
+          DEMO_MODE: "true"
+          DB_NAME: demo_test
+        run: |
+          npm run db:setup
+          node --test integration/demo.test.js

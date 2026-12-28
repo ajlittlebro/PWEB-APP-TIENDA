@@ -117,6 +117,8 @@ export const profile = async (req, res) => {
   }
 };
 
-export async function renewSession(res, id, version) {
-  res.cookie("token", await createAccessToken({ id, version }), cookieOptions);
+export async function openSession(res, payload) {
+  res.cookie("token", await createAccessToken(payload), cookieOptions);
 }
+
+export const renewSession = (res, id, version) => openSession(res, { id, version });

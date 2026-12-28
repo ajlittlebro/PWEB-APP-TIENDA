@@ -1,3 +1,4 @@
+import { demo } from "../demo";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { FaFacebookSquare, FaInstagram, FaTwitter } from "react-icons/fa";
@@ -11,16 +12,19 @@ const redes = [
 function Footer({ logo }) {
   return (
     <footer>
-      <div className="pagos">
-        <img src="/tienda/pagos.jpg" alt="Formas de pago" />
-      </div>
+      {!demo && (
+        <div className="pagos">
+          <img src="/tienda/pagos.jpg" alt="Formas de pago" />
+        </div>
+      )}
       <div className="pie">
         <div>
           <section>
             <strong>Sobre Tienda</strong>
             <Link to="/tienda/sobrenosotros">Sobre nosotros</Link>
             <Link to="/tienda/soporte">Soporte</Link>
-            <Link to="/crud/login">Acceso de empleados</Link>
+            <Link to="/crud/login">{demo ? "Administración de prueba" : "Acceso de empleados"}</Link>
+            {demo && <a href="https://alain-tolentino-portfolio.vercel.app/">Portafolio de Alain Tolentino</a>}
           </section>
           {redes.length > 0 && (
             <section>
@@ -37,7 +41,7 @@ function Footer({ logo }) {
         </div>
         <div>
           {logo}
-          <span>© {new Date().getFullYear()} Tienda. Todos los derechos reservados.</span>
+          <span>© {new Date().getFullYear()} Tienda. {demo ? "Proyecto académico de demostración." : "Todos los derechos reservados."}</span>
           <span className="ml-auto">
             <Link to="/tienda/soporte#privacidad">Política de privacidad</Link>
             <Link to="/tienda/soporte#terminos">Términos de servicio</Link>

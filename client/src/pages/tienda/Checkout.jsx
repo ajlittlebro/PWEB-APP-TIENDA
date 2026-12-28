@@ -1,3 +1,4 @@
+import { demo } from "../../demo";
 import { FaCcMastercard, FaCcVisa, FaCcPaypal } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -115,8 +116,9 @@ function Checkout() {
         </fieldset>
 
         <h2>Dirección de envío en México</h2>
+        {demo && <p>El pedido usa un domicilio de ejemplo. No tienes que escribir ninguna dirección.</p>}
         <div className="grid sm:grid-cols-2 gap-4">
-          {Object.entries(campos).map(([nombre, titulo]) => (
+          {!demo && Object.entries(campos).map(([nombre, titulo]) => (
             <label key={nombre}>
               {titulo}
               <input
@@ -147,7 +149,7 @@ function Checkout() {
           </div>
         ))}
         <p className="border-t pt-4 text-xl font-bold">Total ${total.toFixed(2)} MXN</p>
-        <p>Compra simulada. Usa datos ficticios. No se realizará ningún cobro ni envío.</p>
+        <p>Compra simulada. {demo ? "" : "Usa datos ficticios. "}No se realizará ningún cobro ni envío.</p>
         {submitError && <p role="alert">{submitError}</p>}
         <button disabled={isSubmitting || !metodos.length} className="naranja">
           {isSubmitting ? "Procesando..." : "Compra ahora"}

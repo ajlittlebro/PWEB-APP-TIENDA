@@ -1,5 +1,7 @@
+import AvisoDemo from "./AvisoDemo";
+import { demo } from "../demo";
 import PropTypes from "prop-types";
-import { NavLink, Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, NavLink, Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   FaChartLine,
   FaUser,
@@ -58,6 +60,8 @@ function Sidebar({ tablas }) {
   const { logout } = UseAuth();
   const [, , ruta, id] = useLocation().pathname.split("/");
   const Fondo = tablas[ruta];
+  // The demo has no forms: it only shows the tables.
+  if (demo && id) return <Navigate to={"/crud/" + ruta} replace />;
   return (
     <div className="admin">
       <aside>
@@ -80,6 +84,7 @@ function Sidebar({ tablas }) {
         <button onClick={logout}>Cerrar sesión</button>
       </aside>
       <main className={id ? "edicion" : ruta === "perfil" ? "perfil" : ""}>
+        <AvisoDemo admin />
         {id ? (
           <>
             {Fondo && (

@@ -21,6 +21,8 @@ import productosgenerosRoutes from "./routes/prod_gen.routes.js";
 import rolesRoutes from "./routes/roles.routes.js";
 import ventasRoutes from "./routes/ventas.routes.js";
 import fs from "node:fs/promises";
+import { demo } from "./demo/mode.js";
+import demoRoutes from "./demo/index.js";
 
 const app = express();
 
@@ -31,16 +33,16 @@ app.use(
   }),
 );
 app.use("/imagenes", express.static("upload/imagenes"));
-if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
+if (process.env.NODE_ENV !== "test" && !demo) app.use(morgan("dev"));
 app.use(express.json());
-app.use(
-  fileUpload({
+// The demo accepts no files.
+const upload = demo ? (_req, _res, next) => next() : fileUpload({
     limits: { fileSize: 8 * 1024 * 1024, files: 1 },
     abortOnLimit: true,
     useTempFiles: true,
     tempFileDir: "./upload",
-  }),
-);
+  });
+app.use(upload);
 app.use((req, res, next) => {
   const files = Object.values(req.files || {}).flat();
   res.once("finish", () => {
@@ -51,6 +53,12 @@ app.use((req, res, next) => {
   next();
 });
 app.use(cookieParser());
+app.use((req, _res, next) => {
+  for (const [field, value] of Object.entries(req.body || {}))
+    if (typeof value === "string" && !["contrasena", "actual"].includes(field)) req.body[field] = value.trim();
+  next();
+});
+if (demo) app.use("/api", demoRoutes);
 app.use("/api", authRoutes);
 app.use("/api", indexRoutes);
 app.use("/api", generosRoutes);
