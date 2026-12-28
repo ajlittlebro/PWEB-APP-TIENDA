@@ -31,7 +31,7 @@ function NoticiasTienda() {
               <h2>{t(noticia.titulo)}</h2>
               <p>{t(noticia.descripcion)}</p>
               <small>
-                {noticia.nombre_usuario} · {dayjs(noticia.fecha).format(FECHA)}
+                {t(noticia.nombre_usuario)} · {dayjs(noticia.fecha).format(FECHA)}
               </small>
             </div>
           </article>

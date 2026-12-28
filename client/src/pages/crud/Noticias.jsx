@@ -37,7 +37,7 @@ function Noticias() {
     },*/
     {
       header: t("USUARIO"),
-      accessorFn: (row) => `${row.id_usuario} ${row.nombre_usuario}`,
+      accessorFn: (row) => `${row.id_usuario} ${t(row.nombre_usuario)}`,
     },
     {
       header: t("TITULO"),
