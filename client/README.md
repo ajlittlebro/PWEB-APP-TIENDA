@@ -1,8 +1,19 @@
-# React + Vite
+# Storefront and administration panel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React front end of the [Videogame Store](../README.md), built with Vite and Tailwind CSS.
 
-Currently, two official plugins are available:
+```sh
+npm ci
+npm run dev      # http://localhost:5173, needs the API on port 4000
+npm run build    # production build into dist/
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Path | Content |
+| --- | --- |
+| `src/pages/tienda` | Shop |
+| `src/pages/crud` | Administration panel, loaded on demand |
+| `src/context` | State and API calls per area |
+| `src/textos` | German and English wording; the Spanish text is the key |
+
+Setup, demo mode and hosting are described in the [main README](../README.md).
